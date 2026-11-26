@@ -167,9 +167,9 @@
       "names": null
     }
   },
-  "total_episodes": 296,
-  "total_frames": 434945,
-  "total_tasks": 2,
+  "total_episodes": 239,
+  "total_frames": 134682,
+  "total_tasks": 1,
   "chunks_size": 1000,
   "data_files_size_in_mb": 100,
   "video_files_size_in_mb": 200,
@@ -177,7 +177,7 @@
   "video_path": "videos/{video_key}/chunk-{chunk_index:03d}/file-{file_index:03d}.mp4",
   "robot_type": "so_follower",
   "splits": {
-    "train": "0:296"
+    "train": "0:239"
   },
   "tools": [
     {
