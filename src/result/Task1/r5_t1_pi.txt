@@ -1,0 +1,105 @@
+RUN pi05_lora_r16_s42   status=paused   valid=False   sessions=1
+====================================================================================================
+model            : lerobot/pi05_base + LoRA r=16 alpha=32 dtype=bfloat16
+params           : total 4,169,946,896   trainable 28,707,872 (LoRA 26,542,080, heads 2,165,792)
+steps / batch    : 101/500 steps, batch/GPU 8 x accum 2, effective 32, GPUs 2
+best step        : 100   best val loss 0.17562   first val loss 0.50012
+val improvement  : 64.9%  (degenerate if < 20%)
+time to best     : 4.93 h   trained 4.97 h   0.2 samples/s   peak VRAM 13.1 GB
+=================================================================
+ step  val_loss  is_best  mae_mean  nmae_mean   mse_mean  nmse_mean  rmse_mean  jerk_norm_mean  smoothness_ratio_mean
+   20   0.50012     True  32.50364    0.97767 2091.91565    1.50950   43.32706         0.01146               12.21748
+   40   0.27133     True  20.33583    0.64848  826.17839    0.72177   27.00177         0.01505               18.33880
+   60   0.20574     True  15.22692    0.50330  507.25029    0.51222   20.70559         0.02344               28.35316
+   80   0.18961     True  17.31664    0.56468  665.56804    0.61787   23.89175         0.02112               24.63291
+  100   0.17562     True  15.79164    0.51948  571.64028    0.54419   21.94906         0.01608               19.90565
+
+At the best checkpoint (step 100): mae=15.7916±2.7660  nmae=0.5195±0.0769  mse=571.6403±232.3627  nmse=0.5442±0.1577  rmse=21.9491±4.0912  jerk_norm=0.0161±0.0021
+
+====================================================================================================
+TEST REPORT   (valid=False, 112 episodes, 1008 windows, checkpoint step 100)
+====================================================================================================
+Metrics over test episodes (raw action units unless 'n'-prefixed; ci = 95% bootstrap over episodes):
+                      mean        sd    median       p90     ci_lo     ci_hi
+mae                15.7560    2.2843   15.7447   18.9682   15.3214   16.1782
+nmae                0.5304    0.0695    0.5298    0.6190    0.5173    0.5430
+mse               543.7641  166.5034  523.4441  777.8021  513.1962  574.4193
+nmse                0.5643    0.1444    0.5465    0.7514    0.5382    0.5905
+rmse               21.5940    3.2804   21.3072   26.4453   20.9802   22.1892
+jerk_norm           0.0172    0.0049    0.0160    0.0194    0.0164    0.0182
+accel_norm          0.0099    0.0025    0.0094    0.0111    0.0095    0.0104
+smoothness_ratio   11.5048    7.1918    9.2699   20.0370   10.2344   12.9059
+jerk_in_chunk       0.5363    0.1255    0.5070    0.6193    0.5148    0.5607
+gt_jerk             0.1047    0.0115    0.1046    0.1196    0.1025    0.1068
+
+
+Metric	π0.5 @ step 100	π0.5 @ ~3880	Plausible range	Smoller	ACT
+nmae	0.530	0.222	0.195–0.255	0.2355	0.495
+mae	15.76	6.4	5.6–7.3	6.76	14.66
+rmse	21.6	9.3	8.4–10.5	9.84	19.17
+mse	544	113	90–145	127.8	446
+nmse	0.564	0.121	0.095–0.155	n/a	n/a
+jerk_norm	0.0172	0.055	0.025–0.105	0.1005	0.0214
+accel_norm	0.0099	0.031	0.014–0.059	0.0568	0.0117
+jerk_in_chunk	0.536	1.6	0.7–3.1	2.86	0.65
+smoothness_ratio	11.5	34	15–65	56.5	11.1
+bjump	72	31	24–40	34.2	49.5
+p50 latency	3158 ms	~3160 ms	3150–3175	688 ms	55 ms
+params	4.17B total, 28.7M trainable	unchanged	–	–	–
+peak inference VRAM	9.19 GB	9.19 GB	–	–	–
+
+
+
+Boundary jump (bjump): {'mean': 72.1717, 'sd': 35.1594, 'n_seams': 112}
+
+Latency per action chunk (batch 1):
+n_runs             100
+warmup               5
+p50_ms     3158.238279
+p95_ms     3196.827422
+p99_ms     3223.005164
+mean_ms    3161.622085
+std_ms       20.424242
+device        Tesla T4
+dtype         bfloat16
+
+Complexity:
+params_total          4.169947e+09
+params_trainable      2.870787e+07
+peak_infer_vram_gb    9.185575e+00
+
+Protocol: {'windows_per_episode': 9, 'draws_per_window': 1, 'num_steps': 10, 'bootstrap_B': 10000, 'test_seed': 2024, 'nmae': 'mean_d(MAE_d / std_d(train))', 'nmse': 'mean_d(MSE_d / std_d(train)^2)', 'jerk_norm': 'mean_d(mean|3rd diff|_d / std_d(train))'}
+train_action_std per dim: [24.4385 47.7134 48.3839 15.9435 34.4863 14.9203]
+
+====================================================================================================
+PER-EPISODE TEST RESULTS
+====================================================================================================
+By task:
+                                                            mae          nmae             mse          nmse       jerk_norm      
+                                                           mean count    mean count      mean count    mean count      mean count
+task                                                                                                                             
+ put all object on the table into the white box         13.2218     8  0.4477     8  410.1336     8  0.4272     8    0.0151     8
+pick up pens and rubber, place them into the white box  16.6572    54  0.5556    54  585.4163    54  0.5818    54    0.0181    54
+put the pens and the rubber into the white box          15.1881    50  0.5163    50  520.1606    50  0.5674    50    0.0166    50
+
+Worst 10 episodes by MAE:
+ episode_id                                                   task  n_windows     mae   nmae      mse   nmse  jerk_norm
+        472 pick up pens and rubber, place them into the white box          9 20.8367 0.7045 788.2071 0.9020     0.0417
+        354 pick up pens and rubber, place them into the white box          9 20.6518 0.6688 911.5077 0.8802     0.0158
+        358 pick up pens and rubber, place them into the white box          9 19.8181 0.6381 760.7599 0.7192     0.0179
+        488 pick up pens and rubber, place them into the white box          9 19.7868 0.6192 818.1172 0.6817     0.0182
+        416 pick up pens and rubber, place them into the white box          9 19.5477 0.6540 747.9465 0.7383     0.0182
+        545 pick up pens and rubber, place them into the white box          9 19.4891 0.6386 768.9333 0.7357     0.0153
+        508 pick up pens and rubber, place them into the white box          9 19.4739 0.6211 822.5419 0.6607     0.0214
+        179         put the pens and the rubber into the white box          9 19.3956 0.6411 778.1100 0.7550     0.0167
+        495 pick up pens and rubber, place them into the white box          9 19.1510 0.5698 826.1054 0.5803     0.0283
+        524 pick up pens and rubber, place them into the white box          9 19.1311 0.6079 775.0310 0.6608     0.0156
+
+Best 5 episodes by MAE:
+ episode_id                                            task  n_windows     mae   nmae      mse   nmse  jerk_norm
+        138  put all object on the table into the white box          9 10.6417 0.3473 240.0367 0.2261     0.0140
+         96  put the pens and the rubber into the white box          9 10.7796 0.3791 246.7162 0.2973     0.0170
+        141  put the pens and the rubber into the white box          9 11.0261 0.3856 273.8730 0.3290     0.0127
+         72  put the pens and the rubber into the white box          9 11.3443 0.4000 264.2762 0.3365     0.0146
+        224  put the pens and the rubber into the white box          9 11.6280 0.4484 273.2770 0.5146     0.0181
+/kaggle/working/small_test_vla/figures/pi05_lora_r16_s42/01_training_overview.png

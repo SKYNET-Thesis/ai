@@ -1,0 +1,147 @@
+III. Existing Systems
+1. Overview of the Field
+Scope. This project sits in single-task imitation learning for tabletop manipulation on low-cost arms: a policy is trained from human demonstrations and maps camera images and joint states directly to joint commands. Our task is narrow: move small, transparent halogen lamps between trays with an SO-ARM101 and an office PC that has 8 GB RAM and no GPU. Three neighbouring streams matter only as far as they bear on that task: object-centric and dual-resolution visuomotor policies, transparent-object perception, and large generalist vision-language-action (VLA) models. We treat reinforcement learning, depth-based grasp planning and large VLAs as context, not as competitors.
+From dynamics-based control to learning. Classical robotics chains separate modules for sensing, state estimation, planning and low-level control. These pipelines are brittle when lighting changes or a sensor fails, need re-engineering for each new task, and rely on analytical contact and friction models that are hard to get right (LeRobot Robot Learning Tutorial). A fixed program fails the same way on the KLS line, because tray position and lamp layout change between runs. Learning-based methods instead map camera images and joint states directly to actions and need no explicit dynamics model.
+Why behavioural cloning rather than reinforcement learning. The two main families of robot learning are reinforcement learning (RL) and behavioural cloning (BC) (Kober et al., 2013; tutorial). Real-world RL has two limits. High-fidelity simulators are hard to build for contact-rich manipulation, and reward design is brittle: dense rewards are error-prone and can be gamed, while sparse rewards slow learning (tutorial). Real-world exploration is also costly and unsafe, success detection often needs extra instrumentation, and training needs reliable resets. With glass lamps, each failed exploratory attempt can destroy a product. BC avoids these problems: it learns offline from demonstrations, needs no reward, limits exploration risk, and carries success conditions and resets implicitly in the data. Its main drawback is that a policy can at most match its demonstrator, which is acceptable here because KLS workers already perform the task well. BC has its own failure modes: compounding errors once the policy leaves the training distribution (Ross et al., 2011), and poor fit to multimodal human demonstrations. Action chunking and generative policies such as ACT target both (Zhao et al., 2023); Section III.3 reviews ACT in detail.
+Two families inside behavioural cloning. Single-task policies such as ACT and Diffusion Policy are usually not language-conditioned and perform one task. Generalist policies such as pi0 and SmolVLA are conditioned on language instructions and cover many tasks. Both are trained to reproduce demonstrated trajectories from similar data, which is why the tutorial groups them together. Our task is one fixed transfer, needs no language, and must run on office PCs with 8 GB RAM and no GPU, so we work in the single-task family. Section III.4 compares the two on capability and compute.
+How policies see. Two further threads bear on a glass lamp. One is the visual input of imitation policies: object-centric and dual-resolution methods add detector- or gaze-selected views to the global image. The other is transparent-object perception, where depth sensing fails and most work relies on RGB-D completion or on grasping alone. Section III.3 reviews both, and Section III.5 states what remains open.
+Where this project sits. Table 1 maps policy type against perception input.
+Policy type / perception input
+Global RGB only
+Detector- or gaze-guided RGB
+Depth or RGB-D
+Single-task imitation learning
+ACT, Diffusion Policy (crowded)
+This project (GLF-ACT)
+Not found in our search
+Object-centric / dual-resolution imitation learning
+n/a
+VIOLA, Kim et al. 2021
+n/a
+Generalist VLA
+pi0, SmolVLA
+Not found in our search
+n/a
+Transparent-object perception and grasping
+SPARTN
+n/a
+ClearGrasp
+Table 1. Map of the field. "Not found in our search" marks cells with no hit in the search log (Appendix [x]); it is not a claim that the cell is empty.
+In short, the project belongs to single-task, detector-guided imitation learning on a low-cost arm. We exclude large VLAs because the target PC has no GPU, and depth-based methods because the rig is RGB-only.
+2. Historical Context
+Four developments turned imitation learning from a research idea into something a student team can run on a factory task: an understanding of why naive behavioural cloning fails, action chunking, a roughly 100-dollar arm, and open software with shared data. Table 2 lists each milestone and what it enabled here.
+Date
+Milestone
+What it enabled for this project
+1988
+Pomerleau's ALVINN casts behavioural cloning as supervised learning from observations to actions
+The basic idea: learn the task from demonstrations instead of programming it
+2011
+Ross et al. show that small prediction errors compound once a policy leaves the demonstrated states, and propose DAgger
+A reason to prefer chunked policies such as ACT over single-step prediction: we record one offline dataset and cannot add on-policy corrections
+2023
+ALOHA and ACT (Zhao et al.): a bimanual setup under 20,000 USD and a chunked transformer policy with 80-90% success on several real tasks from about 50 demonstrations
+Evidence that low-cost hardware and about ten minutes of demonstrations can suffice; our base policy
+Oct 2024, Apr 2025
+SO-100, then SO-101: open, 3D-printable leader-follower arms, estimated at 100-130 USD in parts
+The arm our hardware budget (12.5 million VND) allowed
+2024-2026
+LeRobot: open library for teleoperation, datasets, training and deployment; decentralised dataset collection has overtaken centralised efforts (Cadene et al., 2026)
+The pipeline we use end to end, and the LeRobotDataset format we publish in
+Jun 2025
+SmolVLA: a compact VLA trained on one GPU and deployable on consumer hardware (Shukor et al., 2025)
+A small-footprint reference baseline; large VLAs stay out of scope
+Table 2. Milestones and their role in this project.
+The shift is from per-task engineered pipelines and costly arms to policies trained on a few hundred demonstrations with an arm in the hundred-dollar class. This is what makes a pilot for the KLS tray task feasible on a student budget. None of these milestones addresses glass objects specifically, which is the gap Section III.5 examines.
+References (check each one against the source before final use)
+• Black, K. et al. (2025). pi0: A vision-language-action flow model for general robot control. RSS. doi:10.15607/RSS.2025.XXI.010
+• Chi, C. et al. (2023). Diffusion Policy: Visuomotor policy learning via action diffusion. RSS. doi:10.15607/RSS.2023.XIX.026
+• Kim, H., Ohmura, Y., Kuniyoshi, Y. (2021). Gaze-based dual resolution deep imitation learning for high-precision dexterous robot manipulation. IEEE RA-L 6(2). doi:10.1109/LRA.2021.3059619
+• Kober, J., Bagnell, J. A., Peters, J. (2013). Reinforcement learning in robotics: A survey. IJRR 32(11). doi:10.1177/0278364913495721
+• LeRobot team (n.d.). Robot Learning Tutorial. Hugging Face Space, huggingface.co/spaces/lerobot/robot-learning-tutorial (confirm authors and access date)
+• Ross, S., Gordon, G., Bagnell, J. A. (2011). A reduction of imitation learning and structured prediction to no-regret online learning (DAgger). AISTATS. Cited via the tutorial; open the original.
+• Sajjan, S. et al. (2020). ClearGrasp: 3D shape estimation of transparent objects for manipulation. ICRA. arXiv:1910.02550
+• Shukor, M. et al. (2025). SmolVLA: A vision-language-action model for affordable and efficient robotics. arXiv:2506.01844
+• Zhao, T. Z., Kumar, V., Levine, S., Finn, C. (2023). Learning fine-grained bimanual manipulation with low-cost hardware. RSS. arXiv:2304.13705
+• Zhou, A. et al. (2023). NeRF in the palm of your hand: Corrective augmentation for robotics via novel-view synthesis (SPARTN). CVPR. arXiv:2301.08556
+• Zhu, Y. et al. (2022). VIOLA: Imitation learning for vision-based manipulation with object proposal priors. CoRL. arXiv:2210.11339
+• Cadene, R. et al. (2026). LeRobot: An open-source library for end-to-end robot learning. ICLR 2026. arXiv:2602.22818
+• Pomerleau, D. A. (1988). ALVINN: An autonomous land vehicle in a neural network. NIPS 1. Cited via the tutorial and the ACT paper; open the original.
+• TechCrunch (2025, April 28). Hugging Face releases a 3D-printed robotic arm starting at $100. techcrunch.com/2025/04/28/hugging-face-releases-a-3d-printed-robotic-arm-starting-at-100 (confirm the 130 USD parts estimate against the SO-101 GitHub page)
+
+ SmolVLA stay as a main baseline along with ACT
+Demonstration is wacth, not record video, but we record time to finish is 5-10 minutes do by KLS worker.
+Data is self collected
+
+1. Suitability
+
+Contradictions with your own files
+
+#	Draft line	Conflict
+1	"We treat reinforcement learning, depth-based grasp planning and large VLAs as context, not as competitors."	New_thesis uses SmolVLA as a baseline. Objective 1 and H1 require GLF-ACT to beat SmolVLA, and RQ2 compares against it. The draft also lists SmolVLA in Table 1 as a "generalist VLA". A reviewer will see this as inconsistent.
+2	"which is acceptable here because KLS workers already perform the task well"	New_thesis says the demonstrations were "do 2 thành viên thu thập" (collected by 2 team members), not by factory workers. "Perform the task well" is also nowhere in your files.
+3	"we record one offline dataset and cannot add on-policy corrections"	Your Resubmission Guide, §5.4.2, recommends an iterative loop: collect, train a quick policy, find failures, collect targeted data. The draft contradicts your own plan.
+4	"Section III.3 reviews…", "Section III.4 compares…", "Section III.5 states what remains open"	These match the template body, where Comparison is 4 and Gaps is 5. The New_thesis table of contents has 7 items (4 = Technological Advancements, 5 = Comparison, 6 = Gaps). The cross-references break if the 7-item version is final.
+5	"Four developments turned imitation learning…"	Table 2 has six rows.
+
+Unsupported claims
+
+Table 1 says "Not found in our search" twice. I never searched for detector-guided generalist VLAs or for depth-based single-task imitation learning. No search log exists, and the caption points to "Appendix [x]", a placeholder.
+"ACT, Diffusion Policy (crowded)": "crowded" is my judgement, with no source.
+"most work relies on RGB-D completion or on grasping alone": I did not survey this. The only support was a DeLTa snippet, and DeLTa is no longer cited.
+"None of these milestones addresses glass objects specifically": the ACT paper itself tests translucent objects (tape, cup, bag). The line is safe only if "glass" is kept narrow.
+
+Tone, style and length
+
+Language: New_thesis Section I is in Vietnamese, while the draft is in English. See question 1.
+Reviewer concern about AI text: each paragraph opens with a bold run-in label, which reads templated. The Resubmission Guide's swap test and ledger rule apply here.
+Length against the guide's budget: the guide gives III.1 about 0.5 page and III.2 about 0.4. The guide asks for "RL dismissed … in 2–3 sentences"; the draft uses about 10. It also asks for large VLAs to appear once; they appear in the scope paragraph, the families paragraph, Table 1 and Table 2.
+Overlap with Section I: New_thesis I.2 and I.4 already argue RL versus imitation learning. The draft repeats that argument.
+
+Missing context
+
+"GLF-ACT", YOLO and the halogen lamp are never defined or named in III.1 and III.2. Table 1 uses "GLF-ACT" with no definition.
+"8 GB RAM and no GPU": New_thesis objective 3 still says "GPU < 8". Your own text is inconsistent, and "no GPU" should probably read "no discrete GPU". I have not verified the KLS PC specs.
+2. Posting match
+Dimension	Match	Mismatch
+Topic	Imitation learning, ACT, SO-ARM101, low-cost, compute limits	Nothing on YOLO or lamps, so it does not yet link to the contribution
+Audience (council with 5-criterion rubric)	Concise, tied to constraints	Rubric criterion 4 penalises documentation that "lacks depth or consistency", and the issues above count
+Intent (guide v2: "milestone → what it enabled")	Table 2 follows it	Table 2 includes a device-and-cost row, close to the "technology introduction" the reviewers criticised
+Requirements	Table 1 places the project; no Transformer history	Search-log dependency unmet; no ledger IDs
+Keywords	"low-cost", "imitation learning", "ACT"	"YOLO", "transparent", "halogen" absent
+3. Verification
+
+Opened by me in this conversation: the ACT full text, the Kim et al. 2021 arXiv pages (partial), the LeRobot arXiv abstract and HTML (partial), news on the SO-101 launch (TechCrunch, Gigazine, Hackster), a SPARTN supplemental snippet, and the tutorial excerpts you pasted. Not opened: Kober, Ross, Pomerleau, Chi, Black, Shukor, VIOLA and ClearGrasp. I could not confirm the "[V]" marks your earlier guide gave VIOLA and ClearGrasp.
+
+Claim	Status	Basis
+Classical pipelines are brittle and need hand-built contact models	Verified	Tutorial text you pasted
+RL limits: simulators and reward design	Verified	Tutorial text
+BC needs no reward, limits exploration risk, and has implicit success detection and resets; it can at most match the demonstrator	Verified	Tutorial text
+"(Kober et al., 2013; tutorial)" for "two main families"	Misrepresented	The tutorial states the two classes; it cites Kober only for the RL–robotics relationship. Kober itself is unopened.
+Compounding errors (Ross et al., 2011)	Verified through secondary sources only	Tutorial says 2011; the ACT reference list says 2010. The original is unopened, so the year conflicts.
+ACT uses chunking and a CVAE to target compounding errors and multimodality	Verified	ACT paper and tutorial
+Single-task vs generalist policies, grouped together in the tutorial	Verified	Tutorial text
+ALOHA under 20,000 USD; ~10 minutes / ~50 demonstrations; "80-90% success"	Partly verified	ACT paper. The 80–90% figure comes from the abstract's examples, and Prep Tape was 64% and Thread Velcro 20%. The Velcro task used 100 demonstrations.
+Pomerleau ALVINN, 1988	Verified through secondary sources only	ACT paper reference and tutorial say 1988; your old report lists 1989. Original unopened.
+SO-100 Oct 2024, SO-101 Apr 28 2025; "100-130 USD in parts"	Partly verified	TechCrunch and Gigazine confirm the dates and ~$100 base. Sources disagree on the $130 (Gigazine: including printed parts and motors; Hackster: non-printed parts only). Your old report cites ~225 euros per arm.
+LeRobot: decentralised collection overtook centralised	Verified	LeRobot paper's Figure 4 caption (arXiv:2602.22818)
+LeRobot "2024-2026"	Verified	GitHub citation says 2024; paper is 26 Feb 2026
+SmolVLA June 2025, "trained on one GPU, deployable on consumer hardware"	Unverified by me	The arXiv ID (2506.01844) suggests June 2025. The description comes from your old report, and I did not open the paper.
+"VIOLA" and "Kim et al." described in the Section I.3 intro	Partly verified	Kim et al. are verified. "add detector- or gaze-selected views to the global image" misdescribes VIOLA, which builds object representations from detector proposals.
+SPARTN in the "Transparent-object perception and grasping" row	Misrepresented	It is an imitation-learning grasping policy (RGB-only, NeRF augmentation), so it sits closer to your own row. The transparent-object claim rests on a supplemental snippet only.
+"a few hundred demonstrations"	Supported	Your 239-episode figure, but it may change if you recollect
+"12.5 million VND"	Unverified	From your old report, not rechecked
+4. Verdict: Suitable with edits
+
+Fixes, in priority order
+
+Run and log real searches for the "Not found in our search" cells, or replace them with "n/a" or "no work found in [log ID]". Remove "Appendix [x]".
+Resolve SmolVLA's role: either list it as the reference baseline in the scope line, or drop "not as competitors".
+Fix the demonstrator claim: say your team collected the demonstrations, or state who demonstrated.
+Remove "cannot add on-policy corrections", or align it with your iterative-collection plan.
+Change "(Kober et al., 2013; tutorial)" to the tutorial only, or open Kober.
+Change "Four developments" to "Six milestones", or cut two rows.
+Move SPARTN or relabel its row, and rewrite the VIOLA description.
+Choose the final Section III numbering and fix the cross-references.
+Shorten the RL paragraph and the repeated VLA mentions, and trim overlap with Section I.
+Pick one date for Pomerleau and Ross, and one cost claim.

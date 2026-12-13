@@ -1,0 +1,1422 @@
+﻿MINISTRY OF EDUCATION AND TRAINING
+	
+
+
+
+
+
+FPT UNIVERSITY
+	 Capstone Project Document 
+	VISTA: A Vision-Language-Action System for Tabletop Manipulation with Robot Arms
+	
+
+
+
+GFA26AI04
+	Group Members
+	Nguyễn Gia Phát - 01 - SE190236
+Nguyễn Minh Đức - 02 - SE192059
+Nguyễn Lê Anh Quân - 03 - SE192307
+Nguyễn Duy Sơn - 04 - SE192567
+	Supervisor
+	Mr. Lưu Giang Nam, Ph.D
+	Capstone Project code
+	 FA2AI63 
+	________________
+
+
+Declaration of Originality
+We hereby declare that this capstone project in the major of Artificial Intelligence, entitled “VISTA: A Vision-Language-Action System for Tabletop Manipulation with Robot Arms” (project code FA2AI63, group GFA26AI04), is our own research work. It was carried out solely by the four members of the group listed below, under the guidance of Mr. Lưu Giang Nam, Ph.D..
+All results presented in this report are true, honest and accurate, and were obtained from our own experiments. Work, data and ideas taken from other sources are clearly cited in the References. This report has not been submitted, in whole or in part, for any other course or degree.
+We take full responsibility for the content of this report.
+Ho Chi Minh City, __25__ / __12__ / 2026
+
+
+No.
+	Full name
+	Student ID
+	Signature
+	1
+	Nguyễn Gia Phát
+	SE190236
+	 PHAT
+	2
+	Nguyễn Minh Đức
+	SE192059
+	DUC 
+	3
+	Nguyễn Lê Anh Quân
+	SE192307
+	QUAN 
+	4
+	Nguyễn Duy Sơn
+	SE192567
+	 SON
+	________________
+
+
+- Ho Chi Minh city, 12/2026 -
+Table of Contents
+
+
+Acknowledgement        4
+Definition and Acronyms        4
+List of tables        4
+List of figures        4
+I. Project Introduction        5
+1. Overview        5
+2. Project Background        5
+3. Project Objective        5
+4. Problem Statement        5
+5. Significance of the Project        5
+6. Project Scope & Limitations        5
+II. Project Management Plan        6
+1. Team Work        6
+2. Project Management Approach        6
+III. Existing Systems/State of the Art        7
+1. Overview of the Field        7
+2. Historical Context        7
+3. Key Studies and Theories        7
+4. Technological Advancements        7
+5. Comparison of Existing Systems        7
+6. Gaps in the Literature/Technology        7
+7. Justification for the Project        7
+IV. Methodology        8
+IV. Methodology (sample 1)        8
+1. Research Questions and Objectives        8
+2. Data Collection and Preprocessing        8
+3. Feature Selection and Engineering        8
+4. Model Training and Validation        8
+5. Evaluation Metrics        8
+6. Implementation Plan        8
+7. Ethical Considerations        8
+IV. Methodology (sample 2)        9
+1. Project Objectives and RL Challenges        9
+2. Environment Setup        9
+3. Agent Design and States        9
+4. Reward System        9
+5. RL Algorithm        9
+6. Training and Evaluation Strategy        9
+7. Implementation Details        9
+8. Ethical and Safety Considerations        9
+V. System Design and Implementation        10
+1. AI Model Integration        10
+2. Data Flow and Processing        10
+3. Deployment Strategy        10
+4. Scalability and Maintenance        10
+VI. Results and Discussion        11
+1. Results and Analysis        11
+2. Discussion        11
+3. Recommendations        11
+4. Personal Reflection (Optional)        11
+VII. Conclusion        12
+1. Summary of Findings        12
+2. Contributions and Reflections on the Project        12
+3. Limitations and Future Work        12
+VIII. References        13
+IX. Appendices        14
+
+
+________________
+
+
+Acknowledgement
+[Although not mandatory, a section thanking those who supported you during the project, including advisors, lecturers, friends, and family, can be included as an expression of gratitude.]
+
+
+Definition and Acronyms 
+[A list of important terms and definitions used in the project. This ensures that all readers have a common understanding of the specialized terms used in the document.]
+Acronym
+	Definition
+	AI
+	Artificial Intelligent
+	DL
+	Deep Learning
+	ML
+	Machine Learning
+	PM
+	Project Manager 
+	PMP
+	Project Management Plan
+	WBS
+	Work Breakdown Structure
+	…
+	…
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	List of tables 
+[A list of all the tables presented throughout the document.]
+
+
+List of figures 
+[A list of all the figures presented throughout the document.]
+
+
+I. Project Introduction
+1. Overview
+1.1 Project Information
+Project name : VISTA: A Vision-Language-Action System for Tabletop Manipulation with Robot Arms 
+Project code :  FA2AI63 
+Group name: GFA26AI04 
+Project teams:
+* Nguyễn Gia Phát - 01 - SE190236
+* Nguyễn Minh Đức - 02 - SE192059
+* Nguyễn Lê Anh Quân - 03 - SE192307
+* Nguyễn Duy Sơn - 04 - SE192567
+Supervisor:  Mr.Lưu Giang Nam, Ph.D
+
+
+1.2 Project Overview
+Bối cảnh và tác vụ. Tại các nhà máy sản xuất vật liệu phát sáng, công việc xếp đèn từ khay sản phẩm đã gia công sang khay vận chuyển diễn ra thường xuyên, lặp đi lặp lại nhưng vẫn chủ yếu dùng sức người. Qua xem thao tác minh họa tại nhà máy KLS, xếp 100 chiếc vào khay 100 ô mất khoảng 10 phút. Nhà máy KLS cần một tay robot tự động hóa việc xếp đèn từ khay sản phẩm sang khay vận chuyển, để công nhân tập trung hoàn toàn vào công đoạn bơm keo và sấy khô đèn (trước khi đặt vào khay sản phẩm). Vì vậy, áp dụng tay robot với các policy robot learning là hướng đáng nghiên cứu để công nhân đỡ tốn sức hơn.
+Do kinh phí hạn chế cùng mục tiêu tập trung vào phát triển mô hình có khả năng thực hiện tác vụ này, nhóm chọn SO-ARM101 làm phần cứng. Tận dụng thao tác quen tay của công nhân để hướng dẫn robot policy hoạt động về vị trí tương tác và cách cầm đèn trong lúc di chuyển, nhóm chọn imitation learning làm hướng đi chính.
+Đây là mô phỏng cỡ nhỏ so với thật, tác vụ thí nghiệm chỉ dùng từ 1 đến 3 đèn halogen. Tay SO-ARM101 gắp đèn từ một khay nhựa đen và đặt sang khay bìa carton (tương tự khay vận chuyển ở nhà máy). Hệ thống dùng 3 camera (head, wrist, side) trên mặt bàn trắng.
+Bài toán này đạt được sau chuyến đi thực địa tại nhà máy KLS với các vấn đề và ràng buộc sau đáng để nghiên cứu thành một dự án:
+Vấn đề 1: Chọn mô hình theo giới hạn kinh phí. Các máy tính ở nhà máy, qua chuyến đi thực nghiệm, đều chỉ có 8 GB RAM[a]. Để tiết kiệm chi phí, thay vì chạy các mô hình lớn như OpenVLA-7B hay RT-2 (cần đầu tư GPU mạnh), nhóm tận dụng mô hình nhẹ nhưng vẫn đủ tốt cho tác vụ là ACT. Nhằm tận dụng máy tính cấu hình thông thường (consumer-grade CPU) cho imitation learning, tốt mà nhỏ gọn. Ví dụ máy được sử dụng mở sheet excel ghi dữ liệu đo kiểm tra kích cỡ đèn là Microsoft Surface Pro 8 có 8GB ram, 128GB SSD dùng windows 11 nối với monitor và bàn phím riêng.
+Vấn đề 2: Nhận thức thị giác với vật thủy tinh trong suốt. Các thuật toán robot learning đều cần thị giác máy tính. Đèn halogen là sản phẩm nhỏ, làm bằng thủy tinh trong suốt và phản quang, nên viền và phần đế (nơi cần gắp) có độ tương phản thấp, gây khó khăn cho các mô hình thị giác thông thường. Nhóm cũng không tìm ra public dataset cho loại sản phẩm này (đã tìm ngày 4/12/2026 trên Google, Kaggle, Roboflow với từ khóa "Halogen, lamp, transparent objects, …"). Đây không chỉ là bài toán thị giác thông thường chỉ đánh giá bằng accuracy hay mAP50-95: mô hình thị giác phải hỗ trợ policy của robot để đảm bảo tỷ lệ thành công của tác vụ xếp đèn.
+ACT, một baseline tốt và phổ biến, cũng gặp vấn đề với vật trong suốt. Trong bài báo gốc (Section V), tác vụ "Prep Tape" thao tác với băng keo trong suốt chỉ đạt 64% success rate, thấp hơn nhiều so với các tác vụ như Ziploc bag (88%). Tuy nhiên, lý do thấp vẫn chưa được giải thích rõ, chưa biết có phải do vật trong suốt hay không. Đèn halogen cũng trong suốt và phản quang, nên nếu giữ nguyên ACT mà tiến hành thì nhóm cho rằng sẽ không đạt được kết quả cao.
+Vấn đề 3: Khoảng trống và đóng góp. Các nghiên cứu thị giác máy tính về vật liệu trong suốt đã phát triển, nhưng việc kết hợp chúng vào robot policy còn ít. Đặc biệt, nghiên cứu của Kim et al. trên tay UR5 đề xuất kiến trúc dual-resolution (ảnh ngoại vi cho hành động nhanh, ảnh foveal cho hành động chậm, vùng crop chọn bằng gaze), về cơ bản có ý tưởng giống một phần kiến trúc chúng tôi đề xuất. Tuy nhiên, bài toán xếp đèn halogen vào khay bằng tay SO-ARM101 của chúng tôi khác biệt lớn ở bốn điểm: policy (khác kiến trúc - kết hợp trên ACT), nguồn crop (dùng YOLO), đối tượng (đèn halogen trong sản xuất) và chi phí nền tảng (chạy trên SO-ARM101).
+Giải pháp đề xuất. Để giải quyết bài toán tương tác với vật trong suốt khi xếp đèn halogen, nhóm đề xuất kiến trúc GLF-ACT (Global-Local Fusion Action Chunking with Transformers), nhằm tăng cường phần thị giác so với mô hình gốc, từ đó góp phần tăng success rate. GLF-ACT rẽ nhánh vision encoder của ACT thành hai nhánh. Nhánh global nhận ảnh từ 3 camera và xử lý bằng ResNet-18. Nhánh local phát hiện đèn halogen từ ảnh cam-head, cắt vùng quanh đèn rồi mã hóa riêng bằng ResNet-18, làm tăng độ mịn của lưới đặc trưng[b] trên vật cần gắp, đồng thời cung cấp vị trí đèn. Hai nhánh được hợp nhất trong encoder của ACT. Nếu không phát hiện được đèn thì ảnh đưa vào nhánh local vẫn là ảnh cam-head.
+Đầu vào gồm ảnh từ 3 camera (head, wrist, side) và thông số trạng thái của 6 servo. Đầu ra là chuỗi lệnh di chuyển của 6 servo đó.
+Baseline. Baseline chính là ACT gốc (cùng kiến trúc ResNet-18, không có nhánh local), huấn luyện trên cùng bộ dữ liệu, cùng số bước và cùng chia tập. SmolVLA được dùng làm tham chiếu ngoài vì là policy nhỏ hiện đại cùng hệ LeRobot.
+Câu hỏi nghiên cứu. Dự án trả lời câu hỏi: "Trong tác vụ xếp đèn halogen từ khay sản phẩm sang khay vận chuyển bằng tay robot SO-ARM101, việc thêm nhánh xử lý local dẫn đường bởi YOLO có tăng cường khả năng hiểu hình ảnh của vision encoder của ACT, và nhờ đó nâng cao tỷ lệ thành công của tác vụ so với mô hình gốc được huấn luyện trên cùng bộ dữ liệu hay không?" 
+Câu hỏi được chia ra thành các research question nhỏ hơn:
+* RQ1: YOLO fine-tune trên dữ liệu tự thu thập để phát hiện đèn halogen có đủ tốt để hỗ trợ vision encoder của robot policy không? Đánh giá qua Recall, Precision, AP50, AP50-95.
+* RQ2: Bằng việc thêm YOLO local branhc, GLF-ACT có vượt mô hình gốc và baseline (SmolVLA) ở các chỉ số đánh giá phổ biến không - Đánh giá qua success rate, MAE, trajectory quality và efficiency (a). Và nếu tăng thì liệu gain đó là do đâu - chạy ablation study.[c]
+* RQ3: Nếu thật sự tốt hơn, có phải đánh đổi bằng những chi phí nào không? Đánh giá qua số tham số và GFLOPs
+Giả thuyết.
+* H1 (giả thuyết chính). Success rate của GLF-ACT cao hơn ACT gốc và SmolVLA trong đánh giá trực tiếp trên phần cứng SO-ARM101. Kiểm định qua Cochran's Q trên toàn bộ các policy được so sánh.
+* H2. Các chỉ số offline của GLF-ACT không kém[d] hơn ACT gốc và SmolVLA. Kiểm định qua Friedman's test.
+Đóng góp chính.
+1. Mô hình GLF-ACT cho tương tác với vật thủy tinh trên tay robot SO-ARM101: nhánh local dẫn dắt bởi YOLO, hợp nhất với đặc trưng toàn cục trong encoder của ACT.
+2. Hai bộ dữ liệu tự thu thập, một cho phát hiện đèn halogen và một cho imitation learning, được công bố trên Roboflow và Hugging Face sau khi xử lý, kèm quy trình, nhật ký thu thập và phân tích xử lý.
+3. Báo cáo phân tích kết quả, chi phí và giới hạn khi so sánh policy đề xuất với các baseline, qua các chỉ số offline và online như success rate, MAE, số tham số, GFLOPs.
+Bố cục báo cáo. Phần I giới thiệu dự án. Phần II trình bày kế hoạch hoạt động (project management). Phần III điểm qua các công trình liên quan (existing systems). Các phần IV, V, VI trình bày chi tiết kiến trúc đề xuất, dữ liệu, quy trình huấn luyện và phân tích kết quả. Phần VII là kết luận và đối chiếu với các kết quả mong muốn để đánh giá mức độ hoàn thành. Để nội dung chính không quá dài, các thông tin như tuyên bố sử dụng công cụ, kết quả kiểm tra trùng lặp, bản vẽ robot và chuyến khảo sát tại nhà máy KLS được đưa vào phụ lục.
+
+
+
+
+________________
+2. Project Background
+Trong quá trình tìm kiếm các bài toán ứng dụng imitation learning, nhóm đã liên hệ một số nhà máy và được KLS Việt Nam (Kahoku Lighting Solutions Vietnam) cho phép tham quan vào thứ Bảy, 10/10/2026 tại Bình Dương. 
+Giới thiệu sơ lược về KLS Việt Nam, đây là công ty con nhánh Việt Nam của tập đoàn Kahoku Lighting solution corporation. Tập đoàn này chuyên sản xuất các loại thiết bị phát sáng dùng cho y tế, hàng không và điện ảnh. Nó được thành lập lần đầu tiên vào 1/8/1927 với trụ sở chính đặt tại Ishinomaki, Miyagi. Chi nhánh ở Việt nam thành lập vào năm 2012 tại Dong An, Binh Duong để phục vụ cho việc mở rộng cơ sơ sản xuất, đảm bảo nguồn cung đều đặn và liên tục cho khách hàng.
+Trong chuyến tham quan, quản lý nhà máy đề xuất ba công đoạn có thể dùng tay robot: (1) rửa filament dây tungsten trước khi uốn, vì công nhân tiếp xúc với acid và NaOH gây hại cho da và sức khỏe; (2) uốn dây tungsten thành tóc đèn; (3) xếp đèn vào khay sau khi bơm keo vào đế và sấy khô, để chuyển sang khu đóng gói. Nhóm đã lập bảng … để tiến hành so sánh ba công đoạn với nhau, trong đó cột vật thể thao tác bao gồm những vật mà công việc đó làm cùng nhau, yêu cầu thị giác là mức độ của việc có cần nhìn rõ vật thể hay không và cuối cùng là độ phức tạp để thực hiện công việc.
+
+
+Công đoạn
+	Đối tượng thao tác
+	Yêu cầu thị giác
+	Độ phức tạp thao tác
+	Phù hợp với tay robot
+	Rủi ro khi làm prototype
+	(1) Rửa filament
+	Dây tungsten, hộp chứa, nồi, bột Naoh
+	Thấp
+	Trung
+	Trung
+	Cao
+	(2) Uốn dây thành tóc đèn
+	Dây tungsten, kìm gắp
+	Trung
+	Cao
+	Thấp
+	Thấp
+	(3) Xếp đèn vào khay
+	Khay chứa, đèn halogen
+	Cao
+	Thấp
+	Cao
+	Thấp
+	
+
+Bảng … So sánh các công đoạn khả thi ứng dụng tay robot tự động hóa quy trình
+Qua đánh giá và xem hành động minh họa, tác vụ uốn dây thành tóc đèn là khó nhất do yêu cầu cần hai tay và sự chính xác cao, phải tác động lực lên từng đoạn chi tiết trên dây. Rửa filmament, có độ phức tạp ở tầm trung liên quan đến nấu nước nóng, pha bột rồi nhúng dây vào, các vật sử dụng đều có màu sắc và hình dáng khác nhau rõ rệt như lại có liên quan đến xúc ăn da và acid, nguy hiểm để làm prototype. Trong khi xếp đèn Halogen vào khay là công việc đơn giản, mang tính lặp lại thường xuyên, chỉ yêu cầu thị giác nhìn rõ các bóng đèn trong suốt và sự chính xác khi bỏ đèn vào đúng ô trong khay.
+Sau khi cân nhắc tính khả thi và giới hạn công nghệ hiện tại cũng như sự tương thích với phần cứng sẵn có, nhóm chọn công đoạn (3): xếp đèn từ khay sản phẩm sang khay vận chuyển. Đây là bài toán tabletop manipulation, một biến thể của pick-and-place. 
+Từ vấn đề trên ứng dụng robot learning vào, nhóm có 2 lựa chọn là sử dụng reinforcement learning hoặc imitation learning cho tác vụ. Phương pháp reinforcement learning thường cần tương tác thử-sai và thiết kế hàm reward, còn imitation learning học trực tiếp từ demonstrations của người thao tác. Với một tác vụ có quy trình rõ ràng, tận dụng được sẵn hướng dẫn từ người có kinh nghiệm (nhân viên nhà máy) và phần cứng thật dễ hư hại, nhóm chọn imitation learning làm hướng đi chính.
+Tuy nhiên, do giới hạn về mặc kinh phí chỉ đủ để xây dựng một prototype trước khi được cung cấp bất cứ nguồn vốn nào. Nhóm đã chọn sử dụng So-arm101 làm hardware chính để deploy police. Hệ thống cần có khả năng chạy trên các dòng máy tính phổ thông thay thì yêu cầu đầu tư gpu cho các model lớn, các lựa chọn cho policy thu về ACT và Smolvla. Đây là những policy nhỏ gọn nhưng vẫn đủ tốt để thực hiện được tác vụ lặp đi lặp lại này. Ở đây, nhóm tập trung vào sử dụng ACT, so với Smolvla thì tổng số lượng parameter của ACT nhỏ hơn hẳn. Ngoài ra, nó là baseline thường được dùng nhất để so sánh với các model VLA khác ở tỷ lệ thành công.
+Tuy nhiên, dù có là quy trình nào thì đều gặp phải trở ngại lớn liên quan đến chính sản phẩm thao tác. Đó là hình dạng nhỏ và trong suốt của bóng đèn Halogen gây khó khăn cho việc ứng dụng computer vision vào trong robot policy. Thực tế, ngay cả tác vụ “Prep Tape” trong bài báo gốc về ACT cũng báo cáo success rate chỉ đạt được 64%, thấp hơn nhiều so với các tác vụ khác. Kết quả thấp này không được phân tích trong đó, nhóm xem đây là một động lực nghiên cứu để khám phá sâu hơn về khả năng của loại model này.
+Từ đó, nhóm đề xuất GLF-ACT, một kiến trúc sử dụng hai nhánh global và local cho vision encoder với ảnh đầu vào khác nhau làm tăng cường thêm feature học được từ khung cảnh, nhằm tăng tỷ lệ thành công của tác vụ xếp đèn halogen.
+Giá trị của hướng này là giúp policy hoạt động tốt hơn trên prototype và mở ra hướng nghiên cứu xử lý thị giác cho vật liệu trong suốt trong robot learning.
+________________
+3. Project Objectives
+Các objectives dưới đây được suy ra từ research question của bài toán và kỳ vọng đối với giải pháp, xuất phát từ hai vấn đề: (1) đèn halogen làm từ thủy tinh, kích thước nhỏ, trong suốt và phản quang, gây khó khăn cho các policy thông thường; (2) mô hình đề xuất phải hoạt động được trên phần cứng SO-ARM101 và trên các dòng máy tính phổ thông có GPU < 8. Mục tiêu của dự án được chia thành hai loại objectives, mỗi loại có ý nghĩa và cách đánh giá riêng, đồng thời được phân cấp theo vai trò:
+a) Quantitative objectives
+* Objective 1 (core) – Vượt trội về success rate. Với 10 lần thử (trial) ở giai đoạn test online trên phần cứng vật lý, tỷ lệ thành công của GLF-ACT phải cao hơn ACT và SmolVLA (baseline), được huấn luyện trên cùng bộ dataset, với chênh lệch tối thiểu 10%. Một trial thành công khi model đưa ra chỉ dẫn giúp robot hoàn tất chu trình từ nhặt đèn Halogen lên đến bỏ vào đúng vị trí.
+* Objective 2 – Vượt trội về offline metric. 20% dữ liệu gốc được tách ra làm tập test cho các thông số offline: MAE, MSE, RMSE. Nếu GLF-ACT cho kết quả thấp hơn các model khác thì xem như có cải tiến.
+* Objective 3 – Trajectory quality không suy giảm. Ở các thông số smoothness ratio và normalised jerk, GLF-ACT kỳ vọng không tệ hơn gấp đôi các model cùng loại,[e] được tính trên quỹ đạo dự đoán.
+* Objective 4 – YOLO đủ tốt để sử dụng. Trước khi đưa vào kiến trúc đề xuất, YOLO phải đạt mAP50-95 > 0.8 trên tập test.
+* Objective 5 – Kiến trúc mới không làm suy giảm efficiency. Nhánh được thêm vào cùng các cải tiến khác không được phép quá gấp đôi tổng số lượng tham số so với mô hình gốc (khoảng 80 triệu parameter).
+b) Qualitative objectives
+* Objective 6 (core) – Dự án cung cấp đầy đủ bằng chứng để lý giải việc tăng cường vision encoder có làm tăng success rate trên tác vụ xếp đèn hay không, và đánh đổi bằng bao nhiêu tham số và kèm phân tích các trường hợp thất bại. Kết quả có thể không cao hơn model gốc nhưng có thực nghiệm đầy đủ vẫn được xem là đóng góp hợp lệ.
+Tổng cộng dự án có 6 objectives. Cách chia thành hai loại giúp phần đánh giá dự án vừa tổng quan, vừa chi tiết theo từng mục tiêu cụ thể. Do các objectives được phân chia giữa core và bình thường, nên mức độ và điều kiện thành công cũng được phân chia tương tự như thế : 
+
+
+* Thành công : Đạt được cả hai core objectives là 1 và 6, các objectives thường cho phép đạt ¾ kèm giải thích nguyên nhân. Nếu đạt 6/6 thì xem như thành công hoàn hảo.
+* Thành công một phần : Đạt Objective 6 nhưng thiếu Objective 1 hoặc thiếu mức 3/4 ở objectives thường. Đây là trường hợp kiến trúc đề xuất không vượt được mô hình gốc, nhưng thực nghiệm đầy đủ và phân tích được nguyên nhân. 
+* Thất bại : Không đạt Objectives 6, tức không hoàn thành thực nghiệm cốt lõi hoặc không đủ bằng chứng để trả lời research question.
+________________
+4. Problem Statement
+[A specific statement of the problem that the project intends to solve. This section should detail the issue, including its causes, impacts, and specific challenges associated with solving the problem]
+Trong dây chuyền sản xuất đèn Halogen ở KLS, sau công đoạn lấy khỏi máy sấy khô đều cần công việc xếp đèn từ khay sản phẩm hoàn thiện sau gia công sang khay vận chuyển để đưa đến khu vực khác. Từ trước đến nay đây là công việc do con người phụ trách thực hiện, mang tính chất đơn giản nhưng lặp đi lặp lại thường xuyên.
+Thông thường, mỗi đợt xếp tốn từ 10 phút[f] để xếp hết 100 bóng từ khay này sang khay khác, chưa kể quá trình đó phải được làm cẩn thận bởi bóng đèn làm từ thủy tinh là vật mong manh, có thể vỡ nát nếu lỡ tay làm rớt và làm hư sản phẩm.
+Bên cạnh đó, nếu chỉ sử dụng dây chuyền máy thông thường với chương trình chạy cứng nhắc cố định sẽ gây sai lệch do việc sắp xếp đèn trong khay và vị trí đặt khay có thể thay đổi tùy theo người dùng, bắt buộc nó phải được hiệu chỉnh lại hoặc chỉ đặt trong một vị trí cố định. Reinforcement learning là một hướng đi hứa hẹn nhưng lại dễ gây vỡ sản phẩm trong giai đoạn học ban đầu, không tận dụng được hạ tầng sẵn có của nhóm và học hỏi hành vi cầm-di chuyển vật từ người có kinh nghiệm. Chính vì thế, imitation learning trở thành lựa chọn tốt nhất ở đây để học từ ví dụ minh họa của con người.
+Tuy nhiên, nếu áp dụng thẳng vào ngay các model sẵn có public trên internet thì chắc chắn sẽ đạt hiệu năng kém do các vấn đề như : 
+   * Tính chất thủy tinh trong suốt của đèn Halogen. Tính chất này gây khó khăn cho việc nhận biết và hiểu của các model computer vision thông thường, điều này dẫn tới các policy có sử dụng vision trong nó cũng bị ảnh hưởng tương tự. Mô hình ACT được chọn có ưu điểm phù hợp với công việc nhưng không quá mạnh ở vật trong suốt như băng keo, trên những thủy tinh khác thì chưa được thử. Ngoài ra, phát hiện được vị trí bóng chưa đồng nghĩa với gắp–đặt thành công. Nhóm xem ảnh hưởng của tính trong suốt là một giả thuyết cần kiểm tra bằng thực nghiệm.
+   * Giới hạn tính toán. Các máy tại KLS chỉ là loại máy tính phổ thông thường, trực tiếp dùng những model lớn sẽ không phù hợp, đây là một ràng buộc trong phát triễn.
+   * Giới hạn dữ liệu. Data về đèn Halogen cũng không được tìm thấy trên internet bắt buộc những dự án về nó phải tự thu thập.
+Chính để giải quyết những vấn đề trên, mục tiêu của dự án là kiểm tra liệu “việc tăng cường thành phần thị giác của ACT có cải thiện tỷ lệ thành công khi chuyển bóng halogen từ khay sản phẩm sang khay vận chuyển trên SO-ARM101 không?”. Phạm vi là một prototype thực nghiệm trên robot thật cho phiên bản thu nhỏ của công đoạn này với 3 bóng đèn, không phải là sản phẩm hoàn thiện dùng được ngay vào dây chuyền sản xuất tại nhà máy.
+
+
+________________
+5. Significance of the Project
+[The importance of the project. This is where you describe the benefits that the project brings, both theoretically and practically, and its impact on the scientific community, industry, or society at large.]
+Ý nghĩa khoa học. Immetation learning cùng với ACT (Action chunking with transformer) đã cho chứng minh việc sử dụng phần cứng low-cost vẫn mang lại hiệu quả đáng kể trong việc hoàn thành các tác vụ được giao. Tuy nhiên, trong các tác vụ thử nghiệm ở bài báo gốc thì tác vụ liên quan đến băng keo - vật liệu trong suốt có tỷ lệ thành công thấp (64%) nhưng lại không được giải thích rõ, làm dấy lên nghi ngờ về khả năng tương tác với các vật tương tự của policy này. Chính vì để làm rõ và cải thiện mô hình trở nên tốt hơn cho tác vụ liên quan đến vật thủy tinh có sự trong suốt tương tự, dự án này cung cấp một kiến trúc đề xuất nhắm vào cải thiện vision của ACT để từ đó làm tăng tỷ lệ thành công. Chính sự phối hợp giữa kiến trúc mới global-local, so-arm101 và tác vụ đèn Halogen làm nên điểm độc nhất cho cả dự án. Đóng góp gồm ba mức: 
+1. Thực nghiệm (chính): kiểm tra bằng thử nghiệm trên robot thật, với các đối chứng cùng chi phí tính toán, xem thông tin thị giác cục bộ bổ sung có nâng tỷ lệ thành công của ACT trên đèn halogen hay không, và với chi phí gì. 
+2. Phương pháp: cách điều chỉnh vision encoder của ACT để nhận crop do detector chọn. 
+3. Ứng dụng: một prototype trên SO-ARM101 cho tác vụ chuyển đèn giữa hai khay. 
+Nếu GLF-ACT không vượt baseline, dự án vẫn cung cấp bằng chứng về giới hạn của việc ghép thông tin global-local trong ACT, ảnh hưởng của chất lượng detector lên nhánh cục bộ, sự đánh đổi giữa thành công và chi phí tính toán.
+Ý nghĩa thực tiễn. Dự án này phát triển policy triển khai trên tay robot so-arm101 cho phép thực hiện tác vụ xếp đèn Halogen từ khay sản phẩm sang khay vận chuyển đúng theo nhu cầu từ nhà máy sản xuất vật liệu phát sáng. Đây là tác vụ với vật thủy tinh nhỏ, dễ vỡ, nên giá trị vượt ra ngoài bài toán gắp–đặt thông thường.  Mặc dù chỉ là mô phỏng nhỏ một phần công việc thực tế, nó sẽ cung cấp code train, kết quả ghi nhận và là nền tảng để phát triển những dự án tương tự liên quan đến đèn Halogen.
+Tài nguyên mở cho cộng đồng. Hai bộ dataset được thu thập và xử lý sẽ được tải lên Roboflow và Hugging Face cho phép mọi người sử dụng, code training sẽ được push lên github với mã nguồn mở. Hỗ trợ toàn bộ tài nguyên cho những ai muốn sử dụng các findings từ dự án.
+
+
+
+
+
+
+
+
+________________
+6. Project Scope & Limitations
+[The scope of the project as well as its limitations. This includes what the project will and will not cover. This section helps set expectations and prevent misunderstandings.]
+   1. In Scopes
+Mục tiêu của dự án là tạo ra kiến trúc mới dựa trên ACT có tăng cường vision encoder để ứng dụng vào công việc xếp đèn Halogen từ khay sản phẩm sang khay vận chuyển sau công đoạn sấy khô mà bản mô hình gốc làm kém hiệu quả, không tốt trên vật dụng trong suốt - phản quang.
+Tác vụ : Dự án tái hiện lại công đoạn xếp đèn từ khay sản phẩm sang khay vận chuyển để đèn có thể được chuyển đi đến khu vực mới mà không bị va đập vào nhau gây vỡ.
+Đối tượng thao tác : Từ 1 đến 3 đèn Halogen có đường kính khoảng 5 cm và chiều cao khoảng 5 cm. Các đối tượng sử dụng trong thực nghiệm thuộc cùng một loại và có đặc điểm hình học tương đương.  
+Phần cứng sử dụng : Tay robot So-arm101 có 6 doF (5 joint và 1 gripper)[g] và 3 camera (head, wrist, side)
+Phương pháp sử dụng :
+   * Imitation learning từ demonstration do con người thao tác.
+   * Mô hình Yolo làm detector.
+   * Mô hình đề xuất GLF-ACT.
+   * Mô hình ACT gốc và baseline Smolvla cho so sánh.
+Dữ liệu : Dự án này sẽ sử dụng hoàn toàn dữ liệu tự thu thập, không sử dụng dữ liệu public trên internet do không tìm ra được các dữ liệu hình ảnh cho detection ở đèn Halogen cũng như dữ liệu huấn luyện ACT. Bộ 1 là ảnh đèn halogen kèm bounding box để huấn luyện YOLO. Bộ 2 là demonstration (ảnh camera, trạng thái servo, action) do 2 thành viên thu thập.
+Phương pháp đánh giá :
+   * Online : Success rate trên robot thật (10 trial) chạy Cochran's Q test.
+   * Offline : MAE, MSE, RMSE, Smoothness ratio, jerk normalized chạy Friedman test.
+   * Detection: Recall, Precision, AP50, AP50-95.
+   * Chi phí: số tham số, GFLOPs, training time
+Sản phẩm kết quả : Mô hình GLF-ACT, training code trê github repo, hai bộ dataset trên Roboflow và Hugging Face, báo cáo phân tích.
+   2. Out of scope
+Những điều được liệt kê sau đây sẽ không được thực hiện trong dự án:
+   * Không thực hiện hai tác vụ rửa filament hoặc uốn dây tóc đen.
+   * Không sử dụng reinforcement learning hoặc dynamic modeling
+   * Không đánh giá tổng quát hóa từ đèn thủy tinh sang các vật thể thủy tinh hoặc trong suốt khác.
+   * Không thiết kế lại So-arm, chỉ có môi trường set up cho thu thập data và thử nghiệm là do nhóm tự thiết kế.
+II. Project Management Plan
+[Provide the final project plan information following the template as part II in the Report #2]
+1. Team Work
+1.1 Team Structure and Roles
+[Describe the structure of the team and the roles of each member. This should include information about specific tasks, responsibilities, and communication methods between members.]
+
+
+
+
+1.2 Communication Plan
+[Describe how and how often project information will be communicated among team members and advisor (and other stakeholders).]
+
+
+
+
+2. Project Management Approach
+2.1 WBS
+[Provide detailed descriptions for each task or duty within the WBS, including objectives, required resources, and assigned responsibilities.]
+
+
+
+
+2.2 Risk Management
+[Describe potential risks during the project execution and preventive measures or response plans for each risk.]
+
+
+
+
+2.3 Quality Management
+[Details on the measures and processes that will be applied to ensure the quality of the project, including testing and validation of the product or project outcomes.]
+
+
+
+
+2.4 Budget and Funding (Optional)
+[If applicable, describe the project budget and funding sources. This should include details on estimated costs and financial management throughout the project.]
+
+
+
+
+2.5 Change Management Process
+[Describe the process that will be followed for any changes in the project scope, schedule, resources, or other requirements.]
+
+
+
+
+2.6 Closure and Evaluation
+[Describe the process for closing and evaluating the project upon completion, including how experiences and lessons learned from the project will be summarized.]
+
+
+________________
+
+
+III. Existing Systems/State of the Art
+1. Overview of the Field
+VISTA là dự án huấn luyện cho phần cứng low-cost So-arm101 thực hiện tác vụ xếp đèn Halogen từ khay sản phẩm sang khay vận chuyển thông qua immitation learning với trọn tâm là ACT policy. Đây là một dạng biến thể của table-top manipulation task với policy được học từ chính các hành động của con người. Lĩnh vực robotic với behaviour clonning này đang được đang quan tâm và phát triễn gần đây cùng với sự bùng nổ của LLM làm backbone hỗ trợ khi cho phép khả năng scaling và generalize tốt.
+Từ trước đế nay, các phần mềm robot truyền thống (dynamic-base robotics) thường là những chương trình cố định, hoạt động với các module tách rời nhau cho từng thành phần như sensing, planning, state estimation, … Khi có sự thay đổi về mặt môi trường, ví dụ như thay đổi ánh sáng, thay đổi góc nhìn hoặc vật không còn ở vị trí cố định như trong chương trình thì sẽ cần re-engineering lại từng task gây tốn thời gian [Cite khóa Lerobot]. Trong khi đó, learning-baesed method (robot learning) giúp tránh được explicit model và là một chu trình end-to-end, trực tiếp nối (remap) từ obserations sang hành động thực thi. Chỉ riêng việc này thôi đã giúp loại bỏ đi kha khá công đoạn khi phải kết nối các module với nhau như phần mềm truyền thống, tất cả cùng gói gọn trong một polciy với input và output rõ ràng.
+Robot Learning được chia thành hai hướng, reinformcenet learning hoặc immitation learning. Giải thích ngắn gọn ở dây về RL là để robot thực thi hành động ngẫu nhiên, cho phép làm sai, nhận kết quả từ reward function rồi học tập để làm lại cho tốt hơn. Nó nổi bật với các policy như HIL-SERL [cite] và TD-MPC [cite] chuyên dụng cho mảng này. Tuy nhiên, reinformcent learning gần như gắn liền với môi trường mô phỏng, do nếu để robot liên tục thử sai vài chục ngàn lần để thực hiện được một tác vụ trong thực tế sẽ gây hao mòn phần cứng cực kỳ, và khi dùng mô phỏng thì lại bị giới hạn bởi chính nó. Môi trường mô phỏng là rất khó để tái hiện lại được 100% như thực tế, càng khó khăn hơn hơn ở các tác vụ contact-rich manipulation hoặc tương tác với vật dễ deformable, dẫn đến Sim-to-Real Gap.
+Trong khi đó, immitation learning, chính xác hơn là behaviour clonnign là học trực tiếp hành động minh họa của con người, cụ thể, nó là dạng học supervied learning từ các quan sát mẫu đến hành động (observations-action pair). So sánh với hai hướng kia, các policy của field này không cần hàm reward mà vẫn chạy được end-to-end và hoàn thành tốt tác vụ, đỡ tốn công sức và tài nguyên phục dụng môi trường mô phỏng và quan trọng nhất là cho ra các trajectory mượt hơn, học được complex task tốt hơn do được training từ chính hành vi điều khiển của con người. Và đây chính là hướng đi trọng tâm của dự án.
+Trong behaviourc clooning có hai nhóm policy tượng trưng cho hai hướng thực hiện tác vụ khác nhau. Firstly, single-task polics như ACT (Action chunking with transformer) hoặc Diffusion Policy [cite] là loại chỉ thực hiện trọng tâm vào một nhiệm vụ được giao, specialist, và không có hỗ trợ ngôn ngữ. Còn các generalist policies như multitask DiT (difusion transformer) policy hoặc SmolVLA là các mô hình hỗ trợ chuyển đổi đa tác vụ với instruction là ngôn ngữ con người. Mặc dù thế, cả hai nhóm đều được train trên data từ các hành động mẫu minh họa. Bên cạnh đó, năng lực tính toán (computation cost) cũng khác nhau, SmolVLA đã là loại nhẹ nhất tính đến hiện nay, các model VLA lớn hơn sẽ có đến hàng tỷ tham số, không thích hợp cho hướng đi hiện tại để chạy được trên các máy tinh phổ thông (consumer grade). Chính vì vậy, ACT là base polciy của dự án này để phát triễn thành GLF-ACT, còn Smolvla sẽ là baseline so sánh cùng ACT gốc.
+2. Historical Context
+[Provide some historical background or developments in the field, especially those directly related to your project.]
+
+
+Bảng … sau đây liệt kê ra các cột mốc lịch sử của imitation learning, khái niệm bao quát hơn của behaviour clonning.
+
+
+Date
+	Milestone
+	Role
+	1989
+	Mạng neural network ALVINN ra đời có khả năng lái xe từ sensor images
+	An early example of supervised perception-to-action learning 
+	2023
+	ALOHA và ACT được giới thiệu, chứng minh low-cost hardware vẫn thực hiện được tốt các tác vụ được giao
+	Mở đầu cho xu hướng rẻ hóa phần cứng robot, tăng cường sự tiếp cận của lĩnh vực này đến với cộng đồng
+	2024
+	RobotStudio hợp tác cùng Hugging face ra mắt tay robot So-arm100 và rồi So-arm101 
+	Khiến cho tay robot phục vụ tabletop manipulation càng trở nên rẻ hơn.
+	2024-2025
+	Lerobot ra đời, thư viện chuyên sâu hỗ trợ bởi Hugging face cho teleoperation, thu thập, training và deploy các loại robot open-source
+	Format dataset và thư viện chính dùng cho dự án này chính là nó.
+	2025
+	Smolvla được đăng tải, đánh dấu mô hình VLA đầu tiên kết hợp data từ cộng đồng và cho phép huấn luyện trên máy tính thông thường
+	Đây sẽ là baseline để so sánh cùng.
+	
+
+Qua bảng thống kê cho thấy, xu hướng phát triễn hiện nay đang đi từ những chương trình cố định sang các policy flexible hơn được deploy và thử nghiệm trên các phần cứng low-cost. Chính vì lý do đó, việc phát triễn và triển khai policy đề xuất trên so-arm101 để giải quyết bài toán xếp đèn Halogen trong suốt cho nhà máy KLS là hoàn toàn hợp lý. Tất nhiên, từ các hướng phát triễn đã liệt kê trên, kể cả ACT và SmolVLA đều là general cho mọi vật, không được thiết kế tập trung vào các vật thể trong suốt.
+
+
+
+
+
+
+________________
+3. Key Studies and Theories
+Mục này sẽ phân tích các studies và theories được dùng để xây dựng nên kiến trúc đề xuất GLF-ACT với bốn trọng tâm chính : Kiến trúc ACT gốc, mô hình Yolo, chọn lọc visual đầu vào, yolo và vật thể trong suốt. Mỗi trọng tâm sẽ được bàn về các works established và những hướng mở cho phát triển policy xếp đèn Halogen thủy tinh. Bên cạnh đó, những works được trình bày sau đều được tìm kiếm thông qua các search branches là behaviour clonning trên low-cost arm, selective-vision/object-centric policies và manipulation od transparent objects.
+        3.1 Action Chunking with Transformer (ACT)
+Đây là kiến trúc gốc và trọng tâm nhất của cả dự án nên tất nhiên sẽ được bàn đến đầu tiên. Trong bài báo gốc, ACT là một policy học từ operator demosntration trên hệ thống ALOHA và được train from strach ở mỗi task. Mặc dù bản gốc là sử dụng cho hai tay robot cùng lúc, nhưng nhờ sự phát triễn mạnh mẽ của cộng đồng trong 2 năm qua, nó đã được scaling sang các embodiment khác và chứng minh rằng vẫn hoạt động tốt hơn nhiều các policy khác trên cả các tay robot đơn lẻ như Franka hoặc So-arm.
+Input của model là các ảnh size 480x640 chạy qua ResNet-18 để tạo thành các 15x20x512 feature maps, sau đó flattened thành 300 tokens rồi kết hợp cùng 2d sinusoidal postional encoding. Bản gốc dùng 4 camera cho ra 1200 image tokens cùng join-state kết hợp với latent variable z tạo thành chuỗi 1202 token để cho vào transformer encoder. Sau đó, Decoder dùng cross-attention để tạo ra action chunk cuối cùng điều khiển robot. Mô hình được huấn luyện trên L1 loss với CVAE objective, còn tổng lượng tham thì rơi vào khoảng 80 triệu.
+Tuy nhiên, trong mô hình này có hai cơ chế đặc biệt cần hiểu rõ. Đầu tiên là action chunking, ở mỗi k steps mà policy nhận được một observation, nó sẽ tạo ra k hành động và thực thi nó theo chuỗi đã định. Thứ hai là temporal ensembing, policy này được queired ở mọi sep và overlapping dự đoán cho cùng các step đó. Ablation study được chạy bởi tác giả cho cơ chế này là cho tác vụ mô phỏng, không phải real-world tasks. Ensembling giúp ACT tăng 3.3% trên sucess rate.
+Bên cạnh tác vụ mô phỏng, ACT cũng được đánh giá trên 6 tác vụ đời thật. Mỗi tác vụ được thu thập 59 demontrsation và đánh giá qua 25 trials. Ở đây, chúng ta sẽ chỉ chú ý vào batác vụ hữu ích cho dự án mà ACT đã được đánh giá, cao nhất là slot battery với 96% succes rate và 88% cho slide ziploc trong khi Prep tape thì chỉ đạt 64%, đây là kết quả thấp thứ nhì.
+Trong đó, ziploc bag là túi nhựa đựng đồ được làm từ nhựa trong còn tape là băng keo trong suốt. Họ chọn sử dụng nó để đáp giá bởi những vật này khó nhìn rõ và không phù hợp cho dep-camera. Họ có giải thích rằng ziploc bag túi trong suốt nhưng là vật lớn dễ nhìn, còn tape thì với suces rate nhỏ thì lại không được giải thích có phải do transperant của nó mà kéo kết quả xuống hay không.
+Tuy nhiên, kết quả trên cũng cho thấy rằng ACT có tiềm năng thao tác được tốt các vật teanspernt hoặc translucent dưới một số điều kiện nhất định. Mặc dù điều đó không hoàn toàn đồng nghĩa với việc nó sẽ làm tốt tương tự trên đèn Halogen. Và đồng thời cũng mở ra một câu hỏi mới, cho thấy tiềm năng của việc cải thiện kiến trúc ACT sẽ mang đến kết quả tốt hơn khi thao tác với những vật này.
+
+
+
+
+        3.2 YOLOv8 (You Only Look Once) model 
+GLF-ACT cần một detector để lấy các object được nhận diện ra khỏi ảnh và phải nhẹ, chạy nhanh trên các máy tính phổ thông, YOLO của Ultralytics xuất hiện như một lựa chọn tất nhiên. Tuy đa số không có paper riêng nhưng trên trang chính thức của Ultralytics có document về từng loại kèm theo thông số đánh giá trên benchmark COCO.
+Các loại tốt và đủ mạnh bắt đầu từ dòng YOLOv8, đây là một anchor-free detecotr được relase vào năm 2023. Tuy nhiên, nếu chỉ chọn ngẫu nhiên một mô hình Yolo base thôi thì không đủ, nên các biến thể của nó sẽ được đưa vào so sánh chung. Bản base của nó mà chúng tôi nhắc đến ở đây là YOLOv8s (small), sẽ được so sánh cùng bản YOLOv8n (tiny) và YOLOv8m (middle) để chọn ra cái tốt nhất dùng cho kiến trúc đề xuất.
+Việc đánh giá chọn sẽ dựa trên kết quả trên các thông số Precision, Recal, AP50 và AP50-95 trên tập test. Cái được chọn sẽ dùng cho mọi policy đề xuất kể về sau, kể cả ở phiên bản ablation. Ưu điểm gọn nhẹ và tính tiện dụng của YOLO là lý do để chọn, cũng như nó được hỗ trợ tốt cho hệ sinh thái các công cụ từ Ultralytics và Roboflow. Lý do chọn YOLOv8 là vì đây là phiên bản tốt và ổn định hơn nhiều so với các bản mới ra như YOLO26/
+
+
+        3.3 Selective visual input in policies learned from demonstrations
+Do kiến trúc đề xuất có mang tính chọn lọc vùng (region selection) để crop thông qua YOLOv8, dự án cũng đã tiến hành tìm hiểu về các nghiên cứu trong lĩnh vực này. Sự khác biệt chính giữa các nghiêm cứu nằm ở vùng mà nó chọn và cách thức chọn.
+Kim et al [cite] tạo ra một needle-threadling policy cho tay robot UR5. Một fovea với size 142x120 cắt ra từ ảnh góc (1280x720) quanh gaze point được đo thông qua eye trachker trên operator’HMD, còn nguyên scence thì downsampled. Trong đó, fast action được inferref từ ảnh ngoại vi (peripheral image0 để di chuyển đến target trong khi slow action từ ảnh fovetad là dùng cho gắp và thread một cách chính xác. Hai hình ảnh được dùng để kiểm soát hai phase riêng biệt và không fuse vào còn một encoder. Tuy nhiên, thiết kế của policy này càn thêm eye tracker và HMD để thu thập demonstation, và tác vụ chính là xỏ kim qua lỗ chứ không có vật trong suốt.
+Tiếp theo, bài báo của Chuang et al [cite] (Look, focus, act) với plicy mang tên GIAVA (aze Integrated Active-Vision ALOHA ) dùng data human gaze để huấn luyện policy có khả năng dự đoán gaze point, sau đó áp dụng foveated tokenization  vào vision transformer. Việc này giúp Image token tiết kiệm đáng kể, giảm mạnh computation cost với thời gian traiining giảm gấp 7 lầ và infrence nhanh hơn 3 lần so với model gốc. Tuy nhiên, hệ tống này được xây dựng trên nền tảng AV-ALOHA với đánh giá trên benchmark mô phỏng.
+Ngoài ra còn có VIOLA [cite] theo hướng object-centric. Nghiên cứu này sử dụng đa dạng các vật thể cho mô hình pre-train region proposeal netwrok, với mỗi token là một vật thể và để transformr chọn ra cái liên quan nhất với tác vụ hiện tại. Đánh giá trên robot thật là tay 7-DoF Franka Emika Panda trên tác vụ Make-Coff đạt 60% succes rate. Policy này được giới thiệu như một general porposals và trong các vật thể sử dụng cũng không có vật trong suốt.
+Tóm lại, qua tham khảo từ các nghiên cứu trên, chúng đều có một phần liên quan nhỏ đến dự án và kiến trúc đề xuất mô phỏng đang được thực hiện nhưng không có cái nào y hệt hoặc trùng lặp Khong hề có cái nào dùng cho một class là đèn Halogen với công việc xếp khay  sử dụng Yolo làm detector kết hợp cùng ACT, hoạt động trên ảnh RGB và low-cost arm (So-arm101).
+        
+        3.3 Transparent Objecs
+Bản thân bài báo gốc của ACT đã có thử nghiệm với các vật trong suốt, trong đó, Prep Tape đạt succes rate nhỏ nhất chỉ với 64%. Trước đó, bài nghiên cứu ClearGraps [cite] đã hướng đến giải quyết vấn đề này bằng cách sử dụng depth camera để capture depth maps từ RGB-D input. Tuy nhiên, việc thêm một sensor nữa là trái ngược với hướng đi của nhóm về mảng tiết kiệm chi phí và sử dụng chỉ ảnh RGB nên không được áp dụng vào dự án này. Ngoài ra, bài nghiên cứu Trans10k [cite] đã cung cấp 10428 ảnh thật tự manual với phân loại các vật thể trong suốt vào class “things”, sử dụng phương thức boundary-aware giúp TransLab đạt 72.1 mIpU so với 69.0 của DeepLapV3+. Tuy nhiên, nghiên cứu trên chỉ để đosegemntation quality trên đa dạng các vật thể, khôn dành riêng cho gắp vật nhỏ trong robot learning.
+        3.4 Basis for evaluation design
+Kress-Gazit et all [cite] đã chỉ ra rằng chỉ đánh giá qua success rate sẽ bỏ lỡ đi nhiều chi tiết quan trọng. Họ khuyến nghị sử dụng thêm nhiều metric và phương pháp phân tích dữ liệu khác. Dự án này làm theo và sử dụng Frame [cite] cùng EvalCarl [cite] cho ra ba loại đánh giá trên task performance, trajectory quality và efficiency. Mỗi loại đều có thông số riêng được dùng để đánh giá hiệu quả của kiến trúc đề xuất với các baselines. Chi tiết về training potocal, statiscal tets và các chỉ số khác sẽ được disccuss thêm ở mục IV.Methodology
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+________________
+4. Comparison of Existing Systems
+[If your project involves systems or technology, compare and contrast existing systems or technologies, including their advantages and disadvantages compared to your project.]
+Nội dung so sánh sau đây sẽ gói gon trong các mô hình baslines cũng như so sánh phần cứng để người đọc có thể hiễu rõ hơn về lý do lựa chọn policy là ACT và So-arm101 để deploy của dự án. Bảng … sẽ so sánh hai baseline.
+Table 4.2. Base policies
+Criterion
+	ACT
+	SmolVLA
+	Language conditioning
+	No
+	Yes
+	Architecture
+	ResNet-18 + transformer
+	Small VLM (SmolVLM2) + action expert
+	Parameters
+	About 80M
+	About 450M
+	Training
+	From scratch for each task
+	Pre-trained on community data, then fine-tuned
+	Evidence reported by source
+	Six real tasks on ALOHA
+	3 Real tasks on SO-100 and SO-101 
+	Advantage for this project
+	Small, single-task, 
+LeRobot config available
+	Lightweight policy designed for SO-100/101, pre-trained
+	ACT. Các mô hình VLA trên một tỷ tham số được xem là nằm ngoài scope bởi scale của chúng và yêu cầu deployment vượt xa kinh phí của dự án. ACT được chọn làm policy trọng tâm không chỉ vì tính gọn nhẹ của mô hình mà còn nằm ở tác vụ đánh giá. Trong bài báo gốc của ACT có sử dụng các vật dụng trong suốt, bản trong suốt như Ziploc bag và băng keo. Việc trực tiếp sử dụng các vật liệu mang tính chất phản quang, trong suốt như đèn Halogen thế này giúp việc lựa chọn và đánh giá mô hình dễ dàng hơn, đồng thời cũng cho ra sự dễ dự đoán hơn khi cải tiến trên các vật liên quan. Lấy một ví dụ khác như model Pi0.5 [cite] thường được xem là SOTA hiện nay với 4.3 tỷ tham số, chỉ tính riêng tổng số lượng tham số đã vượt gấp 53 lần so với ACT. Đó là chưa tính đến các tác vụ tabletop manipulation của nó như fold laundry, sweep table, soft drawer, … đều không có vật trong suốt nào tương tự đèn Halogen. Chính vì thế, đưa một model như thế vào sẽ gây bất hợp lí. Ngược lại, SmolVLA thuộc cùng họ VLA với pi0.5 nhưng có lượng tham số rơi vào 450 triệu, dễ huấn luyện và xử lý hơn nhiều trong khi được hỗ trợ tốt trên So-arm101.
+
+
+Về phần cứng, dự án tiến hành đánh giá qua 3 loại tay robot phổ biến hiện nay thường được dùng trong các nghiên cứu là Franka Panda, ALOHA và So-arm101. Bảng 4. … so sánh các cấu hình phần cứng tay robot được dự án tìm hiểu.
+Bảng 4.3 Ba loại tay robot thường dùng trong nghiên cứu
+Aspect
+	Franka Emika Panda
+	ALOHA
+	SO-ARM101 
+	Platform type
+	Single-arm research manipulator
+	Bimanual teleoperation system
+	Low-cost leader-follower robotic arm system
+	Configuration
+	Single arm
+	Two robotic arms
+	Leader and follower arms
+	Degrees of freedom
+	7
+	6
+	5
+	Actuation
+	High-performance robotic actuators
+	Dynamixel-based actuators
+	Feetech bus servos
+	Main strengths
+	High precision, reliability, and advanced manipulation capabilities
+	Bimanual manipulation, teleoperation, and fine-grained demonstration collection
+	Low hardware cost, open-source design, and accessible teleoperation
+	Main limitations
+	Higher acquisition cost and hardware requirements
+	More complex setup and higher overall hardware cost than a single low-cost arm
+	Limited payload, mechanical rigidity, and precision compared with research-grade manipulators
+	Image
+	  
+
+	  
+
+	  
+
+	SO-ARM101. Đây là loại tay robot open-source và là sản phẩm từ Collab giữa RobotStudio và Hugging Face với mong muốn mang đến cho cộng đồng developer khả năng được tiếp cận công nghệ tự động hóa dễ dàng hơn. Nó được hỗ trợ rất tốt bởi hệ sinh thái LeRobot và có nhiều dự án phát triển cộng đồng kể từ thời điểm ra mắt 2024. Một cặp của nó bao gồm tay leader cho thu thập human demosntration và tay Follower để triển khai policy. Ưu điểm chính của So-arm101 nằm ở việc sử dụng các afforable bus servors với khung nhựa in 3D. Khuyết điểm nằm ở khả năng chịu tải của Servo như cái dự án chúng tôi dùng là Feetech 7.4v 12kg nhưng ở điểm chịu tải cuối thì nó chỉ có thể nâng vật dưới 250 gram và tầm hoạt động là 330 cm tính từ base. 
+Tuy đây là một tay robot nhỏ nhưng nó lại rất phù hợp với dự án. Bởi mục tiêu chính của dự án là đề xuất kiến trúc mới giải quyết bài toán xếp đèn Halogen trên vật thể trong suốt mà các policy thông thường bị yếu kém. Nó còn hợp ở mức kinh phí của một nhóm đồ án sinh viên Bachelor, khi mang đến ưu điểm cho phép deploy policy để demo mà không quá đắt đỏ để lắp ráp thành một bộ.
+Mặc dù thoạt nhìn trông có vẻ So-arm101 không có được sự uy tín, mạnh mẽ như tay Franka Emika Panda arm. Nhưng tính từ tời điểm ra mắt năm 2024, nó đã được sử dụng trong rất nhiều nghiên cứu uy tín, kể cả bài báo đăng tạp chí IEEE và các hội nghị quốc tế. Lấy ví dụ như bài báo ArmnetBenhc [cite] cung cấp data benchmark cho các tác vụ Bimanual hoặc như  Chiche et al [cite] xây dựng vision-based hand-shaowing pipeline trên loại robot này. Bài báo NeuralActuator cũng sử dụng SO-101 trong đánh giá cùng các loại tay robot khác và bản thân SmolVLA, mô hình baeline trong dự án cũng sử dụng nó.
+Điều này chứng tỏ rằng SO-101 được sử dụng cả bên ngoài những educational demosntration thông thường mà còn phục vụ cho nghiên cứu vè behaviour clonning, teleoperation, actuator model, … nhờ vào tính dễ tiếp cận, rẻ tiền, được suport lớn từ cộng đồng và được hỗ trợ bởi nhiều thư viện và nền tảng phổ biến.
+
+
+________________
+
+
+5. Gaps in the Literature/Technology
+[Identify gaps or limitations in the current research or technological systems, and how your project intends to address or improve upon these issues.]
+        5.1 Knowledge gap
+Ba field trong related work đã cho thấy việc cải tiến kiến trúc hoặc thêm sensor có thể mang lại hiểu quả nhất định. Với ACT học fine manipulation từ demonstration, VIOLA sử dụng gaze-guide kèm prposal-guide local regions vào một policy. Clear Graps giúp tương tác vật trong suốt tốt hơn thông qua geometry reconstruction từ RGB-D input. Mỗi cái đều có đóng góp riêng, nhưng liệu chúng có giúp tăng success rate thật sự trên tác vụ của dự án hay không thì vẫn là một câu hỏi nghiên cứu cần được trả lời.
+ACT chỉ đạt 64% success rate trên Prep Tape ở giai đoạn Hang. Đây là tác vụ bao gồm cắt băng keo, dán tạm nó lên gripper khác rồi dùng nó để dán lại hộp. Báo cáo về lý do succss rate nhỏ hơn so với cái task còn lại thì không rõ ràng và không được quy cho transperacy nên đây là một giả định giới hạn trong ACT của dự án, một movitation để dư án tiến hành lên vật trong suốt là đèn Halogen.
+Bên cạnh đó, đối với các vật trong tác vụ Thread Velcro thì low constract và object nhỏ được cho là nguyên nhân khiến success rate chỉ 20% và có gợi ý cải thiện vision là hướng tiếp theo. Từ đó, dự án form một chemaism hypothesis, cho mỗi input 480x640 thì resnet-18 sẽ tạo ra feature map 15x20, nên feature posotion sẽ là 32 pixels. Một objects dài khoảng 10 pixels được sample at very few positions. he receptive field of each position is much larger than 32×32, so this is a motivation based on sampling density. Nhánh Local branch trong kiến trúc đề xuất sẽ không thêm sensor information mà chỉ acllocates nhiều feature position hơn đến vùng chứa đèn. Có ba hướng giải thích cho tính khả thi của sự cải tiến này :
+   * Smapling density cao hơn trên đèn
+   * Location cue cung cấp bởi box của YOLO
+   * Thêm parameters và compuation
+Ablation study sẽ giúp giải mã rõ hơn bằng việc chạy tách riêng giữa random crop hoặc dùng box coordinates trên nhánh local. Các hướng giải thích này cũng giúp chia tách rõ câu hỏi nghiên cứu ở project oveierww là (RQ1) Liệu detector có thể localize the lamp tốt và (RQ2) liệu dùng deteor-selected crops thông qua nhánh local có làm tăng  ACT success rate, bởi thông số AP cao cũng không đảm bảo 100% policy sẽ cho ra hành động tốt hơn.
+Câu hỏi chưa được trả lời với knowldegde’s gap mà dự án tìm được là : Liệu kết hợp detector-guide local branch vào mô hình ACT có làm tăng success rate trên vật thể là đèn thủy tinh nhỏ trên low-cost arm với ảnh RGB only, và liệu nó làm tăng bao nhiêu computational scope. To the best of our knowledge, nhóm không tìm thấy nghiên cứu nào thực hiện thí nghiệm tương tự như này.
+        5.2 Application gap
+Data. Bài tán giải quyết cần ảnh của đèn halogen với bounding box cộng thêm demonstration data cho việc xếp đèn. Sau khi tìm kiếm vào 4/12/2026 trên các nền tảng tìm kiếm dữ liệu open-srouce phoe63 biến như Google, Kaggel, Roboflow và Hugging Face Hub thì không có dataset nào tương tự. Transparent objects dataset khác có thể hữu ích nhưng vẫn không thể thay thế cho đúng loại đèn, cemraview và robot này do sự khác biệt về hình dạng, reflections và background.
+Deployment. Local branches thêm detector và ResNet-18 nên sẽ làm tăng tổng lượng tham số, chinh1vi2 thế, full pipeline sẽ chạy trên máy của thành viên trong nhóm với cấu hình tương tự các dòng máy phổ thông (consumer grade). 
+        5.3 Những điểm khác biệt so với cloeset work
+Bảng 5.1 GLF-ACT so sánh với cloest ralted work
+Component
+	Kim et al. (2021)
+	VIOLA (2022)
+	Original ACT (2023)
+	GLF-ACT
+	Experimental question of this project
+	Source of local region
+	Gaze from an eye tracker
+	Proposals from a pretrained RPN, top-K
+	None
+	YOLO fine-tuned on lamp images, run on cam_head
+	Does a lamp-specific detector beat a random crop and coordinates only?
+	Information in the local branch
+	Foveal region 142×120 cropped from a 1280×720 image (adds real resolution)
+	Region features from a ResNet-18 feature map
+	ResNet-18 on the full image
+	Separate ResNet-18 on a crop taken from the same cam_head frame
+	Is reallocating sampling density enough to help?
+	Fusion
+	Two action modes: fast uses peripheral, slow uses foveal
+	Object tokens into a transformer policy
+	Image, state and latent tokens into the encoder
+	Local tokens into the ACT encoder; if no lamp is detected, the local branch receives the cam_head image
+	Does integration damage the original behavior? How does the miss rate affect results?
+	
+
+Contribution của dự án còn nằm ở controledd test cho detecotr-guide local branch bên trong AT encoder cho đèn Halogen nhỏ rong suốt trên So-arm101 cùng các phân tích về performance và cost. 
+
+
+
+
+________________
+6. Justification for the Project 
+Necessisy. Công việc xếp đèn từ khay sản phẩm sang khay vận chuyển là một công việc có thật ở KLS, mang tính repretive, mannual và thoa tác trên vật thể dễ hỏng. Online refirocenemtn cần thử sai để học, sẽ gây hư hỏng cho nhiều sản phẩm và làm hao mòn hardware nếu chạy trên thiết bị thật, còn chạy mô phỏng thì khó có thể mô phỏng được y hệt cho evironment và gặp Sim-to-Real gap sau khi huấn luyện. Behaviour clonning học trực tiếp từ hành động của minh họa của con người, cho phép mô hình sau huấn luyện có trejectory mượt và chính xác hơn. Các mô hình VLA lớn không phù hợp do ràng buộc về giới hạn tài nguyên nên ACT là compact starting point tốt nhất, để từ đó cải thiện cho ra phiên bản chạy tốt hơn nữa trong khi không làm tăng thêm nhiều weight của policy.
+Contrinbution và diffretntaion. Điểm mới chính là việc kết hợp detector-guide local branch vào ACT encoder. Dẫu cho kết quả của kiến trúc đề xuất có tốt hơn hay tệ hơn thì nó cũng giúp trả lời các câu hỏi nghiên cứu và cho ra báo cáo phân tích, làm nền tảng để dự án có thể phát triển thêm nữa về sau.
+Feasibility. Tất cả nền tảng, thư việc và tool đều có thể tìm thấy sẵn trên internet, riêng toàn bộ data dự á dùng là tự thu thập nhưng cũng sẽ được public sau. Phạm vị hoạt động, tải trọng và grippeer openning đều được đo và báo cáo rõ hơn ở phần tiếp theo. Chỉ có một risk duy nhất là kiến trúc đề xuất không tạo ra cải thiện tốt hơn so với model gốc mà chỉ làm tăng latency. Kết quả đều sẽ được đo và đánh giá.
+Bảng 6.1 Liên kết giữa gap, câu hỏi nghiên cứu và evidence
+Gap
+	RQ
+	Objective (I.3)
+	Evidence
+	What a positive or 
+negative result shows
+	Benefit of the local branch not tested with controls
+	RQ2
+	1, 6
+	Coachran’s Q test between all policies
+	Positive: the gain is tied to lamp information, not just added computation. Negative or inconclusive: report the confidence interval and the dominant failure group
+	Is the detector good enough for transparent lamps
+	RQ1
+	4
+	Precision, Recall, AP50, AP50-95, box-center error
+	Low recall: the limit is the detector, and no conclusion on the idea. High recall still needs checking in RQ2
+	Cost of the added branch
+	RQ3
+	5
+	Parameters, GFLOPs, peak RAM, full-pipeline p50/p95 latency
+	Shows what cost any gain is bought with
+	Prediction and trajectory quality
+	RQ2
+	2, 3
+	MAE, MSE, RMSE, jerk, smoothness ratio
+	Supporting evidence
+	
+
+
+
+IV. Methodology
+IV. Methodology (sample 1)
+1. Research Questions and Objectives 
+Machine-learning framing. Dự án này bao gồm hai learning problems. Cái đầu tiên là single class object detection : Một YOLO đóng vai detector tiến hành localise mọi đèn halogen từ ảnh cam_head. Thứ hai là behaviour cloning: thực hiện mapping từ input là robot state và ảnh RGB sang hành động cho six-servo-state để thực hiện tác vụ theo yêu cầu. GLF-ACT giữ lại nhánh gốc của ACT gọi là global và thêm nhánh bổ sung với encode YOLO-selected crops. Nếu không có lamp nào được detect thì branch phụ vẫn nhận được nguyện vẹn ảnh cam_head. Câu hỏi trọng tâm vẫn là liệu local branch có làm tăng sucess rate hơn so với kiến trúc gốc trên cùng bộ data.
+Comparision Protocol. ACT và GLF-ACT được huấn luyện và đánh giá trên cùng dataset theo episode level với cùng train/validation/test splits với trainning-step budget. SmolVLA là model baselines bên cạnh để mở rộng thêm so sánh. Tất cả đều được đánh giá trên cùng test epiodes và trial prootocol nhưng tất nhiên SmolVLA có lợi hơn ở VLM backbone được pretrain trong khi ACT là train from strach, tuy nhiên, điều đó cũng không thể đảm bảo nó sẽ tốt hơn ACT hay kiến trúc đề xuất ở tác vụ specific trên đèn halogen trong suốt này. Việc chọn detector YOLO và checpoint sẽ được tiến hành thông qua validation set và test set chỉ dùng đánh giá một lần.
+        a) Research Questions
+Câu hỏi nghiên cứu lớn vẫn là "Trong tác vụ xếp đèn halogen từ khay sản phẩm sang khay vận chuyển bằng tay robot SO-ARM101, việc thêm nhánh xử lý local dẫn đường bởi YOLO có tăng cường khả năng hiểu hình ảnh của vision encoder của ACT, và nhờ đó nâng cao tỷ lệ thành công của tác vụ so với mô hình gốc được huấn luyện trên cùng bộ dữ liệu hay không?"  Bảng 1.1 sau đây liệt kê ra các research questions được chia nhỏ ra hơn từ nó để có thể đánh giá chi tiết và cẩn thân hơn.
+Bảng 1.1 Sub reserch queation of this project
+ID
+	Research question
+	ML operationalisation
+	Evidence
+	RQ1
+	How accurately can a YOLOv8 detector, fine-tuned on self-collected images, localise transparent halogen lamps across lamp counts and positions, and is its miss rate low enough that the local branch receives a usable crop?
+	Train YOLOv8n, s and m. Select the model and confidence threshold on the validation split. Evaluate once on the test split.
+	Precision and recall at the chosen threshold, AP50, AP50-95
+	RQ2(a)
+	Does adding YOLO-selected crops to ACT's vision encoder raise real-robot success over original ACT (primary) and SmolVLA (secondary)?
+	Behaviour cloning. Online: trials with identical, randomly ordered initial layouts for all policies. Offline: held-out test episodes.
+	Cochran's Q on success rate. MAE, MSE, RMSE by Friedman test; Smoothness ratio, normalised jerk
+	RQ2(b)
+	Does any gain depend on lamp-specific crop appearance, on box location, or only on added computation?
+	Ablations of GLF-ACT.
+	Success rate and offline MAE, MSE, RMSE of ablations against full GLF-ACT and ACT
+	RQ3
+	What parameter, GFLOP latency and training-time overhead does the YOLO-guided branch add to ACT
+	Profile the full pipeline against ACT
+	Parameters, GFLOPs, p50/p95 latency, training time
+	H1 (online success rate of GLF-ACT exceeds that of ACT and SmolVLA) and H2 (offline metrics of GLF-ACT are not worse than those of ACT and SmolVLA) are the testable statements for RQ2.
+
+
+        b) Objectives and mapping
+Bảng 1.2 Tóm tắt các objectives
+Objective
+	Operational target
+	Answers
+	Type
+	O1 (core)
+	Observed GLF-ACT success exceeds ACT, and secondarily SmolVLA, by at least 10 percentage points in success rate over 10 trials per policy.
+	RQ2(a), H1
+	Quantitative
+	O2
+	Offline MAE (primary), MSE and RMSE on test episodes are no higher than those of ACT and SmolVLA.
+	RQ2(a), H2
+	Quantitative
+	O3
+	Smoothness ratio and normalised jerk are not higher than ACT's by more than 2 times.
+	RQ2(a), H2
+	Quantitative
+	O4
+	YOLO reaches mAP50-95 > 0.8 on the test split
+	RQ1
+	Quantitative
+	O5
+	Total parameters of the deployed pipeline, detector included, are at most twice original ACT (about 80M). GFLOPs and p50/p95 latency are reported.
+	RQ3
+	Quantitative
+	O6 (core)
+	Compare full GLF-ACT with the random-crop and box-only ablations on success counts and offline MAE. Report results whether positive or null.
+	RQ2(b), RQ1
+	Qualitative 
+	Coverage is RQ1 → O4, O6; RQ2(a) → O1–O3; RQ2(b) → O6; RQ3 → O5.
+
+
+2. Data Collection and Preprocessing
+Do kiến trúc đề xuất là sự kết hợp đồng thời của YOLO và ACT nên sẽ có 2 bộ data riêng biệt chia thành hai phần trong mục này, dự kiến nội dung mục này sẽ dài, đi từ bước quyết định số lượng thu thập, quá trình thu thập và xử lý và cuối cùng là thành phẩm. 2 bộ dataset sau khi được lọc và phân tích sẽ được public lên Kaggel và Hugging Face Hub, truy cập tùy ý thông qua link mục A của Appendix.
+Bảãng 4.2.1 Overview information of 2 datasets
+
+
+	Lamp detection
+	Demonstrations
+	Purpose
+	Locate lamps for the local branch (RQ1)
+	Behaviour cloning (RQ2)
+	Source
+	Self-collected phone images
+	Self-collected teleoperation, 2 members
+	Public data
+	0%
+	0%
+	Size
+	1,469 images
+	1,080 episodes
+	Split
+	1,028 / 294 / 147
+	756 / 108 / 216
+	Release
+	Kaggle
+	Hugging Face
+	Quyết định không sử dụng public dataset đến từ việc nhóm đã tiến hành dành trọn một ngày 4/12/2026 để tìm kiếm trên các nền tảng Google, Kaggel, Roboglow, Hugging Face Hub nhưng không có cho cả detection và demonstration. Chính vì vậy, nhóm đã tự thu thập cả 2 bộ data và xử lý cho dự án này.
+        2.1 Lamp Detection Dataset
+2.1.1 Dataset Overview
+Bộ data này chỉ bao gồm 1 duy nhất class là “halogen”, dùng cho huấn luyện detector của nhánh Local trong GLF-ACT (RQ1). Mọi thông số được chọn, kể cả procedure thu thập data, đều thông qua tham khảo và bắt chước tài liệu bài học cung cấp bởi Ultralytics Academic, đây là learning platform chính thức do Ultrlytics tạo ra để developer có thể học hỏi từ Foundation của computer vision đến tự mình fine-tune một model YOLO hoàn chỉnh. Nội dung chi tiết của course có thể được truy cập và xem trực tiếp trên internet nên báo cáo này sẽ không lặp lại toàn bộ mà chỉ trọng tâm vào những phần được áp dụng vào dự án. Tên của course này là “Building High-Performance YOLO Datasets” [cite]. 
+
+
+
+
+Bảng 4.2.2 Tóm tắt dataset
+Thành phần
+	Nguồn
+	Ảnh huấn luyện
+	Tự thu thập (100%)
+	Nhãn (bounding box)
+	Tự gán thủ công (100%)
+	Quy mô cuối
+	1.469 ảnh, 6.786 box, 1 lớp
+	Kích thước ảnh
+	256×256, RGB, JPEG 8-bit
+	Chia train / validation / test
+	1.028 / 294 / 147 ảnh (70 / 20 / 10)
+	Phát hành
+	Kaggle, giấy phép Apache-2.0, Link
+	
+
+2.1.2 Dataset’s Objectives
+Mục tiêu tạo ra bộ dataset này là để sử dụng cho huấn luyện YOLOv8n, YOLOv8s và YOLOv8m trên một class ‘halogen’. Validation set dùng cho chọn best model còn model cuối (khi so sánh cả 3) dựa trên tập test dùng 1 lần với threshold là lớn hơn 0.75 ở AP50-95 kèm so sánh trade-off giữa performance và parameter.
+2.1.2 Data Collection
+Sample Size. Thông tin cụ thể cho data collection được lấy ở phần “Define Dataset Specification” [cite] từ course trên. Trong đó, họ khuyến nghị thu thập 1500 ảnh cùng 10000 label cho mỗi class. Mức này là trong hướng dẫn thực hành, không phải ngưỡng tối thiểu cho YOLOv8. Nhóm tiến hành làm theo và thu thập được 1500 ảnh với tổng số label là 8253 cho một class duy nhất là “halogen”. Việc thiếu hụt khoảng 2000 label so với con số khuyến nghị 10000 là hoàn toàn chấp nhận được khi 80% yêu cầu đã được thỏa mãn. 
+Capture. Ảnh được chụp thông qua điện thoại samsung galaxy A57 với góc nhìn từ trên xuống, background là mặt bàn gỗ của lớp học, các vật liên quan là từ 1-6 đèn Halogen xuất hiện trong hoặc ngoài khay carton, cứ mỗi một lần thì xáo trộn vị trí và setup của chúng một lần để tạo nên sự robust cho dataset. Thông tin cụ thể hơn về quá trình capture được thể hiện ở bảng 4.2.3. Hậu thu thập ảnh được kiểm tra bằng mắt, có 31 ảnh bị nhiễu - nhòe do chuyển động nên bị xóa bỏ.
+Bảng 4.2.3 Thông tin thu thập
+Thiết bị
+	Samsung Galaxy A57
+	Độ phân giải ảnh
+	480×640
+	Chế độ thu
+	Ảnh tĩnh
+	Góc nhìn
+	Hai hướng: từ trên xuống và xiên nghiêng; tỉ lệ ảnh mỗi hướng không được ghi lại
+	Bối cảnh
+	Mặt bàn gỗ lớp học, có hoặc không có khay carton
+	Số đèn mỗi ảnh
+	1–7 theo thiết kế thu thập
+	Loại đèn
+	Một loại đèn halogen; số mẫu vật lý riêng biệt: 7
+	Ánh sáng
+	Ánh sáng phòng thông thường, không dùng flash
+	Phiên chụp
+	1 phiên, 3 giờ, ngày 5/12/2026; người chụp: Anh Quan
+	Tay robot / gripper trong khung
+	Không
+	
+
+Annotation. Sau khi thu thập, nhóm tiến hành data labelling bằng tay thông qua công cụ tạo Bounding box trên Roboflow. Công việc cụ thể là tạo bounding bao trùm lên mỗi đèn Halogen trong ảnh cho đến khi đủ hết số lượng trong ảnh, lăp lại ở ảnh mới đến khi hoan2 thanh2 hết dataset.. Từ đó, mỗi sample kết quả để cho ra dataset sơ bộ bao gồm hai thành phần : images.jpg (ảnh gốc) và label.txt (thông tin các tọa độ bounding box trong ảnh). Quy tắc labelling cho detection là làm và phòng tránh 10 mistake phần từ “Annotation Best Practices” [cite] từ cùng course, bao gồm : Extrapolating the object's shape,  Imprecise boxes, Inconsistent conventions on similar objects, Missing annotations, Wrong class, Empty or stray annotations,  Duplicated boxes, Unclear guidelines Outlier images. Augmentation-induced ambiguity. Quy ước tạo BB quanh đèn: box bao toàn bộ đèn. Các trường hợp đèn bị che một phần thì chỉ bao box quanh phần lộ diện nếu nó lộ diện trên 25%, hai đèn chạm nhau sẽ có BB gần khít nhau và overlap nhỏ, phản chiếu trên mặt bàn thì hầu như không có do mặt bàn gỗ, đèn cắt ở mép ảnh vẫn được giữ lại và bao boudning box nếu nó hiện diện trện 25%.
+Hình 4.2.1 bên dưới thể hiện các mẫu sample đã được thêm bounding box ở các bóng đèn halogen trong ảnh. Quy trình từng bước thực hiện sẽ được thể hiện rõ ở bảng 4.2.4.
+Hình 4.2.1 Sample image hậu label
+ Examples from the lamp dataset with their boxes 
+ 
+Bảng 4.2.4 Quy trình thực hiện thu thập data
+Bước
+	Việc làm
+	Kết quả
+	1
+	Chụp ảnh tĩnh bằng điện thoại theo hai hướng: từ trên xuống (mô phỏng cam_head) và xiên nghiêng (mô phỏng cam_side); xáo trộn vị trí đèn sau mỗi lần chụp
+	1.500 ảnh
+	2
+	Kiểm tra chất lượng bằng mắt, loại ảnh nhiễu do motion
+	1.469 ảnh
+	3
+	Gán nhãn thủ công từng đèn bằng bounding box trên Roboflow
+	Ảnh .jpg + nhãn .txt (YOLO)
+	4
+	Xuất ra data hậu label
+	1.469 ảnh
+	5
+	EDA; kiểm tra và chỉnh sửa các ảnh bị flag bằng mắt người sau khi phân tích
+	Giữ lại toàn bộ ảnh
+	6
+	Chia train/validation/test
+	1.028 / 294 / 147
+	
+
+2.1.2 Data Cleaning
+Dự án follow thực hành theo phần “Dataset Quality Control” [cite], tiến hành với 6 checks phù hợp nhất : 
+   * Missing Label : Không có ảnh nào bị thiếu object cần label
+   * Wrong or invalid classes : Không bị lỗi đặt nhầm class “Halogen” sang class khác
+   * Malformed or degenerate box : Không tìm ra box nằm ngoài ảnh
+   * Duplicates : Đã lọc và bỏ các ảnh trùng lặp, số duplicate là 0
+   * Blurrie : Đã loại bỏ ảnh mờ, số ảnh mờ nhòe không rõ vật thể là 31
+   * Class imbalance : Chỉ có một class duy nhất là “Halogen” nên dataset không bị imbalance
+Kết quả cuối cùng khi bỏ ảnh nhòe và hậu labeling là 1 bộ dataset bao gồm 1469 ảnh với 6786 được resize về 256x256. Dataset này không chứa ảnh tăng cường. Augmentation chỉ áp dụng trực tiếp trên tập train; ba mô hình dùng cùng protocal và cùng seed; validation và test không bị biến đổi. 
+
+
+2.1.3 Data Analysis (EDA)
+Bản phân tích chi tiết và nguồn của figures dùng bên dưới sẽ nằm trong file EDA_YOLO.ipynb cung cấp trong repo github của dự án, link sẽ được đính kèm tại Appendix. Các kỹ thuật trong đây được sử dụng trực tiếp từ “Preprocessing Annotated Data” trong guides của Ultralytics [cite], cụ thể sử dụng các kỹ thuật được liệt kê nằm ở mục (1) Statistical EDA Techniques gồm tính mean, median, std and range; (2) Audit Labels with a Script và (3) Visual EDA Techniques với scatter plot, heatmap, …
+   1. Class and label statistics
+Bộ dataset sau khi làm sạch có tổng cộng 1469 ảnh và 6786 box trên một class, điều này cho ra kết quả là trung bình có 4.62 box/ảnh (range từ 1-7). Biểu đồ tần suất (4.2.2 a) (Histogram) về số lượng boxes trong mỗi ảnh cho biết khoảng 40% tổng số ảnh trong data (600 ảnh) có đúng 6 box, nhỏ nhất là 10 ảnh với 7 box, không có ảnh nào là không có bounding box. Điều này cho thấy việc kiểm tra và làm sạch đã chính xác với không có sample nào bị lỗi. Ngoài ra, do chỉ có 1 class là ‘halogen’ (ratio 1.0) nên distributions (sự phân bổ) quan trọng thuộc về số lượng lamps mỗi ảnh, kích cỡ box và box position, được thể hiện qua bảng 4.2.5.
+Bảng 4.2.5 Các thông số cơ bản về bounding boxes trong dataset.
+Box statistic
+	Mean
+	Median
+	Std
+	Min
+	Max
+	Width (fraction of image)
+	0.0822
+	0.0801
+	0.0208
+	0.0225
+	0.1875
+	Height (fraction of image)
+	0.0781
+	0.0752
+	0.0205
+	0.0176
+	0.1924
+	Area (fraction of image)
+	0.0066
+	0.0056
+	0.0029
+	0.0011
+	0.0291
+	Aspect ratio (w/h)
+	1.10
+	1.21
+	0.30
+	0.24
+	4.44
+	
+
+Từ bảng trên, ta dễ có được một box trung bình có kích thước 21 x 20 pixels ở độ phân giải 256x256, hoặc nếu normalize vào range [0,1] thì là vùng 0.0064 ~ 0.64% của mỗi bức ảnh.
+Vận dụng Tukey IQR để tìm Outlier, ta có Q1 = 0.004445 (Dưới 25% số lượng ảnh có bounding box chiếm 0.44% vùng trên ảnh) và Q3 = 0.008425 (Trên 75% số lượng ảnh có bounding box chiếm khoảng 0.84% vùng trên ảnh), từ đó ta có IQR = Q3 - Q1 = 0.00398, tức có nghĩa khoảng 50% số lượng ảnh có bounding box chiếm vùng 0.39% trên ảnh. 
+Từ đó ta tính được chặn trên (Upper Boundary - UB) và chặn dưới (Lower Boundary) để tiếp tục các ảnh có box size không hợp lệ: 
+   * LB = Q1 - 1.5 x IQR = -0.001525, nếu bounding box tồn tại thì không thể là âm được nên kết luận không có small outliers.
+   * UB = Q3 + 1.5 x IQR = 0.014395 (1.44% diện tích ảnh), lọc ra được 97 large outliers. Do lỗi thuộc về bounding box nên ảnh vẫn được giữ lại, tất cả lỗi đều là do BB quá rộng hơn so với vật nên được hiệu chỉnh rồi thêm lại vào dataset chứ không xóa bỏ. 
+Ảnh 4.2.2 bao gồm ba sơ đồ lần lượt thể hiện các nội dung : (a) Số lượng đèn ở mỗi ảnh - tính bằng đếm BB; (b) Heatmap về sự phân bổ vị trí của box trong ảnh; (c) Biểu đồ spot về phân bổ size và kích thước của các BB. Ta có thể thấy phần lớn các BB tập trung quanh vùng trung tâm ảnh, nhưng do có sự khác nhau về góc chụp và zoom gây nên hai sự phân bổ gần nhau về độ cao và chiều dài giữa ác BB.
+Ảnh 4.2.2 Tổng hợp các biểu đồ phân tích BB
+  
+ 
+Pixel statistics. Thông số của cường độ piel trên các ảnh được thể hiện ở bảng 4.2.3 làm tiền đề cho việc lọc data kỹ hơn.
+Bảng 4.2.6 Các thông số cơ bản về Pixels
+Per-image statistic
+	Mean
+	Std
+	Min
+	Max
+	Q1
+	Q3
+	IQR
+	Lower fence
+	Upper fence
+	Brightness
+	0.571
+	0.017
+	0.513
+	0.613
+	0.5621
+	0.5826
+	0.0204
+	0.5315
+	0.6132
+	Contrast
+	0.170
+	0.012
+	0.126
+	0.215
+	0.1632
+	0.1764
+	0.0133
+	0.1433
+	0.1963
+	Sharpness
+	519.6
+	104.7
+	196.8
+	1064.6
+	451.07
+	577.63
+	126.56
+	261.24
+	767.46
+	
+
+Brigntness. Thông qua tính toán về Brightness, độ sáng trung bình trên toàn ảnh là 0.571, ở ngưỡng trung vừa đủ sáng và hạn chế khi dao động từ 0.53-0.61. Với LB = 05315 và UB = 0.6132, ta lọc được 45 ảnh quá tối và 2 ảnh quá sáng. 
+Contract. Tương tự, độ tương phản (constrant) đo lượng variations in pixel intention mang đến kết quả chỉ rơi vào 0.17, đây là low constract và cho thấy rằng pixel intensities là relavtively similart giữa các ảnh. Lọc thông qua LB = 0.1433 và UB = 0.1963, chúng ta lấy được 30 ảnh dưới ngưỡng LB.
+Sharpness. Cuối cùng là độ sharpness cho biết độ rõ ràng của các details và edges bên trong ảnh với trung bình rơi vào 519.6, đây là ngưỡng tốt và sau khi lọc với LB, UB thì chỉ khoảng 28 ảnh có độ sharpness có vấn đề.
+Tuy nhiên, một quy tắc khi thực hiện việc phân tích và tìm hiểu dữ liệu này đó là các ảnh bị báo cáo (dưới B hoặc trên UB) đều phải được kiểm tra bằng mắt người trước khi quyết định xóa bỏ để tránh gây hao hụt dataset. Sau khi đánh giá mannualy, chúng tôi quyết định giữ lại toàn bộ vì các ảnh được cho là lỗi này còn trông khá rõ để huấn luyện YOLO.
+   2. Splitting data
+Sau khi phân tích và lọc dữ liệu, cộng việc tiếp theo chuyển sang phần phân chia dataset một cách phù hợp và sẵn sàng cho trainning model. Sử dụng một seed (42) và phân chia tổng số ảnh thành 70% cho trainning set, 20% cho valida set và 10% cho test set. Phần trăm chia được chọn như vậy là follow theo hướng dẫn từ “Prepocessing Annoateted Data” ở mục “Splitting the Dataset” trong guides chính thức của ultralytics [cite], đây là lựa chọn phù hợp khi tham khảo giữa nó là một lựa chọn khác là 70/15/15 nếu theo bản của academy ultralytics [cite] trong mục ‘Split the Dataset Correctly”.
+Do dataset này chỉ có một class duy nhất, ‘halogen’, nên việc đảm bảo không bị imbalance rơi vào số lượng BB trong ảnh ở mỗi tập data do chúng có range từ 1-7 box. Kết quả chia được thể hiện trong bảng 4.2.3.
+Bảng 4.2.7
+Split
+	Images
+	Boxes
+	% images
+	% boxes
+	Brightness
+	Contrast
+	Train
+	1,028
+	4,734
+	70.0
+	69.8
+	0.571
+	0.170
+	Validation
+	294
+	1,369
+	20.0
+	20.2
+	0.571
+	0.171
+	Test
+	147
+	683
+	10.0
+	10.1
+	0.573
+	0.169
+	
+
+Tóm tắt sau khi chia, tập train có 1028 ảnh với tổng số lượng box là 69.8% trên toàn data. Tiếp đến ta có valid là 294 ảnh và test là 147 ảnh, với lượng box cũng gần tương đương (20.2% và 10.1%). Khi tính lại mean của brightness và contracts trên từng tập chia, ta thấy được sự chệnh lệch gần như không tồn tại khi largest difference là 0.0002.
+   3. Limitations
+Dự án thừa nhận bộ dataset này có một vài hạn chế, tuy nhiên chúng sẽ không làm được ảnh hưởng nghiệm trọng nào lên kết quả. 
+(1) Low robustness. Tất cả ảnh đều được chụp ở vài scene hạn chế với background chính là mặt bàn gỗ. 
+(2) Number of label lower than guides. Tổng số labels sau khi lọc là 6786 - khoảng 68% so với hướng dẫn gốc của tài liệu là 10000. 
+(3) Small Box. Box hơi nhỏ, với trung bình là 21x20 ở size 256x256. 
+(4) Center-focus location distribution. Đa số các box đều chỉ tập trung quanh vùng trung tâm hình ảnh.
+Các hạn chế này có thể được khắc phục nhanh chóng bằng cách tăng kích cỡ ảnh hoặc bổ sung thêm data, nhưng đó là cho future work. Còn hiện tại, chúng tôi sử dụng bộ dataset đã hoàn thiện lọc và phân tích này để sử dụng cho các stage tiếp theo trong dự án.
+   4. Release files
+Bộ dữ liệu gồm 1.469 ảnh RGB 256×256, JPEG 8-bit, 6.786 box, chia 1.028 / 294 / 147, định dạng Ultralytics YOLO (mỗi tập có images và labels). Bộ dữ liệu phát hành trên Kaggle https://www.kaggle.com/datasets/giaphatnguyen/vista-halogen-lamp-detection/data , giấy phép Apache License 2.0; mã EDA và huấn luyện nằm tại repository github.
+
+
+2.2 Human Demonstration Dataset
+2.2.1 Dataset overview
+
+
+Bảng 4.2.8 Thông tin cơ bản về data
+
+
+Item
+	Demonstration set
+	Size
+	1,080 planned episodes
+	Self-collected / public
+	100% / 0%
+	Split
+	Episode-level | 70/10/20
+	Release
+	Hugging Face: Skynet_Halogen_FULL
+	
+
+Cho bộ data huấn luyện các behaviour clonning policy này thì sử dụng 0% public dataset. Lý do nằm ở sự khác biệt về vật thể và phần cứng (halogen, So-101) so với các bộ data phổ biến như Open X-Embodiment[cite] và Droid [cite]. Protocol cho thu thập và phân tích bộ này được tham khảo dựa vào Mimic-one workflow [cite] và “DATA SCALING LAWS IN IMITATION LEARNING FOR ROBOTIC MANIPULATION” [cite]. Công việc thu thập sẽ do Anh Quan và Duy Sơn thực hiện.
+2.2.2 Task and Success
+Ở đây chỉ có một tác vụ duy nhất là xếp đèn Halogen, do giới hạn hoạt động của phần cứng nên sẽ giới hạn trong tầm 1-3 đèn. Công việc đó là di chuyển từ 1-3 đèn từ khay sản phẩm (đen) sang khay vận chuyển (nâu). Một epsiode được tính là từ lúc bắt đầu công việc trên, hoàn thành rồi trở về vị trí resting. Để tránh lặp lại văn dài thì từ đây xin gọi khay sản phẩm là khay A (lấy) và khay vận chuyển là khay B (nhận).
+Slots : Được đánh số như hình 4.3, đèn ở slot i trong khay sản phẩm sẽ đến địa điểm slot i bên khay vận chuyển. Nếu khay A ở bên trái thì quy tắc pick-and-place bắt đầu từ trái sang phải, còn nếu khay A ở bên phải thì ngược lại, đi từ phải sang trái với vị trí i đầu tiên ở bên phải.
+Per-lamp success. Được tính là thành công khi đèn bỏ vào đúng ô. Tượng tự, epsiode sucess : tất cả đèn trên khay A đều được chuyển vào đúng vị trí ở khay B.
+Recovery episodes. Chỉ giới hạnh cho destination-tra failures state (lamp on a rim, tilted in its hole, mis-seated). Đèn bị rơi vỡ là out of scope vì tụi nó làm bằng glass. Recovery sucess là đèn được nhặt lên, đặt lại vào đúng vị trí mà không hư hỏng. Episode sẽ bắt đầu ở frame đầu tiên và kết thúc ở frame khi robot trở về trạng thái nghỉ. 
+Insruction. Chỉ dùng một dòng instruction cho data là “pick up the lamps from the black tray and place them into the brown tray”, mặc dù ACT không hỗ trợ ngôn ngữ nhưng nó sẽ phát huy tác dụng lúc train SmolVLA và để cho người khác dùng được bộ data này tiện hơn để huấn luyện các VLA khác. 
+2.2.3 Layouts and acounting
+Từ trên camera phía trên robot nhìn xuống bàn (cam_head view), dự án chia mặt bàn trong khung hình ra làm 6 vị trí (3x2). Set A là các vị trí phía bên trái (3 vị trí), còn set B là ngược lại ở bên phải (3 vị trí). Bảng 4.8 thể hiện chi tiết về việc bố trí chia và thu thập.
+Bảng 4.8 Quotas per position
+Lamp count
+	Layouts
+	Nominal per layout
+	Pilot (A)
+	Main
+	1
+	3 (slot 1, 2, 3)
+	18
+	4
+	14
+	2
+	3 (pairs 1-2, 2-3, 1-3)
+	18
+	4
+	14
+	3
+	1
+	54
+	12
+	42
+	Nominal per position
+	
+
+	162
+	36
+	126
+	Recovery
+	
+
+	18
+	n/a
+	18
+	
+
+Giải thích kỹ hơn về quy trình thu thập ở set A (khay A bên trái, khay B bên phải). Pilot là các lần chạy thử để xem có lỗi hay gặp cản trở gì không trước khi chạy thích thức (Main), nhưng nếu pilot không lỗi thì vẫn sẽ gộp chung nó vào data cuối và xem đó như 1 episode để học bình thường. Mỗi layout, ví dụ là một đèn ở slot 1 sẽ có 4 lần chạy pilot và 14 lần chạy main, tổng cộng nó được 18 lần. Tính tổng thể cho 1 task (ví dụ là 1 đèn ở cell (1,1)) là 54 episode, vượt qua ngưỡng tối thiểu 50 episode được yêu cầu bởi Hugging Face LeRobot's end-to-end tutorial for imitation learning on physical robots [cite]. Nên mỗi cell sẽ đóng góp 162 episode, tính riêng ở set A = 3 x 162 = 486 epsiodes, kèm thêm 54 recovery episode nhằm minh họa sửa lỗi cho robot thì mỗi bên được tổng 540 epsiode. Set B, nửa phải, sẽ chỉ là đối nghịch vị trí nhưng số lượng tượng tự. Tổng kết ta được dataset 1080 epsiode.
+2.2.4 Controlled variation
+Lightting. Chỉ dử đèn trần nên độ sáng là như nhau, không có ghi lại chính xác on số cho mức độ sáng nhưng khoảng cách từ trần tới bàn vào cỡ … mét.
+Tray offset and rotation. Khay A va B được đặt theo phương ngang, nằm cạnh nhau trong quá trình thu thập nhằm giúp policy dễ hiểu được quy tắc xếp theo thứ tự hơn. Tất cả đều nằm trong tầm với của tay là 330 cm với góc quay trong khoảng xoay 180 của servo base.
+Lamp seating. Được thay đổi theo quy tắc vị trí của các ô.
+Start pose là rest pose và hầu như không có vật gì cản trở trong môi trường thu thập.
+2.2.5 Staged protocol and manifest 
+Nội dung của mục này để làm rõ hơn protocol thu thập data. Tổng số lượng thu thập dự kiến sẽ là 1080 với mỗi cell là sự kết hợp của postion x lamp count x layout
+Pilot : Đây là những lần chạy được xem là chạy thử trước khi bắt đầu chính thức để biết xem có gì gây cản trở, lỗi cho quá trình thu thập hay không. Tổng cộng sẽ có 108 eipsides pilot cho mỗi set (ám chỉ các cell ở nửa trái hoặc phải), nếu các eipside này tốt và bình thường thì vẫn được thêm vào data cuối - nằm trong số dự kiến.
+Main : 378 epsiodes ở mỗi set, đảm bảo đủ số lượng và thực hiện full quy trình trong 60 giây.
+Routine: Đặt tray lần lượt qua các cell, chạy thử pilot, đặt đèn vào vị trí, bấm record, teleope theo thứ tự slot i ở A tới i ở B, lặp lại cho đến khi đủ thì đổi vị trí hoặc thêm đèn.
+Review : Người thứ 3, Minh Đức, không phải 1 trong 2 người thu thạp sẽ tiến hành review mọi pilot epiosdes và 25% main epsiode để đánh dấu cái nào bất thường nhằm đảm bảo data sạch và dùng được.
+2.2.6 Acceptance and attempt accounting 
+Đèn phải visisnle ở ít nhất 1 trong 2 camera (head_side) trong suốt quá trình thu thập, đặc biệt là cam_wrist nên phải được nhìn thấy để biết vị trí và vật thể gắp. Tốc độ đều và ổn định giữa các lần thu thập.
+Các recordings được xem là invalida khi video từ camera bị lỗi, bị sai thứ tự hoặc nhiễu mờ.
+Execution failures (drop, failed grasp, time-out, operator intervention) are discarded and re-recorded. They were not individually logged, and the funnel reports only what exists: 
+Bảng 4.9 data accounting and auditability 
+Stage
+	Source
+	Reported
+	Kept
+	dataset metadata
+	yes
+	Quarantined
+	integrity-script output
+	yes
+	Discarded and re-recorded
+	per-session tally, if one exists
+	no
+	Policy trials (pilot)
+	pilot trial log
+	yes 
+	Total attempts, cause of each failure
+	not recorded
+	no
+	
+
+Một giới hạn thừa nhận là không có ghi rõ epsidoe ở thứ tự nào bị fail trong quá trình thu thập do rớt bể. Bản full được realse public là các demonstration đã được hoàn thiện và không có lỗi.
+2.2.7 Recording contract
+Item
+	Value
+	Format
+	LeRobotDataset v3.0 via LeLab
+	Rate / cameras
+	30 Hz; cam_head, cam_wrist, cam_side, 640×480 RGB
+	State
+	follower joints in degrees plus gripper 0–100
+	Action
+	leader joint positions, same order and units, absolute
+	
+
+Action semantics : Mọi thông số joint state (góc quay servo) sẽ được gửi từ tay Leader sang tay Follower mà không có chỉnh sửa gì thêm.
+Chunking. Một sample được quan sát tại thời điểm t với hành động a_t … a_{t+49} (1.67 s). Mỗi run từ model luôn là 1 chunk với 50 actions.
+2.2.8 Operators, arm limits and collection record
+Operators. Dự án chia cho hai người điều khiển (operators) để thu thập dataset là Duy Sơn và Anh Quân, một người sẽ bấm may và sắp xếp môi trường, người còn lại sẽ điều khiển leader. Sau khi xong mỗi cell, 162 episodes, thì đổi lượt một lần, làm như vậy cả hai sẽ có đều 3 lượt để thực hiện, tăng tính robust cho trajcetory. Calibration được check ở đầu mỗi session và sau khi swap. Giới hạn hoạt động của cánh tay được  trình bày trong bảng 4.10 bên dưới.
+Bảng 4.10 Arm limits
+Quantity
+	Value
+	Consequence
+	Effective reach / working range
+	about 330 mm / 100–280 mm from base
+	all 6 positions and both trays must fit
+	Payload at maximum reach
+	about 250 g
+	lamp must be well below it
+	Gripper opening
+	about 50–54 mm
+	lamp must fit with margin
+	Feasibility rule : mass ≤ half the payload, and grasp-axis width ≤ 90% of the opening (45 mm at 50 mm).
+
+
+Bảng 4.11 Collection record
+Session
+	Date
+	Operator
+	Set / position
+	Kept
+	Quarantined
+	Discarded
+	Arm issues
+	1
+	4/12/2026
+	Duy Sơn
+	Cell (1,1)
+	180
+	0
+	0
+	None
+	2
+	4/12/2026
+	Anh Quân
+	Cell (2,1)
+	180
+	0
+	0
+	None
+	3
+	4/12/2026
+	Duy Sơn
+	Cell (3,1)
+	180
+	0
+	0
+	None
+	4
+	8/12/2026
+	Anh Quân
+	Cell (1,2)
+	180
+	0
+	0
+	None
+	5
+	8/12/2026
+	Duy Sơn
+	Cell (2,2)
+	180
+	0
+	0
+	None
+	6
+	8/12/2026
+	Anh Quân
+	Cell (3,2)
+	180
+	0
+	0
+	None
+	
+
+2.2.9 Data Analysis
+   1. Scale and cleaning
+Tổng số data hậu thu thập là 1080 epsiodes, không có cái nào bị trùng lập. Tổng số frames là khoảng 704179 freams với thời lương kéo dài lên đến 6 giờ 52 phút, tổng thời gian được tính từ frames/30hz, thời gian thu thập thực tế lâu hơn nhièu. Bảng 4.2.12 sẽ là kết quả của inegerity checks cho kiểm tra sơ bộ trước khi vào bước phân tích sâu số liệu.
+Table 4.2.12. Integrity checks (1,080 episodes)
+Check
+	Result
+	NaN in action, state
+	None
+	Frame index and global index
+	Continuous
+	Timestamp vs frame_index / 30
+	Match
+	Video time span in metadata vs episode length, 3 cameras
+	Match (metadata only; does not prove synchronisation)
+	   2. Duration and gripper activity
+Duration. Bảng 4.2.15 là tổng hợp về độ dài của episode. Việc một epiosde dài hay ngắn có thể chỉ ra nhiều ý nghĩa, một epsiode ngắn có thể là do số lượng đèn cần xếp thấp (ví dụ như 1), ngược lại nhiều đèn thì sẽ làm tăng thời lượng lên. Các yếu tố thao tác cũng thời thể làm biến thiên thời gian epsiodes, trong bộ data này thì trung bình duration của chúng là 21.4 giây và dao động quanh mốc đó (sd) là 7.9 giây, cỡ 37% giá trị của mean (sd/mean). Trong đó, 90% epiosdes nằm trong khoảng 10.6s - 36.8s, số liệu chi tiết xem qua bảng 4.2.14 và minh họa bởi hình 4. .
+Table 4.2.15. Episode duration
+Statistic
+	1080 episodes (s)
+	Mean
+	21.4
+	SD
+	7.9
+	Median
+	20.0
+	P5–P95
+	10.6–36.8
+	Min–max
+	8.0–44.7
+	SD / mean
+	0.37
+	
+
+Figure 4.2.2. Episode duration of the 1080
+ Title: Figure 4.2.2. Episode duration of the 88 - Description: Figure 4.2.2. Episode duration of the 886 retained episodes (frames / 30 Hz). Mean 21.4 s, median 20.0 s; right tail to 44.7 s. 
+
+Gripper. Sự phân bổ của số lượng gripper peak được phân bổ trong bảng 4.2.15, thể hiện activity của gripper. Không nên ngộ nhận rằng mỗi peaks là một hành động gắp-thả đèn mà còn phụ thuộc vào hoạt động của người thu thập. Mỗi epsiode đều có ít nhất 1 peaks, range kéo dài từ 1-8 với trọng tâm là 2-4-5 đỉnh (312, 278 và 207 episodes). Epsiodes có duration dài thì khả năng số lượng peaks cũng nhiều hơn. Ví dụ minh họa của episode 100 được thể hiện ở hình 4.2.3.
+4.2.15 Gripper peaks per episode 
+Peaks
+	1
+	2
+	3
+	4
+	5
+	6
+	7
+	8
+	Episodes
+	4
+	312 
+	168 
+	278 
+	65
+	207 
+	40
+	6
+	
+
+Figure 4.2.3. Example episode 100th: joint commands (top) and gripper command and state with the detected peaks
+ Title: Figure 4.2.3. Example episode (episode 1 - Description: Figure 4.2.3. Example episode (episode 100): joint commands (top) and gripper command and state with the detected peaks (bottom; prominence 8, at least 15 frames apart). 
+
+   3. Joint Signals
+Trong phần này sẽ nói về các joints signals, còn có thể hiểu là khoản (vùng) hoạt động của servo được ghi nhận theo đơn vị tương ứng với “degree” cho dataset. Theo ghi nhận, SO-101 sử dụng 6 servo tạo thành 6 joints  (6 DoF) với vùng hoạt động khác nhau bao gồm: Shoulder_pan (110 độ) , Shoulder_lift (100 độ), Elbow_flex (96 độ), Wrist_flex (95 độ), Wrist_roll (320 độ), Gripper (87 độ). Nguyên nhân có các giới hạn nằm ở bản thân phần cứng của SO-101 khi design được tạo ra cho mục đích hoạt động gắp-cằm nắm. Bảng 4.2.18 thể hiện chi tiết số liệu cho thông số hoạt động của mỗi joint.
+Table 4.2.18. Action per joint
+Joint
+	Mean ± SD [min, max]
+	P1–P99
+	Reference limit
+	Mean (state − action)
+	Shoulder pan
+	−5.8 ± 30.0 [−69.8, 76.7]
+	−63.9 … 67.3
+	±110
+	−0.07
+	Shoulder lift
+	−47.7 ± 39.9 [−113.5, 73.9]
+	−108.9 … 32.2
+	±100
+	+2.67
+	Elbow flex
+	45.2 ± 35.0 [−98.0, 98.2]
+	−55.6 … 96.7
+	±96.83
+	+3.87
+	Wrist flex
+	49.9 ± 22.3 [−71.2, 104.0]
+	−5.8 … 94.3
+	±95
+	+0.65
+	Wrist roll
+	17.8 ± 28.5 [−66.7, 128.4]
+	−36.4 … 94.0
+	−157.21 … 162.79
+	−0.11
+	Gripper
+	6.9 ± 9.8 [0, 87.3]
+	0 … 39.5
+	−10 … 100
+	+0.71
+	Figure 4.2.5. Action distribution per joint over 1080 episodes. Red dashed lines: reference limit of the arm model; black line: median. The unit is not recorded in the files. X-axis: Joint command value. Y-axis: Number of recorded frames with command values in each corresponding interval.
+  
+
+Instruction strings. Bộ data bao gồm hai string chủ yếu được lăp đi lặp lại qua các task là “pick up halogen from the black tray, place it into the brown tray” (từ episode 1-639) và “pick up the halogen from the black tray and move to the brown tray ” (từ episode 649-1080). Mặc dù ACT không trực tiếp sử dụng lanague nhưng nó là cần thiết để chạy các gernalist model basleine để so sánh kèm như SmolVLA.
+   4. Data split
+Nhằm đảo bảo quá trình trainning được fair và đánh giá đầy đủ, bộ dữ liệu 1080 epsiodes này sẽ được phân chia ngẫu nhiên vào train/validation/test set theo tỷ lệ 70/10/20% (756/108/206). Trong đó, train set là data dùng cho huấn luyện nên chiếm tỷ lệ lớn. Theo Mandlekar et al [cite] thì họ quá trình trainning không dùng validatin do nghiên cứu của họ bảo rằng kết quả giữa các checkpoint trên tương tác thật có thể khác biệt nhiều, nhưng dự án vẫn sử dụng 10% cho validation để chọn ra chekcpoint có val loss nhỏ nhất nhằm lấy đó làm cơ sơ để chọn cục thể checkoint đó. Cứ mỗi 10 step thì valid sẽ chạy 1 lần để đánh giá và thực hiện chọn. Riêng 20% test set là bản sử dụng một lần để đánh giá độ tốt của policy trên các tình huống chưa từng gặp. Tất cả các policy dùng cho so sánh đều sẽ chạy cùng một bộ phân chia dữ liệu với ID cụ thể nhằm tránh nhầm lẫn hoặc leakage.
+   5. Release
+Data này sẽ được public trên Hugging Face Hub với tên “MinhDuk/Skynet_Halogen_FULL”, có license Apache 2.0, link được cung cấp cụ thể ở mục A của Appendix. Bản release bao gồm 1080 episodes đã qua chỉnh sửa và làm sạch với datasheet trong description tham khảo theo Gebru et al [cite]. Bất cứ ai cũng đều có thể tham khảo và sử dụng bộ data này của nhóm. Lưu ý lại một lần nữa, đây hoàn toàn là data tự thu thập cho tác vụ xếp đèn Halogen từ khay A sang khay B với mục đích dùng cho huấn luyện Behaviour clonning policy. Qúa trình training cũng như đánh giá đều chỉ sử dụng bộ tự thu thập này và không dùng bất cứ data public nào khác.
+________________
+3. Model Training and Validation
+[Describe the machine learning models considered and the reasons for the final model choice, including technical specifications and configurations of the model.]
+[Detail how the model will be trained and validated, including information on data splitting methods, cross-validation techniques, and the metrics used for evaluation.]
+
+
+
+
+________________
+4. Evaluation Metrics
+[Identify the metrics that you will use to assess the performance of the model, such as accuracy, F1 score, ROC AUC, etc.]
+
+
+
+
+________________
+5. Implementation Plan
+[Describe in detail how the model will be implemented, as well as any tools or technologies used to support this process.]
+1 trang
+
+
+________________
+6. Ethical Considerations
+[Discuss ethical issues that may arise when applying machine learning, including data privacy, accuracy, and how to handle data fairly.]
+1 trang
+
+
+________________
+7. Ethical and Safety Considerations
+[Discuss ethical and safety issues related to the deployment and testing of the RL agent, especially in scenarios that might impact the real world.]
+1 trang
+
+
+[Note: By adjusting and supplementing the content appropriately for the "Methodology" section, you will help ensure that this part accurately reflects the approach and specific challenges of the AI capstone project.]
+
+
+
+
+________________
+
+
+V. System Design and Implementation
+[Provide the final system design and implementation following the template as part II in the Report #5]
+1. AI Model Integration
+[Describe how the AI model is integrated into the larger system, including the interface and data exchange between the AI model and other system components.]
+
+
+
+
+2. Data Flow and Processing
+[Illustrate and describe the data flow through the system, from data collection, processing, to data analysis and result presentation.]
+
+
+
+
+3. Deployment Strategy
+[Detail how the system will be deployed, including the deployment environment and deployment procedures.]
+
+
+
+
+4. Scalability and Maintenance
+[Discuss how the system is designed to handle growth and future maintenance, including system updates, scalability, and version management.]
+
+
+
+
+[Note: By providing a detailed view of the AI solution's design and implementation in this section, you will help readers understand the technical and systematic approach you have applied to your capstone project.]
+
+
+________________
+
+
+VI. Results and Discussion
+[Provide the final results and discussion following the template as part II in the Report #6]
+1. Results and Analysis
+[Present the results obtained from executing the project, including numerical data, graphs, diagrams, and supportive imagery. This may include the outcomes of machine learning models, such as accuracy, confusion matrices, ROC curves, and other evaluation metrics.]
+[Provide a detailed analysis of the results obtained, explaining their significance and impact on the project. This might include comparing the performance of different models, error analysis, and interpreting the features of the model.]
+
+
+
+
+2. Discussion
+[Discuss the results, including how they address the research questions and hypotheses, their alignment with results from related studies, and the broader context of the project. Mention any limitations or challenges encountered during the project.]
+
+
+
+
+3. Recommendations
+[Offer recommendations based on the findings, including suggestions for further research, system improvements, or practical applications.]
+
+
+
+
+4. Personal Reflection (Optional)
+[A section reflecting personally on the project process, lessons learned, and how improvements could be made in the future.]
+
+
+
+
+[Note: The "Results and Discussion" section is an essential part of the capstone project document, where you evaluate the success of your project based on data and analysis. This is also an opportunity for you to reflect and discuss the larger significance of the work you have done, as well as to identify any opportunities for further research or development.]
+
+
+
+
+
+
+________________
+
+
+VII. Conclusion
+[Provide the final conclusion following the template as part II in the Report #7]
+1. Summary of Findings
+[Summarize the main findings of the project, including how the research questions have been answered and how the project goals were achieved.]
+
+
+
+
+2. Contributions and Reflections on the Project
+[Highlight the specific contributions of the project to the field of study, community, or industry. This could include technical advancements, new knowledge, or practical applications.]
+[Reflect on the project process, including what worked well and what could be improved. This is also an opportunity to acknowledge the level of challenge and learning from the project.]
+[Provide some final thoughts or conclusion, expressing hopes or vision for the future of the research or the problem addressed by the project.]
+
+
+
+
+3. Limitations and Future Work
+[Acknowledge any limitations of the project and how they may affect the results and conclusions. This includes factors such as data, methods, or assumptions.]
+[Suggest directions for future research or development based on the results and limitations of the project. This helps guide others who may build upon your work.]
+
+
+[Note: The "Conclusion and Future Work" section is not only a place to summarize the completed work but also an opportunity to highlight the importance of the project and propose next steps. This helps readers understand the impact and potential of the work you have done.]
+
+
+
+
+________________
+
+
+VIII. References
+[Provide the final references following the template as part II in the Report #8]
+[Formatting: Ensure that all references are listed in a uniform and correct format, following the guidelines of the citation system you have chosen (e.g., APA, MLA, Chicago, etc.). This helps ensure accuracy and ease of source verification.]
+[Order: Typically, reference items are arranged in alphabetical order for easy lookup. Make sure that all sources are listed comprehensively and without omission.]
+[Completeness: For each reference, provide enough information so that readers can find and review the source material. This includes the author's name, year of publication, title of the work, publisher name or journal name, and other relevant information such as page numbers or URL.]
+[Accuracy: Carefully check to ensure that all information about the references is correct and up-to-date.]
+[Relevance: Only include sources that were actually cited or used in your project. This helps maintain the integrity and accuracy of the project.]
+
+
+[Note: The "References" section is an indispensable part of any academic project. It not only proves that you have conducted careful and grounded research but also allows future generations of students to check and expand their projects from the sources you have cited.]
+
+
+________________
+
+
+IX. Appendices
+[Provide the final appendices following the template as part II in the Report #9]
+
+
+[If there is any supplementary information that does not fit into the main sections of the document but is still important and useful for a full understanding of the project, you can include it in the appendices. This might include raw data, source code, full versions of surveys, more detailed diagrams, or other supporting documents for your main content.]
+
+
+[Note: After including all these sections, ensure that all parts of the document are logically and coherently organized, and that you have thoroughly checked for language, spelling, and grammar errors.]
+
+
+
+
+
+
+[a]Đã bỏ không GPU
+[b]đã thay đổi
+[c]Thay đổi mới
+[d]Đổi không cao thành không kém hơn
+[e]sửa
+[f]Thay đổi so với 4-7
+[g]Bổ sung thêm chú thích

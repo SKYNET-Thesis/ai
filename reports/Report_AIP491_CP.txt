@@ -3284,43 +3284,62 @@ Prediction accuracy (offline). Table 3 reports the normalized action-prediction 
 Table 3. Offline action-prediction error on the test set (lower is better).
 Task
 	Policy
-	nMAE
-	nMSE
-	nRMSE
+	MAE
+	MSE
+	RMSE
 	Task 1
 	ACT
-	0.4948
-	0.4940
-	0.6448
+	0.494
+	0.494
+	0.644
 	SmolVLA
-	0.2465
-	0.1712
-	0.3660
+	0.246
+	0.171
+	0.366
+	SmolVLA + Gate attention
+	0.243 
+	0.168 
+	0.363
 	SmolBack
-	0.2387
-	0.1672
-	0.3584
+	0.238
+	0.167
+	0.358
 	SmollerVLA
-	0.2355
-	0.1638
-	0.3554
+	0.235
+	0.163
+	0.355
+	Pi0.5
+	0.222
+	0.121
+	0.349
 	Task 2
 	ACT
-	0.7242
-	1.0033
-	0.9626
+	0.724
+	1.003
+	0.962
 	SmolVLA
-	0.2498
-	0.2229
-	0.4063
+	0.249
+	0.222
+	0.406
+	SmolVLA + Gate attention
+	0.249
+	0.226
+	0.409
 	SmolBack
-	0.2482
-	0.2277
-	0.4145
+	0.248
+	0.227
+	0.414
 	SmollerVLA
-	0.2473
-	0.2305
-	0.4138
+	0.247
+	0.230
+	0.413
+	Pi0.5
+	
+
+	
+
+	
+
 	On Task 1, SmollerVLA obtained the lowest error on all three metrics. Relative to the original SmolVLA, it reduced nMAE by 0.0110 (4.5%), nMSE by 0.0074 (4.3%), and nRMSE by 0.0106 (2.9%). SmolBack lay between the two (nMAE 0.2387), so most of the improvement is attributable to the backbone and adapter replacement. The gated attention contributed an additional 0.0032 reduction in nMAE (about 1.3% relative to SmolBack). The ordering SmolVLA > SmolBack > SmollerVLA was monotonic on all three metrics, which is the pattern expected if both modifications help.
 On Task 2, the picture is mixed. SmollerVLA achieved the lowest nMAE (0.2473, 0.0025 below SmolVLA, a 1.0% reduction), but the original SmolVLA obtained the lowest nMSE (0.2229) and nRMSE (0.4063). Relative to SmolVLA, SmollerVLA was 0.0076 higher in nMSE and 0.0075 higher in nRMSE, and SmolBack was 0.0048 and 0.0082 higher. Lower MAE together with higher MSE and RMSE indicates that the LFM-based variants are slightly more accurate on typical action chunks but are more affected by occasional large deviations, because squared error penalizes outliers more heavily than absolute error. A plausible explanation is the perceptual difficulty of the transparent lamp, where an occasional mislocalized grasp or placement produces a large error. We note that this is an interpretation consistent with the metrics rather than a result verified by error analysis. All differences among the three VLA-based policies on Task 2 are below 0.01 and are therefore small.
 ACT obtained by far the largest errors on both tasks. Its nMAE was roughly twice that of the VLA-based policies on Task 1 (0.4948 against 0.2355–0.2465) and roughly three times on Task 2 (0.7242 against 0.2473–0.2498). The gap is larger on Task 2, which suggests that the conventional task-specific policy copes less well with the more visually demanding task. This is consistent with its lower online success.
@@ -3334,29 +3353,40 @@ Task
 	Task 1
 	ACT
 	0.0214
-	11.0813
+	11.08
 	SmolVLA
 	0.1089
-	67.0060
+	67.00
 	SmolBack
 	0.0975
-	55.5288
+	55.52
 	SmollerVLA
 	0.1005
-	56.4688
+	56.46
+	
+
+	Pi0.5
+	0.0552 
+	34.87
 	Task 2
 	ACT
 	0.0157
-	7.9992
+	7.99
 	SmolVLA
 	0.0995
-	41.2057
+	41.20
 	SmolBack
 	0.1010
-	40.9194
+	40.91
 	SmollerVLA
 	0.1074
-	43.6180
+	43.61
+	
+
+	Pi0.5
+	0.
+	
+
 	ACT produced the smoothest trajectories on both tasks, with jerk roughly five times (Task 1) and six times (Task 2) lower than that of SmolVLA. All VLA-based policies had smoothness ratios far above 1, so their predicted chunks are markedly rougher than the human demonstrations. We offer two possible explanations. First, the flow-matching action expert generates each chunk by iteratively denoising a random noise sample over a small number of integration steps, so some sample-dependent residual roughness is expected. ACT's decoder, in contrast, produces chunks in a single deterministic pass. Second, ACT's low jerk partly reflects over-smoothing: a policy that regresses toward the mean of the demonstrations produces smooth but inaccurate motion, which is consistent with its high offline error and low online success. These explanations are hypotheses, since we did not run ablations that separate them.
 Within the VLA family, the effect of the modifications on smoothness was small and inconsistent. On Task 1, SmolBack and SmollerVLA reduced jerk relative to SmolVLA by 10.5% and 7.7%, respectively. On Task 2, SmolBack was essentially unchanged (+1.5%) and SmollerVLA was slightly rougher (+7.9%, a smoothness ratio of 43.62 against 41.21). The gated attention therefore did not improve trajectory smoothness in this experiment. The important observation is that rougher motion did not prevent the VLA-based policies from succeeding more often than the smoother ACT, so smoothness at this level was not the limiting factor for task success on the SO-ARM101.
 Computational efficiency. Tables 5 and 6 summarize computational cost. FLOPs are per 50-step action chunk, and training times were measured on two Kaggle T4 GPUs.
@@ -3389,6 +3419,15 @@ Task
 	761.09
 	647.0
 	653.6
+	
+
+	Pi0.5
+	
+
+	
+
+	
+
 	Task 2
 	ACT
 	115.67
@@ -3406,6 +3445,15 @@ Task
 	762.52
 	382.2
 	383.2
+	
+
+	Pi0.5
+	
+
+	
+
+	
+
 	
 
 Table 6. Model size.

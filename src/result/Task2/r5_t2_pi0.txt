@@ -1,0 +1,108 @@
+====================================================================================================
+RUN pi05_lora_r16_s42   status=complete   valid=True   sessions=2
+====================================================================================================
+model            : lerobot/pi05_base + LoRA r=16 alpha=32 dtype=bfloat16
+params           : total 4,169,946,896   trainable 28,707,872 (LoRA 26,542,080, heads 2,165,792)
+steps / batch    : 300/300 steps, batch/GPU 8 x accum 2, effective 32, GPUs 2
+best step        : 300   best val loss 0.06766   first val loss 0.14037
+val improvement  : 51.8%  (degenerate if < 20%)
+time to best     : 11.60 h   trained 11.60 h   0.2 samples/s   peak VRAM 13.1 GB
+
+====================================================================================================
+TRAINING HISTORY
+====================================================================================================
+35 train rows, 6 validation rows
+last train row   : step 300  loss 0.1841  grad_norm 0.459  lr 1.000e-05
+Validation rows (every new best + last 10):
+ step  val_loss  val_loss_sd_over_episodes  n_val_episodes is_best  best_val_loss  wall_time_s
+   50   0.14037                    0.04019            24.0    True        0.14037      6935.67
+  100   0.09952                    0.04594            24.0    True        0.09952     13852.29
+  150   0.08529                    0.04750            24.0    True        0.08529     20770.72
+  200   0.07765                    0.04208            24.0    True        0.07765     27690.08
+  250   0.07402                    0.04819            24.0    True        0.07402     34608.72
+  300   0.06766                    0.04014            24.0    True        0.06766     41744.25
+
+====================================================================================================
+TEST-STYLE METRICS DURING TRAINING (validation episodes, real 10-step sampler)  [test_log.csv]
+====================================================================================================
+ step  val_loss  is_best  mae_mean  nmae_mean  mse_mean  nmse_mean  rmse_mean  jerk_norm_mean  smoothness_ratio_mean
+   50   0.14037     True  12.43885    0.40873 325.93651    0.27695   17.61279         0.01943               13.78147
+  100   0.09952     True  10.97706    0.37084 314.78085    0.27308   16.42700         0.01516               10.52431
+  150   0.08529     True   8.79794    0.29055 213.85925    0.17378   13.59339         0.01250                8.27706
+  200   0.07765     True   8.43945    0.26370 204.87687    0.14732   13.03386         0.01081                7.60439
+  250   0.07402     True   8.91890    0.26798 287.98381    0.19173   14.16098         0.01396                9.47510
+  300   0.06766     True   7.76447    0.23362 203.78234    0.13686   12.59631         0.01325                8.89128
+
+At the best checkpoint (step 300): mae=7.7645±4.4385  nmae=0.2336±0.1257  mse=203.7823±231.5826  nmse=0.1369±0.1573  rmse=12.5963±6.8613  jerk_norm=0.0132±0.0051
+
+====================================================================================================
+TEST REPORT   (valid=True, 48 episodes, 432 windows, checkpoint step 300)
+====================================================================================================
+Metrics over test episodes (raw action units unless 'n'-prefixed; ci = 95% bootstrap over episodes):
+                      mean        sd    median       p90     ci_lo     ci_hi
+mae                11.3970    2.1937   11.1258   14.6698   10.7894   12.0159
+nmae                0.4496    0.0703    0.4514    0.5497    0.4301    0.4694
+mse               408.9161  175.7185  361.6320  631.8380  361.7426  461.1296
+nmse                0.5218    0.1383    0.4888    0.7242    0.4841    0.5606
+rmse               16.8654    3.2543   16.4602   21.9981   15.9554   17.7992
+jerk_norm           0.0163    0.0018    0.0161    0.0187    0.0158    0.0168
+accel_norm          0.0097    0.0011    0.0094    0.0110    0.0094    0.0100
+smoothness_ratio    7.3921    5.4890    5.5379   13.5291    6.0050    9.0540
+jerk_in_chunk       0.4227    0.0441    0.4167    0.4688    0.4109    0.4355
+gt_jerk             0.0963    0.0090    0.0960    0.1083    0.0936    0.0988
+
+Boundary jump (bjump): {'mean': 54.6961, 'sd': 40.07, 'n_seams': 48}
+
+Latency per action chunk (batch 1):
+n_runs             100
+warmup               5
+p50_ms     3026.566253
+p95_ms     3088.861904
+p99_ms     3098.205303
+mean_ms    3032.374871
+std_ms       25.416335
+device        Tesla T4
+dtype         bfloat16
+
+Complexity:
+params_total          4.169947e+09
+params_trainable      2.870787e+07
+peak_infer_vram_gb    9.185575e+00
+
+Protocol: {'windows_per_episode': 9, 'draws_per_window': 1, 'num_steps': 10, 'bootstrap_B': 10000, 'test_seed': 2024, 'nmae': 'mean_d(MAE_d / std_d(train))', 'nmse': 'mean_d(MSE_d / std_d(train)^2)', 'jerk_norm': 'mean_d(mean|3rd diff|_d / std_d(train))'}
+train_action_std per dim: [21.8166 47.2971 45.7779 10.8575 32.3317  7.8515]
+
+warnings:
+   - bjump indicative only: n_seams=48 < 100
+
+====================================================================================================
+PER-EPISODE TEST RESULTS
+====================================================================================================
+By task:
+                                                          mae          nmae             mse          nmse       jerk_norm      
+                                                         mean count    mean count      mean count    mean count      mean count
+task                                                                                                                           
+pick up one lamp from the box, place it into the tray  11.397    48  0.4496    48  408.9161    48  0.5218    48    0.0163    48
+
+Worst 10 episodes by MAE:
+ episode_id                                                  task  n_windows     mae   nmae      mse   nmse  jerk_norm
+        144 pick up one lamp from the box, place it into the tray          9 16.5302 0.6108 873.9254 0.8392     0.0216
+        234 pick up one lamp from the box, place it into the tray          9 16.5251 0.5828 866.3912 0.7592     0.0166
+        213 pick up one lamp from the box, place it into the tray          9 15.5327 0.5804 701.9205 0.8017     0.0164
+        196 pick up one lamp from the box, place it into the tray          9 15.3281 0.5142 923.8763 0.7135     0.0165
+          3 pick up one lamp from the box, place it into the tray          9 15.2415 0.5556 640.4972 0.6414     0.0195
+         50 pick up one lamp from the box, place it into the tray          9 14.4248 0.5472 628.1268 0.7000     0.0178
+          8 pick up one lamp from the box, place it into the tray          9 14.2901 0.5373 576.5540 0.6665     0.0152
+         51 pick up one lamp from the box, place it into the tray          9 13.5183 0.5429 523.8050 0.7492     0.0172
+        158 pick up one lamp from the box, place it into the tray          9 12.9947 0.5569 486.7430 0.7649     0.0163
+        180 pick up one lamp from the box, place it into the tray          9 12.7682 0.4852 453.3925 0.5954     0.0153
+
+Best 5 episodes by MAE:
+ episode_id                                                  task  n_windows    mae   nmae      mse   nmse  jerk_norm
+         38 pick up one lamp from the box, place it into the tray          9 5.9940 0.2899  95.1614 0.3122     0.0152
+         26 pick up one lamp from the box, place it into the tray          9 7.9315 0.3729 172.4722 0.5231     0.0187
+        227 pick up one lamp from the box, place it into the tray          9 8.2667 0.3496 176.4053 0.3136     0.0123
+         79 pick up one lamp from the box, place it into the tray          9 8.2714 0.3560 226.5803 0.3832     0.0149
+        145 pick up one lamp from the box, place it into the tray          9 8.3917 0.3977 237.4406 0.4280     0.0153
+Download complete:                                          |  0.00B            
+Reconstruction complete: |                         |  0.00B /  0.00B            

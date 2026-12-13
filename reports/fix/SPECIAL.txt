@@ -1,0 +1,611 @@
+﻿MINISTRY OF EDUCATION AND TRAINING
+	
+
+
+
+
+
+FPT UNIVERSITY
+	 Capstone Project Document 
+	VISTA: A Vision-Language-Action System for Tabletop Manipulation with Robot Arms
+	
+
+
+
+GFA26AI04
+	Group Members
+	Nguyễn Gia Phát - 01 - SE190236
+Nguyễn Minh Đức - 02 - SE192059
+Nguyễn Lê Anh Quân - 03 - SE190236
+Nguyễn Duy Sơn - 04 - SE192567
+	Supervisor
+	Mr. Lưu Giang Nam, Ph.D
+	Capstone Project code
+	 FA2AI63 
+	________________
+
+
+Declaration of Originality
+We hereby declare that this capstone project in the major of Artificial Intelligence, entitled “VISTA: A Vision-Language-Action System for Tabletop Manipulation with Robot Arms” (project code FA2AI63, group GFA26AI04), is our own research work. It was carried out solely by the four members of the group listed below, under the guidance of Mr. Lưu Giang Nam, Ph.D..
+All results presented in this report are true, honest and accurate, and were obtained from our own experiments. Work, data and ideas taken from other sources are clearly cited in the References. This report has not been submitted, in whole or in part, for any other course or degree.
+We take full responsibility for the content of this report.
+Ho Chi Minh City, __25__ / __12__ / 2026
+
+
+No.
+	Full name
+	Student ID
+	Signature
+	1
+	Nguyễn Gia Phát
+	SE190236
+	 PHAT
+	2
+	Nguyễn Minh Đức
+	SE192059
+	DUC 
+	3
+	Nguyễn Lê Anh Quân
+	SE192307
+	QUAN 
+	4
+	Nguyễn Duy Sơn
+	SE192567
+	 SON
+	________________
+
+
+- Ho Chi Minh city, 12/2026 -
+Table of Contents
+
+
+Acknowledgement        4
+Definition and Acronyms        4
+List of tables        4
+List of figures        4
+I. Project Introduction        5
+1. Overview        5
+2. Project Background        5
+3. Project Objective        5
+4. Problem Statement        5
+5. Significance of the Project        5
+6. Project Scope & Limitations        5
+II. Project Management Plan        6
+1. Team Work        6
+2. Project Management Approach        6
+III. Existing Systems/State of the Art        7
+1. Overview of the Field        7
+2. Historical Context        7
+3. Key Studies and Theories        7
+4. Technological Advancements        7
+5. Comparison of Existing Systems        7
+6. Gaps in the Literature/Technology        7
+7. Justification for the Project        7
+IV. Methodology        8
+IV. Methodology (sample 1)        8
+1. Research Questions and Objectives        8
+2. Data Collection and Preprocessing        8
+3. Feature Selection and Engineering        8
+4. Model Training and Validation        8
+5. Evaluation Metrics        8
+6. Implementation Plan        8
+7. Ethical Considerations        8
+IV. Methodology (sample 2)        9
+1. Project Objectives and RL Challenges        9
+2. Environment Setup        9
+3. Agent Design and States        9
+4. Reward System        9
+5. RL Algorithm        9
+6. Training and Evaluation Strategy        9
+7. Implementation Details        9
+8. Ethical and Safety Considerations        9
+V. System Design and Implementation        10
+1. AI Model Integration        10
+2. Data Flow and Processing        10
+3. Deployment Strategy        10
+4. Scalability and Maintenance        10
+VI. Results and Discussion        11
+1. Results and Analysis        11
+2. Discussion        11
+3. Recommendations        11
+4. Personal Reflection (Optional)        11
+VII. Conclusion        12
+1. Summary of Findings        12
+2. Contributions and Reflections on the Project        12
+3. Limitations and Future Work        12
+VIII. References        13
+IX. Appendices        14
+
+
+________________
+
+
+Acknowledgement
+[Although not mandatory, a section thanking those who supported you during the project, including advisors, lecturers, friends, and family, can be included as an expression of gratitude.]
+
+
+Definition and Acronyms 
+[A list of important terms and definitions used in the project. This ensures that all readers have a common understanding of the specialized terms used in the document.]
+Acronym
+	Definition
+	AI
+	Artificial Intelligent
+	DL
+	Deep Learning
+	ML
+	Machine Learning
+	PM
+	Project Manager 
+	PMP
+	Project Management Plan
+	WBS
+	Work Breakdown Structure
+	…
+	…
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	
+
+	List of tables 
+[A list of all the tables presented throughout the document.]
+
+
+List of figures 
+[A list of all the figures presented throughout the document.]
+
+
+________________
+
+
+I. Project Introduction
+1. Overview
+1.1 Project Information
+Project name : VISTA: A Vision-Language-Action System for Tabletop Manipulation with Robot Arms 
+Project code :  FA2AI63 
+Group name: GFA26AI04 
+Project teams:
+* Nguyễn Gia Phát - 01 - SE190236
+* Nguyễn Minh Đức - 02 - SE192059
+* Nguyễn Lê Anh Quân - 03 - SE192307
+* Nguyễn Duy Sơn - 04 - SE192567
+Supervisor:  Mr.Lưu Giang Nam, Ph.D
+
+
+1.2 Project Overview
+Bối cảnh và tác vụ. Tại các nhà máy sản xuất vật liệu phát sáng, công việc xếp đèn từ khay sản phẩm đã gia công sang khay vận chuyển diễn ra thường xuyên, lặp đi lặp lại nhưng vẫn chủ yếu dùng sức người. Qua xem thao tác minh họa tại nhà máy KLS, xếp 100 chiếc vào khay 100 ô mất khoảng 10 phút. Nhà máy KLS cần một tay robot tự động hóa việc xếp đèn từ khay sản phẩm sang khay vận chuyển, để công nhân tập trung hoàn toàn vào công đoạn bơm keo và sấy khô đèn (trước khi đặt vào khay sản phẩm). Vì vậy, áp dụng tay robot với các policy robot learning là hướng đáng nghiên cứu để công nhân đỡ tốn sức hơn.
+Do kinh phí hạn chế cùng mục tiêu tập trung vào phát triển mô hình có khả năng thực hiện tác vụ này, nhóm chọn SO-ARM101 làm phần cứng. Tận dụng thao tác quen tay của công nhân để hướng dẫn robot policy hoạt động về vị trí tương tác và cách cầm đèn trong lúc di chuyển, nhóm chọn imitation learning làm hướng đi chính.
+Đây là mô phỏng cỡ nhỏ so với thật, tác vụ thí nghiệm chỉ dùng từ 1 đến 3 đèn halogen. Tay SO-ARM101 gắp đèn từ một khay nhựa đen và đặt sang khay bìa carton (tương tự khay vận chuyển ở nhà máy). Hệ thống dùng 3 camera (head, wrist, side) trên mặt bàn trắng.
+Bài toán này đạt được sau chuyến đi thực địa tại nhà máy KLS với các vấn đề và ràng buộc sau đáng để nghiên cứu thành một dự án:
+Vấn đề 1: Chọn mô hình theo giới hạn kinh phí. Các máy tính ở nhà máy, qua chuyến đi thực nghiệm, đều chỉ có 8 GB RAM, chạy CPU, không có GPU. Để tiết kiệm chi phí, thay vì chạy các mô hình lớn như OpenVLA-7B hay RT-2 (cần đầu tư GPU), nhóm tận dụng mô hình nhẹ nhưng vẫn đủ tốt cho tác vụ là ACT. Nhằm tận dụng máy tính cấu hình thông thường (consumer-grade CPU) cho imitation learning, tốt mà nhỏ gọn. Ví dụ máy được sử dụng mở sheet excel ghi dữ liệu đo kiểm tra kích cỡ đèn là Microsoft Surface Pro 8 có 8GB ram, 128GB SSD dùng windows 11 nối với monitor và bàn phím riêng.
+Vấn đề 2: Nhận thức thị giác với vật thủy tinh trong suốt. Các thuật toán robot learning đều cần thị giác máy tính. Đèn halogen là sản phẩm nhỏ, làm bằng thủy tinh trong suốt và phản quang, nên viền và phần đế (nơi cần gắp) có độ tương phản thấp, gây khó khăn cho các mô hình thị giác thông thường. Nhóm cũng không tìm ra public dataset cho loại sản phẩm này (đã tìm ngày 4/12/2026 trên Google, Kaggle, Roboflow với từ khóa "Halogen, lamp, transparent objects, …"). Đây không chỉ là bài toán thị giác thông thường chỉ đánh giá bằng accuracy hay mAP50-95: mô hình thị giác phải hỗ trợ policy của robot để đảm bảo tỷ lệ thành công của tác vụ xếp đèn.
+ACT, một baseline tốt và phổ biến, cũng gặp vấn đề với vật trong suốt. Trong bài báo gốc (Section V), tác vụ "Prep Tape" thao tác với băng keo trong suốt chỉ đạt 64% success rate, thấp hơn nhiều so với các tác vụ như Ziploc bag (88%). Tuy nhiên, lý do thấp vẫn chưa được giải thích rõ, chưa biết có phải do vật trong suốt hay không. Đèn halogen cũng trong suốt và phản quang, nên nếu giữ nguyên ACT mà tiến hành thì nhóm cho rằng sẽ không đạt được kết quả cao.
+Vấn đề 3: Khoảng trống và đóng góp. Các nghiên cứu thị giác máy tính về vật liệu trong suốt đã phát triển, nhưng việc kết hợp chúng vào robot policy còn ít. Đặc biệt, nghiên cứu của Kim et al. trên tay UR5 đề xuất kiến trúc dual-resolution (ảnh ngoại vi cho hành động nhanh, ảnh foveal cho hành động chậm, vùng crop chọn bằng gaze), về cơ bản có ý tưởng giống một phần kiến trúc chúng tôi đề xuất. Tuy nhiên, bài toán xếp đèn halogen vào khay bằng tay SO-ARM101 của chúng tôi khác biệt lớn ở bốn điểm: policy (khác kiến trúc - kết hợp trên ACT), nguồn crop (dùng YOLO), đối tượng (đèn halogen trong sản xuất) và chi phí nền tảng (chạy trên SO-ARM101).
+Giải pháp đề xuất. Để giải quyết bài toán tương tác với vật trong suốt khi xếp đèn halogen, nhóm đề xuất kiến trúc GLF-ACT (Global-Local Fusion Action Chunking with Transformers), nhằm tăng cường phần thị giác so với mô hình gốc, từ đó góp phần tăng success rate. GLF-ACT rẽ nhánh vision encoder của ACT thành hai nhánh. Nhánh global nhận ảnh từ 3 camera và xử lý bằng ResNet-18. Nhánh local phát hiện đèn halogen từ ảnh cam-head, cắt vùng quanh đèn rồi mã hóa riêng bằng ResNet-18, cho lưới đặc trưng rõ hơn trên vật cần gắp, đồng thời cung cấp vị trí đèn. Hai nhánh được hợp nhất trong encoder của ACT. Nếu không phát hiện được đèn thì ảnh đưa vào nhánh local vẫn là ảnh cam-head.
+Đầu vào gồm ảnh từ 3 camera (head, wrist, side) và thông số trạng thái của 6 servo. Đầu ra là chuỗi lệnh di chuyển của 6 servo đó.
+Baseline. Baseline chính là ACT gốc (cùng kiến trúc ResNet-18, không có nhánh local), huấn luyện trên cùng bộ dữ liệu, cùng số bước và cùng chia tập. SmolVLA được dùng làm tham chiếu ngoài vì là policy nhỏ hiện đại cùng hệ LeRobot.
+Câu hỏi nghiên cứu. Dự án trả lời câu hỏi: "Trong tác vụ xếp đèn halogen từ khay sản phẩm sang khay vận chuyển bằng tay robot SO-ARM101, việc thêm nhánh xử lý local dẫn đường bởi YOLO có tăng cường khả năng hiểu hình ảnh của vision encoder của ACT, và nhờ đó nâng cao tỷ lệ thành công của tác vụ so với mô hình gốc được huấn luyện trên cùng bộ dữ liệu hay không?" 
+Câu hỏi được chia ra thành các research question nhỏ hơn:
+* RQ1: YOLO fine-tune trên dữ liệu tự thu thập để phát hiện đèn halogen có đủ tốt để hỗ trợ vision encoder của robot policy không? Đánh giá qua Recall, Precision, AP50, AP50-95.
+* RQ2: GLF-ACT có vượt mô hình gốc và baseline (SmolVLA) ở các chỉ số đánh giá phổ biến không? Đánh giá qua success rate, MAE, trajectory quality và efficiency.
+* RQ3: Nếu thật sự tốt hơn, có phải đánh đổi bằng những chi phí nào không? Đánh giá qua số tham số và GFLOPs
+Giả thuyết.
+* H1 (giả thuyết chính). Success rate của GLF-ACT cao hơn ACT gốc và SmolVLA trong đánh giá trực tiếp trên phần cứng SO-ARM101. Kiểm định qua Cochran's Q trên toàn bộ các policy được so sánh.
+* H2. Các chỉ số offline của GLF-ACT không cao hơn ACT gốc và SmolVLA. Kiểm định qua Friedman's test.
+Đóng góp chính.
+1. Mô hình GLF-ACT cho tương tác với vật thủy tinh trên tay robot SO-ARM101: nhánh local dẫn dắt bởi YOLO, hợp nhất với đặc trưng toàn cục trong encoder của ACT.
+2. Hai bộ dữ liệu tự thu thập, một cho phát hiện đèn halogen và một cho imitation learning, được công bố trên Roboflow và Hugging Face sau khi xử lý, kèm quy trình, nhật ký thu thập và phân tích xử lý.
+3. Báo cáo phân tích kết quả, chi phí và giới hạn khi so sánh policy đề xuất với các baseline, qua các chỉ số offline và online như success rate, MAE, số tham số, GFLOPs.
+Bố cục báo cáo. Phần I giới thiệu dự án. Phần II trình bày kế hoạch hoạt động (project management). Phần III điểm qua các công trình liên quan (existing systems). Các phần IV, V, VI trình bày chi tiết kiến trúc đề xuất, dữ liệu, quy trình huấn luyện và phân tích kết quả. Phần VII là kết luận và đối chiếu với các kết quả mong muốn để đánh giá mức độ hoàn thành. Để nội dung chính không quá dài, các thông tin như tuyên bố sử dụng công cụ, kết quả kiểm tra trùng lặp, bản vẽ robot và chuyến khảo sát tại nhà máy KLS được đưa vào phụ lục.
+
+
+
+
+________________
+2. Project Background
+Trong quá trình tìm kiếm các bài toán ứng dụng imitation learning, nhóm đã liên hệ một số nhà máy và được KLS Việt Nam (Kahoku Lighting Solutions Vietnam) cho phép tham quan vào thứ Bảy, 10/10/2026 tại Bình Dương. 
+Giới thiệu sơ lược về KLS Việt Nam, đây là công ty con nhánh Việt Nam của tập đoàn Kahoku Lighting solution corporation. Tập đoàn này chuyên sản xuất các loại thiết bị phát sáng dùng cho y tế, hàng không và điện ảnh. Nó được thành lập lần đầu tiên vào 1/8/1927 với trụ sở chính đặt tại Ishinomaki, Miyagi. Chi nhánh ở Việt nam thành lập vào năm 2012 tại Dong An, Binh Duong để phục vụ cho việc mở rộng cơ sơ sản xuất, đảm bảo nguồn cung đều đặn và liên tục cho khách hàng.
+Trong chuyến tham quan, quản lý nhà máy đề xuất ba công đoạn có thể dùng tay robot: (1) rửa filament dây tungsten trước khi uốn, vì công nhân tiếp xúc với acid và NaOH gây hại cho da và sức khỏe; (2) uốn dây tungsten thành tóc đèn; (3) xếp đèn vào khay sau khi bơm keo vào đế và sấy khô, để chuyển sang khu đóng gói. Nhóm đã lập bảng … để tiến hành so sánh ba công đoạn với nhau, trong đó cột vật thể thao tác bao gồm những vật mà công việc đó làm cùng nhau, yêu cầu thị giác là mức độ của việc có cần nhìn rõ vật thể hay không và cuối cùng là độ phức tạp để thực hiện công việc.
+
+
+Công đoạn
+	Đối tượng thao tác
+	Yêu cầu thị giác
+	Độ phức tạp thao tác
+	Phù hợp với tay robot
+	Rủi ro khi làm prototype
+	(1) Rửa filament
+	Dây tungsten, hộp chứa, nồi, bột Naoh
+	Thấp
+	Trung
+	Trung
+	Cao
+	(2) Uốn dây thành tóc đèn
+	Dây tungsten, kìm gắp
+	Trung
+	Cao
+	Thấp
+	Thấp
+	(3) Xếp đèn vào khay
+	Khay chứa, đèn halogen
+	Cao
+	Thấp
+	Cao
+	Thấp
+	
+
+Bảng … So sánh các công đoạn khả thi ứng dụng tay robot tự động hóa quy trình
+Qua đánh giá và xem hành động minh họa, tác vụ uốn dây thành tóc đèn là khó nhất do yêu cầu cần hai tay và sự chính xác cao, phải tác động lực lên từng đoạn chi tiết trên dây. Rửa filmament, có độ phức tạp ở tầm trung liên quan đến nấu nước nóng, pha bột rồi nhúng dây vào, các vật sử dụng đều có màu sắc và hình dáng khác nhau rõ rệt như lại có liên quan đến xúc ăn da và acid, nguy hiểm để làm prototype. Trong khi xếp đèn Halogen vào khay là công việc đơn giản, mang tính lặp lại thường xuyên, chỉ yêu cầu thị giác nhìn rõ các bóng đèn trong suốt và sự chính xác khi bỏ đèn vào đúng ô trong khay.
+Sau khi cân nhắc tính khả thi và giới hạn công nghệ hiện tại cũng như sự tương thích với phần cứng sẵn có, nhóm chọn công đoạn (3): xếp đèn từ khay sản phẩm sang khay vận chuyển. Đây là bài toán tabletop manipulation, một biến thể của pick-and-place. 
+Từ vấn đề trên ứng dụng robot learning vào, nhóm có 2 lựa chọn là sử dụng reinforcement learning hoặc imitation learning cho tác vụ. Phương pháp reinforcement learning thường cần tương tác thử-sai và thiết kế hàm reward, còn imitation learning học trực tiếp từ demonstrations của người thao tác. Với một tác vụ có quy trình rõ ràng, tận dụng được sẵn hướng dẫn từ người có kinh nghiệm (nhân viên nhà máy) và phần cứng thật dễ hư hại, nhóm chọn imitation learning làm hướng đi chính.
+Tuy nhiên, do giới hạn về mặc kinh phí chỉ đủ để xây dựng một prototype trước khi được cung cấp bất cứ nguồn vốn nào. Nhóm đã chọn sử dụng So-arm101 làm hardware chính để deploy police. Hệ thống cần có khả năng chạy trên các dòng máy tính phổ thông thay thì yêu cầu đầu tư gpu cho các model lớn, các lựa chọn cho policy thu về ACT và Smolvla. Đây là những policy nhỏ gọn nhưng vẫn đủ tốt để thực hiện được tác vụ lặp đi lặp lại này. Ở đây, nhóm tập trung vào sử dụng ACT, so với Smolvla thì tổng số lượng parameter của ACT nhỏ hơn hẳn. Ngoài ra, nó là baseline thường được dùng nhất để so sánh với các model VLA khác ở tỷ lệ thành công.
+Tuy nhiên, dù có là quy trình nào thì đều gặp phải trở ngại lớn liên quan đến chính sản phẩm thao tác. Đó là hình dạng nhỏ và trong suốt của bóng đèn Halogen gây khó khăn cho việc ứng dụng computer vision vào trong robot policy. Thực tế, ngay cả tác vụ “Prep Tape” trong bài báo gốc về ACT cũng báo cáo success rate chỉ đạt được 64%, thấp hơn nhiều so với các tác vụ khác. Kết quả thấp này không được phân tích trong đó, nhóm xem đây là một động lực nghiên cứu để khám phá sâu hơn về khả năng của loại model này.
+Từ đó, nhóm đề xuất GLF-ACT, một kiến trúc sử dụng hai nhánh global và local cho vision encoder với ảnh đầu vào khác nhau làm tăng cường thêm feature học được từ khung cảnh, nhằm tăng tỷ lệ thành công của tác vụ xếp đèn halogen.
+Giá trị của hướng này là giúp policy hoạt động tốt hơn trên prototype và mở ra hướng nghiên cứu xử lý thị giác cho vật liệu trong suốt trong robot learning.
+________________
+3. Project Objectives
+Các objectives dưới đây được suy ra từ research question của bài toán và kỳ vọng đối với giải pháp, xuất phát từ hai vấn đề: (1) đèn halogen làm từ thủy tinh, kích thước nhỏ, trong suốt và phản quang, gây khó khăn cho các policy thông thường; (2) mô hình đề xuất phải hoạt động được trên phần cứng SO-ARM101 và trên các dòng máy tính phổ thông có GPU < 8. Mục tiêu của dự án được chia thành hai loại objectives, mỗi loại có ý nghĩa và cách đánh giá riêng, đồng thời được phân cấp theo vai trò:
+a) Quantitative objectives
+* Objective 1 (core) – Vượt trội về success rate. Với 10 lần thử (trial) ở giai đoạn test online trên phần cứng vật lý, tỷ lệ thành công của GLF-ACT phải cao hơn ACT và SmolVLA (baseline), được huấn luyện trên cùng bộ dataset, với chênh lệch tối thiểu 10%. Một trial thành công khi model đưa ra chỉ dẫn giúp robot hoàn tất chu trình từ nhặt đèn Halogen lên đến bỏ vào đúng vị trí.
+* Objective 2 – Vượt trội về offline metric. 20% dữ liệu gốc được tách ra làm tập test cho các thông số offline: MAE, MSE, RMSE. Nếu GLF-ACT cho kết quả thấp hơn các model khác thì xem như có cải tiến.
+* Objective 3 – Trajectory quality không suy giảm. Ở các thông số smoothness ratio và normalised jerk, GLF-ACT kỳ vọng không tệ hơn các model cùng loại, được tính trên quỹ đạo dự đoán.
+* Objective 4 – YOLO đủ tốt để sử dụng. Trước khi đưa vào kiến trúc đề xuất, YOLO phải đạt mAP50-95 > … trên tập test.
+* Objective 5 – Kiến trúc mới không làm suy giảm efficiency. Nhánh được thêm vào cùng các cải tiến khác không được phép quá gấp đôi tổng số lượng tham số so với mô hình gốc (khoảng 80 triệu parameter).
+b) Qualitative objectives
+* Objective 6 (core) – Dự án cung cấp đầy đủ bằng chứng để lý giải việc tăng cường vision encoder có làm tăng success rate trên tác vụ xếp đèn hay không, và đánh đổi bằng bao nhiêu tham số và kèm phân tích các trường hợp thất bại. Kết quả có thể không cao hơn model gốc nhưng có thực nghiệm đầy đủ vẫn được xem là đóng góp hợp lệ.
+Tổng cộng dự án có 6 objectives. Cách chia thành hai loại giúp phần đánh giá dự án vừa tổng quan, vừa chi tiết theo từng mục tiêu cụ thể. Do các objectives được phân chia giữa core và bình thường, nên mức độ và điều kiện thành công cũng được phân chia tương tự như thế : 
+
+
+* Thành công : Đạt được cả hai core objectives là 1 và 6, các objectives thường cho phép đạt ¾ kèm giải thích nguyên nhân. Nếu đạt 6/6 thì xem như thành công hoàn hảo.
+* Thành công một phần : Đạt Objective 6 nhưng thiếu Objective 1 hoặc thiếu mức 3/4 ở objectives thường. Đây là trường hợp kiến trúc đề xuất không vượt được mô hình gốc, nhưng thực nghiệm đầy đủ và phân tích được nguyên nhân. 
+* Thất bại : Không đạt Objectives 6, tức không hoàn thành thực nghiệm cốt lõi hoặc không đủ bằng chứng để trả lời research question.
+________________
+4. Problem Statement
+[A specific statement of the problem that the project intends to solve. This section should detail the issue, including its causes, impacts, and specific challenges associated with solving the problem]
+Trong dây chuyền sản xuất đèn Halogen ở KLS, sau công đoạn lấy khỏi máy sấy khô đều cần công việc xếp đèn từ khay sản phẩm hoàn thiện sau gia công sang khay vận chuyển để đưa đến khu vực khác. Từ trước đến nay đây là công việc do con người phụ trách thực hiện, mang tính chất đơn giản nhưng lặp đi lặp lại thường xuyên.
+Thông thường, mỗi đợt xếp tốn từ 4-7 phút để xếp hết 100 bóng từ khay này sang khay khác, chưa kể quá trình đó phải được làm cẩn thận bởi bóng đèn làm từ thủy tinh là vật mong manh, có thể vỡ nát nếu lỡ tay làm rớt và làm hư sản phẩm.
+Bên cạnh đó, nếu chỉ sử dụng dây chuyền máy thông thường với chương trình chạy cứng nhắc cố định sẽ gây sai lệch do việc sắp xếp đèn trong khay và vị trí đặt khay có thể thay đổi tùy theo người dùng, bắt buộc nó phải được hiệu chỉnh lại hoặc chỉ đặt trong một vị trí cố định. Reinforcement learning là một hướng đi hứa hẹn nhưng lại dễ gây vỡ sản phẩm trong giai đoạn học ban đầu, không tận dụng được hạ tầng sẵn có của nhóm và học hỏi hành vi cầm-di chuyển vật từ người có kinh nghiệm. Chính vì thế, imitation learning trở thành lựa chọn tốt nhất ở đây để học từ ví dụ minh họa của con người.
+Tuy nhiên, nếu áp dụng thẳng vào ngay các model sẵn có public trên internet thì chắc chắn sẽ đạt hiệu năng kém do các vấn đề như : 
+   * Tính chất thủy tinh trong suốt của đèn Halogen. Tính chất này gây khó khăn cho việc nhận biết và hiểu của các model computer vision thông thường, điều này dẫn tới các policy có sử dụng vision trong nó cũng bị ảnh hưởng tương tự. Mô hình ACT được chọn có ưu điểm phù hợp với công việc nhưng không quá mạnh ở vật trong suốt như băng keo, trên những thủy tinh khác thì chưa được thử. Ngoài ra, phát hiện được vị trí bóng chưa đồng nghĩa với gắp–đặt thành công. Nhóm xem ảnh hưởng của tính trong suốt là một giả thuyết cần kiểm tra bằng thực nghiệm.
+   * Giới hạn tính toán. Các máy tại KLS chỉ là loại máy tính phổ thông thường, trực tiếp dùng những model lớn sẽ không phù hợp, đây là một ràng buộc trong phát triễn.
+   * Giới hạn dữ liệu. Data về đèn Halogen cũng không được tìm thấy trên internet bắt buộc những dự án về nó phải tự thu thập.
+Chính để giải quyết những vấn đề trên, mục tiêu của dự án là kiểm tra liệu “việc tăng cường thành phần thị giác của ACT có cải thiện tỷ lệ thành công khi chuyển bóng halogen từ khay sản phẩm sang khay vận chuyển trên SO-ARM101 không?”. Phạm vi là một prototype thực nghiệm trên robot thật cho phiên bản thu nhỏ của công đoạn này với 3 bóng đèn, không phải là sản phẩm hoàn thiện dùng được ngay vào dây chuyền sản xuất tại nhà máy.
+
+
+________________
+5. Significance of the Project
+[The importance of the project. This is where you describe the benefits that the project brings, both theoretically and practically, and its impact on the scientific community, industry, or society at large.]
+Ý nghĩa khoa học. Immetation learning cùng với ACT (Action chunking with transformer) đã cho chứng minh việc sử dụng phần cứng low-cost vẫn mang lại hiệu quả đáng kể trong việc hoàn thành các tác vụ được giao. Tuy nhiên, trong các tác vụ thử nghiệm ở bài báo gốc thì tác vụ liên quan đến băng keo - vật liệu trong suốt có tỷ lệ thành công thấp (64%) nhưng lại không được giải thích rõ, làm dấy lên nghi ngờ về khả năng tương tác với các vật tương tự của policy này. Chính vì để làm rõ và cải thiện mô hình trở nên tốt hơn cho tác vụ liên quan đến vật thủy tinh có sự trong suốt tương tự, dự án này cung cấp một kiến trúc đề xuất nhắm vào cải thiện vision của ACT để từ đó làm tăng tỷ lệ thành công. Chính sự phối hợp giữa kiến trúc mới global-local, so-arm101 và tác vụ đèn Halogen làm nên điểm độc nhất cho cả dự án. Đóng góp gồm ba mức: 
+1. Thực nghiệm (chính): kiểm tra bằng thử nghiệm trên robot thật, với các đối chứng cùng chi phí tính toán, xem thông tin thị giác cục bộ bổ sung có nâng tỷ lệ thành công của ACT trên đèn halogen hay không, và với chi phí gì. 
+2. Phương pháp: cách điều chỉnh vision encoder của ACT để nhận crop do detector chọn. 
+3. Ứng dụng: một prototype trên SO-ARM101 cho tác vụ chuyển đèn giữa hai khay. 
+Nếu GLF-ACT không vượt baseline, dự án vẫn cung cấp bằng chứng về giới hạn của việc ghép thông tin global-local trong ACT, ảnh hưởng của chất lượng detector lên nhánh cục bộ, sự đánh đổi giữa thành công và chi phí tính toán.
+Ý nghĩa thực tiễn. Dự án này phát triển policy triển khai trên tay robot so-arm101 cho phép thực hiện tác vụ xếp đèn Halogen từ khay sản phẩm sang khay vận chuyển đúng theo nhu cầu từ nhà máy sản xuất vật liệu phát sáng. Đây là tác vụ với vật thủy tinh nhỏ, dễ vỡ, nên giá trị vượt ra ngoài bài toán gắp–đặt thông thường.  Mặc dù chỉ là mô phỏng nhỏ một phần công việc thực tế, nó sẽ cung cấp code train, kết quả ghi nhận và là nền tảng để phát triển những dự án tương tự liên quan đến đèn Halogen.
+Tài nguyên mở cho cộng đồng. Hai bộ dataset được thu thập và xử lý sẽ được tải lên Roboflow và Hugging Face cho phép mọi người sử dụng, code training sẽ được push lên github với mã nguồn mở. Hỗ trợ toàn bộ tài nguyên cho những ai muốn sử dụng các findings từ dự án.
+
+
+
+
+
+
+
+
+________________
+6. Project Scope & Limitations
+[The scope of the project as well as its limitations. This includes what the project will and will not cover. This section helps set expectations and prevent misunderstandings.]
+   1. In Scopes
+Mục tiêu của dự án là tạo ra kiến trúc mới dựa trên ACT có tăng cường vision encoder để ứng dụng vào công việc xếp đèn Halogen từ khay sản phẩm sang khay vận chuyển sau công đoạn sấy khô mà bản mô hình gốc làm kém hiệu quả, không tốt trên vật dụng trong suốt - phản quang.
+Tác vụ : Dự án tái hiện lại công đoạn xếp đèn từ khay sản phẩm sang khay vận chuyển để đèn có thể được chuyển đi đến khu vực mới mà không bị va đập vào nhau gây vỡ.
+Đối tượng thao tác : Từ 1 đến 3 đèn Halogen có đường kính khoảng 5 cm và chiều cao khoảng 5 cm. Các đối tượng sử dụng trong thực nghiệm thuộc cùng một loại và có đặc điểm hình học tương đương.  
+Phần cứng sử dụng : Tay robot So-arm101 có 6 doF và 3 camera (head, wrist, side)
+Phương pháp sử dụng :
+   * Imitation learning từ demonstration do con người thao tác.
+   * Mô hình Yolo làm detector.
+   * Mô hình đề xuất GLF-ACT.
+   * Mô hình ACT gốc và baseline Smolvla cho so sánh.
+Dữ liệu : Dự án này sẽ sử dụng hoàn toàn dữ liệu tự thu thập, không sử dụng dữ liệu public trên internet do không tìm ra được các dữ liệu hình ảnh cho detection ở đèn Halogen cũng như dữ liệu huấn luyện ACT. Bộ 1 là ảnh đèn halogen kèm bounding box để huấn luyện YOLO. Bộ 2 là demonstration (ảnh camera, trạng thái servo, action) do 2 thành viên thu thập.
+Phương pháp đánh giá :
+   * Online : Success rate trên robot thật (10 trial) chạy Cochran's Q test.
+   * Offline : MAE, MSE, RMSE, Smoothes ratio, jerk normalized chạy Friedman test.
+   * Detection: Recall, Precision, AP50, AP50-95.
+   * Chi phí: số tham số, GFLOPs, training time
+Sản phẩm kết quả : Mô hình GLF-ACT, training code trê github repo, hai bộ dataset trên Roboflow và Hugging Face, báo cáo phân tích.
+   2. Out of scope
+Những điều được liệt kê sau đây sẽ không được thực hiện trong dự án:
+   * Không thực hiện hai tác vụ rửa filament hoặc uốn dây tóc đen.
+   * Không sử dụng reinforcement learning hoặc dynamic modeling
+   * Không đánh giá tổng quát hóa từ đèn thủy tinh sang các vật thể thủy tinh hoặc trong suốt khác.
+   * Không thiết kế lại So-arm, chỉ có môi trường set up cho thu thập data và thử nghiệm là do nhóm tự thiết kế.
+II. Project Management Plan
+[Provide the final project plan information following the template as part II in the Report #2]
+1. Team Work
+1.1 Team Structure and Roles
+[Describe the structure of the team and the roles of each member. This should include information about specific tasks, responsibilities, and communication methods between members.]
+
+
+
+
+1.2 Communication Plan
+[Describe how and how often project information will be communicated among team members and advisor (and other stakeholders).]
+
+
+
+
+2. Project Management Approach
+2.1 WBS
+[Provide detailed descriptions for each task or duty within the WBS, including objectives, required resources, and assigned responsibilities.]
+
+
+
+
+2.2 Risk Management
+[Describe potential risks during the project execution and preventive measures or response plans for each risk.]
+
+
+
+
+2.3 Quality Management
+[Details on the measures and processes that will be applied to ensure the quality of the project, including testing and validation of the product or project outcomes.]
+
+
+
+
+2.4 Budget and Funding (Optional)
+[If applicable, describe the project budget and funding sources. This should include details on estimated costs and financial management throughout the project.]
+
+
+
+
+2.5 Change Management Process
+[Describe the process that will be followed for any changes in the project scope, schedule, resources, or other requirements.]
+
+
+
+
+2.6 Closure and Evaluation
+[Describe the process for closing and evaluating the project upon completion, including how experiences and lessons learned from the project will be summarized.]
+
+
+________________
+
+
+III. Existing Systems/State of the Art
+[Provide the final existing systems following the template as part II in the Report #3] 
+[This Section is usually titled "Literature Review" or "Related Work". For projects related to specific technologies or systems, you might call this section "Existing Systems" or "State of the Art". Choose a title that fits the content and context of your project.]
+1. Overview of the Field
+[Provide an overview of the field of study related to your project. This helps place your project within the broader context of that field.]
+
+
+
+
+________________
+2. Historical Context
+[Provide some historical background or developments in the field, especially those directly related to your project.]
+
+
+
+
+________________
+3. Key Studies and Theories
+[Describe and assess key studies, theories, and published works related to your topic. This includes both fundamental and applied research.]
+
+
+
+
+
+
+________________
+4. Comparison of Existing Systems
+[If your project involves systems or technology, compare and contrast existing systems or technologies, including their advantages and disadvantages compared to your project.]
+
+
+
+
+________________
+5. Gaps in the Literature/Technology
+[Identify gaps or limitations in the current research or technological systems, and how your project intends to address or improve upon these issues.]
+
+
+
+
+________________
+6. Justification for the Project 
+[Based on the above information, highlight the necessity and uniqueness of your project. Explain why your approach to the problem is important and how it differs from or improves upon existing research or systems.]
+
+
+
+
+[Note: This section is not just a list of studies but an analysis and evaluation part where you connect existing systems/research and works to your project, showing their linkage and impact on your work.]
+________________
+
+
+IV. Methodology
+[Provide the final methodology following the template as part II in the Report #4]
+[This section will detail how you will approach the project, with a focus on applying and implementing AI techniques. The team is allowed to customize the content of this section, however, the team needs to provide a detailed view of the methods and techniques used. To ensure that the reader understands the scientific and systematic approach that you apply to your capstone project in the field of AI. Below are two sample templates for this section that you can choose from or customize.]
+IV. Methodology (sample 1)
+1. Research Questions and Objectives 
+[Identify the specific research questions and objectives that the project will address through the application of machine learning.]
+
+
+
+
+2. Data Collection and Preprocessing
+[Describe how you will collect data, including the sources of data, methods of collection, and any selection criteria. Information about the sample size, diversity, and representativeness of the data should be included.]
+[Detail how the data will be processed before analysis, including cleaning data, handling missing data, transforming data, and normalization.]
+
+
+
+
+3. Feature Selection and Engineering
+[Describe the process of selecting and creating features that will be used for the machine learning model, as well as the reasons for these choices.]
+
+
+
+
+4. Model Training and Validation
+[Describe the machine learning models considered and the reasons for the final model choice, including technical specifications and configurations of the model.]
+[Detail how the model will be trained and validated, including information on data splitting methods, cross-validation techniques, and the metrics used for evaluation.]
+
+
+
+
+5. Evaluation Metrics
+[Identify the metrics that you will use to assess the performance of the model, such as accuracy, F1 score, ROC AUC, etc.]
+
+
+
+
+6. Implementation Plan
+[Describe in detail how the model will be implemented, as well as any tools or technologies used to support this process.]
+
+
+
+
+7. Ethical Considerations
+[Discuss ethical issues that may arise when applying machine learning, including data privacy, accuracy, and how to handle data fairly.]
+
+
+8. Ethical and Safety Considerations
+[Discuss ethical and safety issues related to the deployment and testing of the RL agent, especially in scenarios that might impact the real world.]
+
+
+[Note: By adjusting and supplementing the content appropriately for the "Methodology" section, you will help ensure that this part accurately reflects the approach and specific challenges of the AI capstone project.]
+
+
+
+
+________________
+
+
+V. System Design and Implementation
+[Provide the final system design and implementation following the template as part II in the Report #5]
+1. AI Model Integration
+[Describe how the AI model is integrated into the larger system, including the interface and data exchange between the AI model and other system components.]
+
+
+
+
+2. Data Flow and Processing
+[Illustrate and describe the data flow through the system, from data collection, processing, to data analysis and result presentation.]
+
+
+
+
+3. Deployment Strategy
+[Detail how the system will be deployed, including the deployment environment and deployment procedures.]
+
+
+
+
+4. Scalability and Maintenance
+[Discuss how the system is designed to handle growth and future maintenance, including system updates, scalability, and version management.]
+
+
+
+
+[Note: By providing a detailed view of the AI solution's design and implementation in this section, you will help readers understand the technical and systematic approach you have applied to your capstone project.]
+
+
+________________
+
+
+VI. Results and Discussion
+[Provide the final results and discussion following the template as part II in the Report #6]
+1. Results and Analysis
+[Present the results obtained from executing the project, including numerical data, graphs, diagrams, and supportive imagery. This may include the outcomes of machine learning models, such as accuracy, confusion matrices, ROC curves, and other evaluation metrics.]
+[Provide a detailed analysis of the results obtained, explaining their significance and impact on the project. This might include comparing the performance of different models, error analysis, and interpreting the features of the model.]
+
+
+
+
+2. Discussion
+[Discuss the results, including how they address the research questions and hypotheses, their alignment with results from related studies, and the broader context of the project. Mention any limitations or challenges encountered during the project.]
+
+
+
+
+3. Recommendations
+[Offer recommendations based on the findings, including suggestions for further research, system improvements, or practical applications.]
+
+
+
+
+4. Personal Reflection (Optional)
+[A section reflecting personally on the project process, lessons learned, and how improvements could be made in the future.]
+
+
+
+
+[Note: The "Results and Discussion" section is an essential part of the capstone project document, where you evaluate the success of your project based on data and analysis. This is also an opportunity for you to reflect and discuss the larger significance of the work you have done, as well as to identify any opportunities for further research or development.]
+
+
+
+
+
+
+________________
+
+
+VII. Conclusion
+[Provide the final conclusion following the template as part II in the Report #7]
+1. Summary of Findings
+[Summarize the main findings of the project, including how the research questions have been answered and how the project goals were achieved.]
+
+
+
+
+2. Contributions and Reflections on the Project
+[Highlight the specific contributions of the project to the field of study, community, or industry. This could include technical advancements, new knowledge, or practical applications.]
+[Reflect on the project process, including what worked well and what could be improved. This is also an opportunity to acknowledge the level of challenge and learning from the project.]
+[Provide some final thoughts or conclusion, expressing hopes or vision for the future of the research or the problem addressed by the project.]
+
+
+
+
+3. Limitations and Future Work
+[Acknowledge any limitations of the project and how they may affect the results and conclusions. This includes factors such as data, methods, or assumptions.]
+[Suggest directions for future research or development based on the results and limitations of the project. This helps guide others who may build upon your work.]
+
+
+[Note: The "Conclusion and Future Work" section is not only a place to summarize the completed work but also an opportunity to highlight the importance of the project and propose next steps. This helps readers understand the impact and potential of the work you have done.]
+
+
+
+
+________________
+
+
+VIII. References
+[Provide the final references following the template as part II in the Report #8]
+[Formatting: Ensure that all references are listed in a uniform and correct format, following the guidelines of the citation system you have chosen (e.g., APA, MLA, Chicago, etc.). This helps ensure accuracy and ease of source verification.]
+[Order: Typically, reference items are arranged in alphabetical order for easy lookup. Make sure that all sources are listed comprehensively and without omission.]
+[Completeness: For each reference, provide enough information so that readers can find and review the source material. This includes the author's name, year of publication, title of the work, publisher name or journal name, and other relevant information such as page numbers or URL.]
+[Accuracy: Carefully check to ensure that all information about the references is correct and up-to-date.]
+[Relevance: Only include sources that were actually cited or used in your project. This helps maintain the integrity and accuracy of the project.]
+
+
+[Note: The "References" section is an indispensable part of any academic project. It not only proves that you have conducted careful and grounded research but also allows future generations of students to check and expand their projects from the sources you have cited.]
+
+
+________________
+
+
+IX. Appendices
+[Provide the final appendices following the template as part II in the Report #9]
+
+
+[If there is any supplementary information that does not fit into the main sections of the document but is still important and useful for a full understanding of the project, you can include it in the appendices. This might include raw data, source code, full versions of surveys, more detailed diagrams, or other supporting documents for your main content.]
+
+
+[Note: After including all these sections, ensure that all parts of the document are logically and coherently organized, and that you have thoroughly checked for language, spelling, and grammar errors.]
