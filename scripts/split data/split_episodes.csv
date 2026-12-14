@@ -1,0 +1,1081 @@
+episode_index,split,new_episode_index,length,tasks
+0,train,0,784,"pick up halogen from the black tray, place it into the brown tray"
+1,train,1,638,"pick up halogen from the black tray, place it into the brown tray"
+2,test,0,555,"pick up halogen from the black tray, place it into the brown tray"
+3,train,2,577,"pick up halogen from the black tray, place it into the brown tray"
+4,train,3,655,"pick up halogen from the black tray, place it into the brown tray"
+5,train,4,689,"pick up halogen from the black tray, place it into the brown tray"
+6,train,5,626,"pick up halogen from the black tray, place it into the brown tray"
+7,train,6,576,"pick up halogen from the black tray, place it into the brown tray"
+8,test,1,526,"pick up halogen from the black tray, place it into the brown tray"
+9,test,2,538,"pick up halogen from the black tray, place it into the brown tray"
+10,train,7,582,"pick up halogen from the black tray, place it into the brown tray"
+11,train,8,618,"pick up halogen from the black tray, place it into the brown tray"
+12,train,9,599,"pick up halogen from the black tray, place it into the brown tray"
+13,test,3,516,"pick up halogen from the black tray, place it into the brown tray"
+14,train,10,644,"pick up halogen from the black tray, place it into the brown tray"
+15,val,0,637,"pick up halogen from the black tray, place it into the brown tray"
+16,train,11,578,"pick up halogen from the black tray, place it into the brown tray"
+17,val,1,560,"pick up halogen from the black tray, place it into the brown tray"
+18,train,12,594,"pick up halogen from the black tray, place it into the brown tray"
+19,train,13,565,"pick up halogen from the black tray, place it into the brown tray"
+20,test,4,549,"pick up halogen from the black tray, place it into the brown tray"
+21,train,14,494,"pick up halogen from the black tray, place it into the brown tray"
+22,train,15,544,"pick up halogen from the black tray, place it into the brown tray"
+23,train,16,526,"pick up halogen from the black tray, place it into the brown tray"
+24,train,17,508,"pick up halogen from the black tray, place it into the brown tray"
+25,train,18,646,"pick up halogen from the black tray, place it into the brown tray"
+26,train,19,564,"pick up halogen from the black tray, place it into the brown tray"
+27,train,20,534,"pick up halogen from the black tray, place it into the brown tray"
+28,train,21,571,"pick up halogen from the black tray, place it into the brown tray"
+29,train,22,616,"pick up halogen from the black tray, place it into the brown tray"
+30,test,5,576,"pick up halogen from the black tray, place it into the brown tray"
+31,train,23,602,"pick up halogen from the black tray, place it into the brown tray"
+32,train,24,542,"pick up halogen from the black tray, place it into the brown tray"
+33,train,25,574,"pick up halogen from the black tray, place it into the brown tray"
+34,train,26,508,"pick up halogen from the black tray, place it into the brown tray"
+35,test,6,421,"pick up halogen from the black tray, place it into the brown tray"
+36,train,27,513,"pick up halogen from the black tray, place it into the brown tray"
+37,train,28,539,"pick up halogen from the black tray, place it into the brown tray"
+38,test,7,505,"pick up halogen from the black tray, place it into the brown tray"
+39,test,8,436,"pick up halogen from the black tray, place it into the brown tray"
+40,train,29,526,"pick up halogen from the black tray, place it into the brown tray"
+41,train,30,510,"pick up halogen from the black tray, place it into the brown tray"
+42,train,31,547,"pick up halogen from the black tray, place it into the brown tray"
+43,train,32,436,"pick up halogen from the black tray, place it into the brown tray"
+44,train,33,490,"pick up halogen from the black tray, place it into the brown tray"
+45,val,2,514,"pick up halogen from the black tray, place it into the brown tray"
+46,val,3,479,"pick up halogen from the black tray, place it into the brown tray"
+47,train,34,495,"pick up halogen from the black tray, place it into the brown tray"
+48,train,35,503,"pick up halogen from the black tray, place it into the brown tray"
+49,train,36,564,"pick up halogen from the black tray, place it into the brown tray"
+50,test,9,476,"pick up halogen from the black tray, place it into the brown tray"
+51,test,10,549,"pick up halogen from the black tray, place it into the brown tray"
+52,train,37,438,"pick up halogen from the black tray, place it into the brown tray"
+53,train,38,434,"pick up halogen from the black tray, place it into the brown tray"
+54,test,11,508,"pick up halogen from the black tray, place it into the brown tray"
+55,train,39,444,"pick up halogen from the black tray, place it into the brown tray"
+56,train,40,432,"pick up halogen from the black tray, place it into the brown tray"
+57,test,12,465,"pick up halogen from the black tray, place it into the brown tray"
+58,train,41,497,"pick up halogen from the black tray, place it into the brown tray"
+59,train,42,488,"pick up halogen from the black tray, place it into the brown tray"
+60,train,43,368,"pick up halogen from the black tray, place it into the brown tray"
+61,train,44,774,"pick up halogen from the black tray, place it into the brown tray"
+62,train,45,1049,"pick up halogen from the black tray, place it into the brown tray"
+63,train,46,902,"pick up halogen from the black tray, place it into the brown tray"
+64,train,47,848,"pick up halogen from the black tray, place it into the brown tray"
+65,test,13,484,"pick up halogen from the black tray, place it into the brown tray"
+66,val,4,809,"pick up halogen from the black tray, place it into the brown tray"
+67,train,48,867,"pick up halogen from the black tray, place it into the brown tray"
+68,train,49,998,"pick up halogen from the black tray, place it into the brown tray"
+69,train,50,796,"pick up halogen from the black tray, place it into the brown tray"
+70,test,14,844,"pick up halogen from the black tray, place it into the brown tray"
+71,test,15,796,"pick up halogen from the black tray, place it into the brown tray"
+72,test,16,839,"pick up halogen from the black tray, place it into the brown tray"
+73,train,51,808,"pick up halogen from the black tray, place it into the brown tray"
+74,train,52,867,"pick up halogen from the black tray, place it into the brown tray"
+75,val,5,809,"pick up halogen from the black tray, place it into the brown tray"
+76,train,53,845,"pick up halogen from the black tray, place it into the brown tray"
+77,train,54,948,"pick up halogen from the black tray, place it into the brown tray"
+78,test,17,844,"pick up halogen from the black tray, place it into the brown tray"
+79,train,55,948,"pick up halogen from the black tray, place it into the brown tray"
+80,val,6,908,"pick up halogen from the black tray, place it into the brown tray"
+81,train,56,845,"pick up halogen from the black tray, place it into the brown tray"
+82,train,57,998,"pick up halogen from the black tray, place it into the brown tray"
+83,test,18,908,"pick up halogen from the black tray, place it into the brown tray"
+84,val,7,839,"pick up halogen from the black tray, place it into the brown tray"
+85,train,58,808,"pick up halogen from the black tray, place it into the brown tray"
+86,train,59,864,"pick up halogen from the black tray, place it into the brown tray"
+87,train,60,808,"pick up halogen from the black tray, place it into the brown tray"
+88,train,61,831,"pick up halogen from the black tray, place it into the brown tray"
+89,test,19,838,"pick up halogen from the black tray, place it into the brown tray"
+90,val,8,803,"pick up halogen from the black tray, place it into the brown tray"
+91,train,62,804,"pick up halogen from the black tray, place it into the brown tray"
+92,train,63,775,"pick up halogen from the black tray, place it into the brown tray"
+93,train,64,718,"pick up halogen from the black tray, place it into the brown tray"
+94,train,65,741,"pick up halogen from the black tray, place it into the brown tray"
+95,train,66,659,"pick up halogen from the black tray, place it into the brown tray"
+96,train,67,665,"pick up halogen from the black tray, place it into the brown tray"
+97,train,68,905,"pick up halogen from the black tray, place it into the brown tray"
+98,train,69,949,"pick up halogen from the black tray, place it into the brown tray"
+99,train,70,810,"pick up halogen from the black tray, place it into the brown tray"
+100,train,71,612,"pick up halogen from the black tray, place it into the brown tray"
+101,test,20,772,"pick up halogen from the black tray, place it into the brown tray"
+102,train,72,676,"pick up halogen from the black tray, place it into the brown tray"
+103,train,73,790,"pick up halogen from the black tray, place it into the brown tray"
+104,train,74,772,"pick up halogen from the black tray, place it into the brown tray"
+105,val,9,695,"pick up halogen from the black tray, place it into the brown tray"
+106,train,75,810,"pick up halogen from the black tray, place it into the brown tray"
+107,test,21,659,"pick up halogen from the black tray, place it into the brown tray"
+108,train,76,747,"pick up halogen from the black tray, place it into the brown tray"
+109,train,77,747,"pick up halogen from the black tray, place it into the brown tray"
+110,test,22,790,"pick up halogen from the black tray, place it into the brown tray"
+111,train,78,905,"pick up halogen from the black tray, place it into the brown tray"
+112,test,23,728,"pick up halogen from the black tray, place it into the brown tray"
+113,test,24,711,"pick up halogen from the black tray, place it into the brown tray"
+114,test,25,736,"pick up halogen from the black tray, place it into the brown tray"
+115,train,79,752,"pick up halogen from the black tray, place it into the brown tray"
+116,val,10,726,"pick up halogen from the black tray, place it into the brown tray"
+117,test,26,665,"pick up halogen from the black tray, place it into the brown tray"
+118,train,80,695,"pick up halogen from the black tray, place it into the brown tray"
+119,train,81,949,"pick up halogen from the black tray, place it into the brown tray"
+120,train,82,713,"pick up halogen from the black tray, place it into the brown tray"
+121,train,83,805,"pick up halogen from the black tray, place it into the brown tray"
+122,test,27,770,"pick up halogen from the black tray, place it into the brown tray"
+123,train,84,892,"pick up halogen from the black tray, place it into the brown tray"
+124,train,85,797,"pick up halogen from the black tray, place it into the brown tray"
+125,train,86,807,"pick up halogen from the black tray, place it into the brown tray"
+126,train,87,796,"pick up halogen from the black tray, place it into the brown tray"
+127,test,28,871,"pick up halogen from the black tray, place it into the brown tray"
+128,train,88,978,"pick up halogen from the black tray, place it into the brown tray"
+129,train,89,784,"pick up halogen from the black tray, place it into the brown tray"
+130,train,90,909,"pick up halogen from the black tray, place it into the brown tray"
+131,train,91,719,"pick up halogen from the black tray, place it into the brown tray"
+132,train,92,845,"pick up halogen from the black tray, place it into the brown tray"
+133,test,29,667,"pick up halogen from the black tray, place it into the brown tray"
+134,train,93,739,"pick up halogen from the black tray, place it into the brown tray"
+135,train,94,704,"pick up halogen from the black tray, place it into the brown tray"
+136,train,95,860,"pick up halogen from the black tray, place it into the brown tray"
+137,val,11,657,"pick up halogen from the black tray, place it into the brown tray"
+138,train,96,784,"pick up halogen from the black tray, place it into the brown tray"
+139,train,97,638,"pick up halogen from the black tray, place it into the brown tray"
+140,train,98,555,"pick up halogen from the black tray, place it into the brown tray"
+141,train,99,577,"pick up halogen from the black tray, place it into the brown tray"
+142,train,100,655,"pick up halogen from the black tray, place it into the brown tray"
+143,train,101,689,"pick up halogen from the black tray, place it into the brown tray"
+144,train,102,626,"pick up halogen from the black tray, place it into the brown tray"
+145,train,103,576,"pick up halogen from the black tray, place it into the brown tray"
+146,train,104,526,"pick up halogen from the black tray, place it into the brown tray"
+147,test,30,538,"pick up halogen from the black tray, place it into the brown tray"
+148,train,105,582,"pick up halogen from the black tray, place it into the brown tray"
+149,train,106,618,"pick up halogen from the black tray, place it into the brown tray"
+150,test,31,599,"pick up halogen from the black tray, place it into the brown tray"
+151,train,107,516,"pick up halogen from the black tray, place it into the brown tray"
+152,train,108,644,"pick up halogen from the black tray, place it into the brown tray"
+153,test,32,637,"pick up halogen from the black tray, place it into the brown tray"
+154,train,109,578,"pick up halogen from the black tray, place it into the brown tray"
+155,train,110,560,"pick up halogen from the black tray, place it into the brown tray"
+156,train,111,594,"pick up halogen from the black tray, place it into the brown tray"
+157,train,112,565,"pick up halogen from the black tray, place it into the brown tray"
+158,train,113,549,"pick up halogen from the black tray, place it into the brown tray"
+159,train,114,494,"pick up halogen from the black tray, place it into the brown tray"
+160,train,115,544,"pick up halogen from the black tray, place it into the brown tray"
+161,train,116,526,"pick up halogen from the black tray, place it into the brown tray"
+162,train,117,508,"pick up halogen from the black tray, place it into the brown tray"
+163,train,118,646,"pick up halogen from the black tray, place it into the brown tray"
+164,train,119,564,"pick up halogen from the black tray, place it into the brown tray"
+165,train,120,534,"pick up halogen from the black tray, place it into the brown tray"
+166,train,121,571,"pick up halogen from the black tray, place it into the brown tray"
+167,train,122,616,"pick up halogen from the black tray, place it into the brown tray"
+168,train,123,576,"pick up halogen from the black tray, place it into the brown tray"
+169,train,124,602,"pick up halogen from the black tray, place it into the brown tray"
+170,train,125,542,"pick up halogen from the black tray, place it into the brown tray"
+171,train,126,574,"pick up halogen from the black tray, place it into the brown tray"
+172,test,33,508,"pick up halogen from the black tray, place it into the brown tray"
+173,test,34,421,"pick up halogen from the black tray, place it into the brown tray"
+174,train,127,513,"pick up halogen from the black tray, place it into the brown tray"
+175,train,128,539,"pick up halogen from the black tray, place it into the brown tray"
+176,test,35,505,"pick up halogen from the black tray, place it into the brown tray"
+177,test,36,436,"pick up halogen from the black tray, place it into the brown tray"
+178,train,129,526,"pick up halogen from the black tray, place it into the brown tray"
+179,train,130,510,"pick up halogen from the black tray, place it into the brown tray"
+180,test,37,547,"pick up halogen from the black tray, place it into the brown tray"
+181,train,131,436,"pick up halogen from the black tray, place it into the brown tray"
+182,train,132,490,"pick up halogen from the black tray, place it into the brown tray"
+183,train,133,514,"pick up halogen from the black tray, place it into the brown tray"
+184,val,12,479,"pick up halogen from the black tray, place it into the brown tray"
+185,train,134,495,"pick up halogen from the black tray, place it into the brown tray"
+186,train,135,503,"pick up halogen from the black tray, place it into the brown tray"
+187,train,136,564,"pick up halogen from the black tray, place it into the brown tray"
+188,train,137,476,"pick up halogen from the black tray, place it into the brown tray"
+189,train,138,549,"pick up halogen from the black tray, place it into the brown tray"
+190,train,139,438,"pick up halogen from the black tray, place it into the brown tray"
+191,train,140,905,"pick up halogen from the black tray, place it into the brown tray"
+192,train,141,434,"pick up halogen from the black tray, place it into the brown tray"
+193,test,38,508,"pick up halogen from the black tray, place it into the brown tray"
+194,val,13,864,"pick up halogen from the black tray, place it into the brown tray"
+195,train,142,444,"pick up halogen from the black tray, place it into the brown tray"
+196,val,14,432,"pick up halogen from the black tray, place it into the brown tray"
+197,train,143,465,"pick up halogen from the black tray, place it into the brown tray"
+198,train,144,497,"pick up halogen from the black tray, place it into the brown tray"
+199,train,145,902,"pick up halogen from the black tray, place it into the brown tray"
+200,train,146,488,"pick up halogen from the black tray, place it into the brown tray"
+201,test,39,368,"pick up halogen from the black tray, place it into the brown tray"
+202,train,147,774,"pick up halogen from the black tray, place it into the brown tray"
+203,train,148,1049,"pick up halogen from the black tray, place it into the brown tray"
+204,test,40,908,"pick up halogen from the black tray, place it into the brown tray"
+205,train,149,998,"pick up halogen from the black tray, place it into the brown tray"
+206,train,150,902,"pick up halogen from the black tray, place it into the brown tray"
+207,train,151,772,"pick up halogen from the black tray, place it into the brown tray"
+208,test,41,848,"pick up halogen from the black tray, place it into the brown tray"
+209,train,152,809,"pick up halogen from the black tray, place it into the brown tray"
+210,val,15,1049,"pick up halogen from the black tray, place it into the brown tray"
+211,train,153,867,"pick up halogen from the black tray, place it into the brown tray"
+212,train,154,844,"pick up halogen from the black tray, place it into the brown tray"
+213,train,155,796,"pick up halogen from the black tray, place it into the brown tray"
+214,train,156,808,"pick up halogen from the black tray, place it into the brown tray"
+215,train,157,948,"pick up halogen from the black tray, place it into the brown tray"
+216,train,158,845,"pick up halogen from the black tray, place it into the brown tray"
+217,val,16,808,"pick up halogen from the black tray, place it into the brown tray"
+218,train,159,728,"pick up halogen from the black tray, place it into the brown tray"
+219,train,160,998,"pick up halogen from the black tray, place it into the brown tray"
+220,test,42,908,"pick up halogen from the black tray, place it into the brown tray"
+221,train,161,839,"pick up halogen from the black tray, place it into the brown tray"
+222,train,162,808,"pick up halogen from the black tray, place it into the brown tray"
+223,train,163,864,"pick up halogen from the black tray, place it into the brown tray"
+224,train,164,808,"pick up halogen from the black tray, place it into the brown tray"
+225,train,165,831,"pick up halogen from the black tray, place it into the brown tray"
+226,train,166,838,"pick up halogen from the black tray, place it into the brown tray"
+227,train,167,803,"pick up halogen from the black tray, place it into the brown tray"
+228,train,168,804,"pick up halogen from the black tray, place it into the brown tray"
+229,train,169,775,"pick up halogen from the black tray, place it into the brown tray"
+230,train,170,718,"pick up halogen from the black tray, place it into the brown tray"
+231,test,43,741,"pick up halogen from the black tray, place it into the brown tray"
+232,val,17,659,"pick up halogen from the black tray, place it into the brown tray"
+233,train,171,810,"pick up halogen from the black tray, place it into the brown tray"
+234,train,172,612,"pick up halogen from the black tray, place it into the brown tray"
+235,val,18,772,"pick up halogen from the black tray, place it into the brown tray"
+236,train,173,433,"pick up halogen from the black tray, place it into the brown tray"
+237,test,44,676,"pick up halogen from the black tray, place it into the brown tray"
+238,val,19,747,"pick up halogen from the black tray, place it into the brown tray"
+239,test,45,790,"pick up halogen from the black tray, place it into the brown tray"
+240,train,174,905,"pick up halogen from the black tray, place it into the brown tray"
+241,train,175,728,"pick up halogen from the black tray, place it into the brown tray"
+242,val,20,506,"pick up halogen from the black tray, place it into the brown tray"
+243,train,176,711,"pick up halogen from the black tray, place it into the brown tray"
+244,train,177,736,"pick up halogen from the black tray, place it into the brown tray"
+245,train,178,752,"pick up halogen from the black tray, place it into the brown tray"
+246,train,179,726,"pick up halogen from the black tray, place it into the brown tray"
+247,test,46,665,"pick up halogen from the black tray, place it into the brown tray"
+248,test,47,695,"pick up halogen from the black tray, place it into the brown tray"
+249,train,180,949,"pick up halogen from the black tray, place it into the brown tray"
+250,val,21,713,"pick up halogen from the black tray, place it into the brown tray"
+251,train,181,805,"pick up halogen from the black tray, place it into the brown tray"
+252,train,182,770,"pick up halogen from the black tray, place it into the brown tray"
+253,train,183,892,"pick up halogen from the black tray, place it into the brown tray"
+254,val,22,797,"pick up halogen from the black tray, place it into the brown tray"
+255,train,184,807,"pick up halogen from the black tray, place it into the brown tray"
+256,train,185,796,"pick up halogen from the black tray, place it into the brown tray"
+257,train,186,871,"pick up halogen from the black tray, place it into the brown tray"
+258,train,187,978,"pick up halogen from the black tray, place it into the brown tray"
+259,train,188,784,"pick up halogen from the black tray, place it into the brown tray"
+260,train,189,909,"pick up halogen from the black tray, place it into the brown tray"
+261,train,190,719,"pick up halogen from the black tray, place it into the brown tray"
+262,val,23,845,"pick up halogen from the black tray, place it into the brown tray"
+263,test,48,667,"pick up halogen from the black tray, place it into the brown tray"
+264,train,191,739,"pick up halogen from the black tray, place it into the brown tray"
+265,train,192,704,"pick up halogen from the black tray, place it into the brown tray"
+266,train,193,860,"pick up halogen from the black tray, place it into the brown tray"
+267,train,194,657,"pick up halogen from the black tray, place it into the brown tray"
+268,train,195,447,"pick up halogen from the black tray, place it into the brown tray"
+269,train,196,454,"pick up halogen from the black tray, place it into the brown tray"
+270,train,197,382,"pick up halogen from the black tray, place it into the brown tray"
+271,train,198,352,"pick up halogen from the black tray, place it into the brown tray"
+272,train,199,469,"pick up halogen from the black tray, place it into the brown tray"
+273,test,49,412,"pick up halogen from the black tray, place it into the brown tray"
+274,train,200,327,"pick up halogen from the black tray, place it into the brown tray"
+275,train,201,374,"pick up halogen from the black tray, place it into the brown tray"
+276,test,50,394,"pick up halogen from the black tray, place it into the brown tray"
+277,train,202,299,"pick up halogen from the black tray, place it into the brown tray"
+278,train,203,331,"pick up halogen from the black tray, place it into the brown tray"
+279,train,204,323,"pick up halogen from the black tray, place it into the brown tray"
+280,train,205,387,"pick up halogen from the black tray, place it into the brown tray"
+281,train,206,364,"pick up halogen from the black tray, place it into the brown tray"
+282,train,207,315,"pick up halogen from the black tray, place it into the brown tray"
+283,test,51,318,"pick up halogen from the black tray, place it into the brown tray"
+284,test,52,395,"pick up halogen from the black tray, place it into the brown tray"
+285,train,208,340,"pick up halogen from the black tray, place it into the brown tray"
+286,train,209,346,"pick up halogen from the black tray, place it into the brown tray"
+287,test,53,317,"pick up halogen from the black tray, place it into the brown tray"
+288,train,210,293,"pick up halogen from the black tray, place it into the brown tray"
+289,train,211,338,"pick up halogen from the black tray, place it into the brown tray"
+290,train,212,303,"pick up halogen from the black tray, place it into the brown tray"
+291,train,213,290,"pick up halogen from the black tray, place it into the brown tray"
+292,train,214,294,"pick up halogen from the black tray, place it into the brown tray"
+293,test,54,284,"pick up halogen from the black tray, place it into the brown tray"
+294,train,215,312,"pick up halogen from the black tray, place it into the brown tray"
+295,test,55,275,"pick up halogen from the black tray, place it into the brown tray"
+296,train,216,304,"pick up halogen from the black tray, place it into the brown tray"
+297,val,24,323,"pick up halogen from the black tray, place it into the brown tray"
+298,train,217,323,"pick up halogen from the black tray, place it into the brown tray"
+299,train,218,345,"pick up halogen from the black tray, place it into the brown tray"
+300,train,219,344,"pick up halogen from the black tray, place it into the brown tray"
+301,val,25,372,"pick up halogen from the black tray, place it into the brown tray"
+302,val,26,268,"pick up halogen from the black tray, place it into the brown tray"
+303,test,56,356,"pick up halogen from the black tray, place it into the brown tray"
+304,train,220,334,"pick up halogen from the black tray, place it into the brown tray"
+305,train,221,346,"pick up halogen from the black tray, place it into the brown tray"
+306,val,27,348,"pick up halogen from the black tray, place it into the brown tray"
+307,train,222,316,"pick up halogen from the black tray, place it into the brown tray"
+308,train,223,329,"pick up halogen from the black tray, place it into the brown tray"
+309,train,224,322,"pick up halogen from the black tray, place it into the brown tray"
+310,test,57,317,"pick up halogen from the black tray, place it into the brown tray"
+311,test,58,329,"pick up halogen from the black tray, place it into the brown tray"
+312,train,225,353,"pick up halogen from the black tray, place it into the brown tray"
+313,train,226,328,"pick up halogen from the black tray, place it into the brown tray"
+314,train,227,355,"pick up halogen from the black tray, place it into the brown tray"
+315,train,228,304,"pick up halogen from the black tray, place it into the brown tray"
+316,val,28,275,"pick up halogen from the black tray, place it into the brown tray"
+317,train,229,292,"pick up halogen from the black tray, place it into the brown tray"
+318,test,59,498,"pick up halogen from the black tray, place it into the brown tray"
+319,test,60,548,"pick up halogen from the black tray, place it into the brown tray"
+320,train,230,509,"pick up halogen from the black tray, place it into the brown tray"
+321,train,231,610,"pick up halogen from the black tray, place it into the brown tray"
+322,test,61,536,"pick up halogen from the black tray, place it into the brown tray"
+323,train,232,509,"pick up halogen from the black tray, place it into the brown tray"
+324,train,233,669,"pick up halogen from the black tray, place it into the brown tray"
+325,train,234,566,"pick up halogen from the black tray, place it into the brown tray"
+326,val,29,588,"pick up halogen from the black tray, place it into the brown tray"
+327,test,62,570,"pick up halogen from the black tray, place it into the brown tray"
+328,train,235,620,"pick up halogen from the black tray, place it into the brown tray"
+329,val,30,472,"pick up halogen from the black tray, place it into the brown tray"
+330,val,31,639,"pick up halogen from the black tray, place it into the brown tray"
+331,train,236,615,"pick up halogen from the black tray, place it into the brown tray"
+332,train,237,569,"pick up halogen from the black tray, place it into the brown tray"
+333,train,238,516,"pick up halogen from the black tray, place it into the brown tray"
+334,train,239,682,"pick up halogen from the black tray, place it into the brown tray"
+335,test,63,598,"pick up halogen from the black tray, place it into the brown tray"
+336,train,240,541,"pick up halogen from the black tray, place it into the brown tray"
+337,train,241,656,"pick up halogen from the black tray, place it into the brown tray"
+338,train,242,869,"pick up halogen from the black tray, place it into the brown tray"
+339,test,64,575,"pick up halogen from the black tray, place it into the brown tray"
+340,train,243,608,"pick up halogen from the black tray, place it into the brown tray"
+341,train,244,613,"pick up halogen from the black tray, place it into the brown tray"
+342,train,245,519,"pick up halogen from the black tray, place it into the brown tray"
+343,train,246,518,"pick up halogen from the black tray, place it into the brown tray"
+344,test,65,565,"pick up halogen from the black tray, place it into the brown tray"
+345,train,247,513,"pick up halogen from the black tray, place it into the brown tray"
+346,test,66,480,"pick up halogen from the black tray, place it into the brown tray"
+347,train,248,543,"pick up halogen from the black tray, place it into the brown tray"
+348,train,249,471,"pick up halogen from the black tray, place it into the brown tray"
+349,train,250,550,"pick up halogen from the black tray, place it into the brown tray"
+350,train,251,610,"pick up halogen from the black tray, place it into the brown tray"
+351,train,252,509,"pick up halogen from the black tray, place it into the brown tray"
+352,train,253,518,"pick up halogen from the black tray, place it into the brown tray"
+353,train,254,467,"pick up halogen from the black tray, place it into the brown tray"
+354,test,67,459,"pick up halogen from the black tray, place it into the brown tray"
+355,train,255,425,"pick up halogen from the black tray, place it into the brown tray"
+356,train,256,515,"pick up halogen from the black tray, place it into the brown tray"
+357,val,32,454,"pick up halogen from the black tray, place it into the brown tray"
+358,train,257,515,"pick up halogen from the black tray, place it into the brown tray"
+359,val,33,463,"pick up halogen from the black tray, place it into the brown tray"
+360,train,258,432,"pick up halogen from the black tray, place it into the brown tray"
+361,train,259,477,"pick up halogen from the black tray, place it into the brown tray"
+362,test,68,469,"pick up halogen from the black tray, place it into the brown tray"
+363,test,69,419,"pick up halogen from the black tray, place it into the brown tray"
+364,val,34,516,"pick up halogen from the black tray, place it into the brown tray"
+365,test,70,448,"pick up halogen from the black tray, place it into the brown tray"
+366,train,260,470,"pick up halogen from the black tray, place it into the brown tray"
+367,test,71,547,"pick up halogen from the black tray, place it into the brown tray"
+368,train,261,602,"pick up halogen from the black tray, place it into the brown tray"
+369,val,35,612,"pick up halogen from the black tray, place it into the brown tray"
+370,train,262,631,"pick up halogen from the black tray, place it into the brown tray"
+371,test,72,534,"pick up halogen from the black tray, place it into the brown tray"
+372,val,36,487,"pick up halogen from the black tray, place it into the brown tray"
+373,train,263,494,"pick up halogen from the black tray, place it into the brown tray"
+374,train,264,599,"pick up halogen from the black tray, place it into the brown tray"
+375,train,265,605,"pick up halogen from the black tray, place it into the brown tray"
+376,train,266,602,"pick up halogen from the black tray, place it into the brown tray"
+377,train,267,480,"pick up halogen from the black tray, place it into the brown tray"
+378,train,268,431,"pick up halogen from the black tray, place it into the brown tray"
+379,test,73,858,"pick up halogen from the black tray, place it into the brown tray"
+380,train,269,678,"pick up halogen from the black tray, place it into the brown tray"
+381,train,270,683,"pick up halogen from the black tray, place it into the brown tray"
+382,val,37,609,"pick up halogen from the black tray, place it into the brown tray"
+383,train,271,858,"pick up halogen from the black tray, place it into the brown tray"
+384,test,74,827,"pick up halogen from the black tray, place it into the brown tray"
+385,train,272,609,"pick up halogen from the black tray, place it into the brown tray"
+386,train,273,694,"pick up halogen from the black tray, place it into the brown tray"
+387,train,274,733,"pick up halogen from the black tray, place it into the brown tray"
+388,train,275,643,"pick up halogen from the black tray, place it into the brown tray"
+389,train,276,642,"pick up halogen from the black tray, place it into the brown tray"
+390,train,277,690,"pick up halogen from the black tray, place it into the brown tray"
+391,train,278,747,"pick up halogen from the black tray, place it into the brown tray"
+392,test,75,656,"pick up halogen from the black tray, place it into the brown tray"
+393,train,279,625,"pick up halogen from the black tray, place it into the brown tray"
+394,train,280,808,"pick up halogen from the black tray, place it into the brown tray"
+395,train,281,625,"pick up halogen from the black tray, place it into the brown tray"
+396,train,282,634,"pick up halogen from the black tray, place it into the brown tray"
+397,train,283,729,"pick up halogen from the black tray, place it into the brown tray"
+398,train,284,714,"pick up halogen from the black tray, place it into the brown tray"
+399,train,285,658,"pick up halogen from the black tray, place it into the brown tray"
+400,train,286,656,"pick up halogen from the black tray, place it into the brown tray"
+401,train,287,695,"pick up halogen from the black tray, place it into the brown tray"
+402,train,288,668,"pick up halogen from the black tray, place it into the brown tray"
+403,test,76,609,"pick up halogen from the black tray, place it into the brown tray"
+404,train,289,652,"pick up halogen from the black tray, place it into the brown tray"
+405,test,77,1014,"pick up halogen from the black tray, place it into the brown tray"
+406,test,78,1010,"pick up halogen from the black tray, place it into the brown tray"
+407,test,79,899,"pick up halogen from the black tray, place it into the brown tray"
+408,test,80,808,"pick up halogen from the black tray, place it into the brown tray"
+409,train,290,855,"pick up halogen from the black tray, place it into the brown tray"
+410,train,291,907,"pick up halogen from the black tray, place it into the brown tray"
+411,train,292,912,"pick up halogen from the black tray, place it into the brown tray"
+412,test,81,827,"pick up halogen from the black tray, place it into the brown tray"
+413,test,82,678,"pick up halogen from the black tray, place it into the brown tray"
+414,train,293,448,"pick up halogen from the black tray, place it into the brown tray"
+415,val,38,987,"pick up halogen from the black tray, place it into the brown tray"
+416,test,83,926,"pick up halogen from the black tray, place it into the brown tray"
+417,train,294,1008,"pick up halogen from the black tray, place it into the brown tray"
+418,train,295,913,"pick up halogen from the black tray, place it into the brown tray"
+419,train,296,1047,"pick up halogen from the black tray, place it into the brown tray"
+420,train,297,893,"pick up halogen from the black tray, place it into the brown tray"
+421,train,298,1041,"pick up halogen from the black tray, place it into the brown tray"
+422,val,39,819,"pick up halogen from the black tray, place it into the brown tray"
+423,train,299,886,"pick up halogen from the black tray, place it into the brown tray"
+424,train,300,886,"pick up halogen from the black tray, place it into the brown tray"
+425,train,301,959,"pick up halogen from the black tray, place it into the brown tray"
+426,test,84,812,"pick up halogen from the black tray, place it into the brown tray"
+427,train,302,950,"pick up halogen from the black tray, place it into the brown tray"
+428,train,303,762,"pick up halogen from the black tray, place it into the brown tray"
+429,test,85,829,"pick up halogen from the black tray, place it into the brown tray"
+430,train,304,814,"pick up halogen from the black tray, place it into the brown tray"
+431,val,40,686,"pick up halogen from the black tray, place it into the brown tray"
+432,train,305,867,"pick up halogen from the black tray, place it into the brown tray"
+433,train,306,812,"pick up halogen from the black tray, place it into the brown tray"
+434,val,41,996,"pick up halogen from the black tray, place it into the brown tray"
+435,train,307,823,"pick up halogen from the black tray, place it into the brown tray"
+436,train,308,751,"pick up halogen from the black tray, place it into the brown tray"
+437,test,86,816,"pick up halogen from the black tray, place it into the brown tray"
+438,train,309,810,"pick up halogen from the black tray, place it into the brown tray"
+439,train,310,950,"pick up halogen from the black tray, place it into the brown tray"
+440,train,311,862,"pick up halogen from the black tray, place it into the brown tray"
+441,train,312,902,"pick up halogen from the black tray, place it into the brown tray"
+442,test,87,797,"pick up halogen from the black tray, place it into the brown tray"
+443,train,313,911,"pick up halogen from the black tray, place it into the brown tray"
+444,train,314,889,"pick up halogen from the black tray, place it into the brown tray"
+445,train,315,787,"pick up halogen from the black tray, place it into the brown tray"
+446,test,88,933,"pick up halogen from the black tray, place it into the brown tray"
+447,train,316,912,"pick up halogen from the black tray, place it into the brown tray"
+448,val,42,802,"pick up halogen from the black tray, place it into the brown tray"
+449,train,317,751,"pick up halogen from the black tray, place it into the brown tray"
+450,train,318,908,"pick up halogen from the black tray, place it into the brown tray"
+451,train,319,775,"pick up halogen from the black tray, place it into the brown tray"
+452,train,320,837,"pick up halogen from the black tray, place it into the brown tray"
+453,train,321,784,"pick up halogen from the black tray, place it into the brown tray"
+454,train,322,898,"pick up halogen from the black tray, place it into the brown tray"
+455,train,323,856,"pick up halogen from the black tray, place it into the brown tray"
+456,test,89,740,"pick up halogen from the black tray, place it into the brown tray"
+457,train,324,818,"pick up halogen from the black tray, place it into the brown tray"
+458,train,325,790,"pick up halogen from the black tray, place it into the brown tray"
+459,train,326,812,"pick up halogen from the black tray, place it into the brown tray"
+460,train,327,877,"pick up halogen from the black tray, place it into the brown tray"
+461,val,43,698,"pick up halogen from the black tray, place it into the brown tray"
+462,train,328,702,"pick up halogen from the black tray, place it into the brown tray"
+463,train,329,880,"pick up halogen from the black tray, place it into the brown tray"
+464,train,330,882,"pick up halogen from the black tray, place it into the brown tray"
+465,train,331,784,"pick up halogen from the black tray, place it into the brown tray"
+466,train,332,835,"pick up halogen from the black tray, place it into the brown tray"
+467,train,333,774,"pick up halogen from the black tray, place it into the brown tray"
+468,train,334,697,"pick up halogen from the black tray, place it into the brown tray"
+469,val,44,668,"pick up halogen from the black tray, place it into the brown tray"
+470,train,335,706,"pick up halogen from the black tray, place it into the brown tray"
+471,val,45,677,"pick up halogen from the black tray, place it into the brown tray"
+472,train,336,729,"pick up halogen from the black tray, place it into the brown tray"
+473,test,90,645,"pick up halogen from the black tray, place it into the brown tray"
+474,train,337,687,"pick up halogen from the black tray, place it into the brown tray"
+475,test,91,683,"pick up halogen from the black tray, place it into the brown tray"
+476,train,338,762,"pick up halogen from the black tray, place it into the brown tray"
+477,train,339,619,"pick up halogen from the black tray, place it into the brown tray"
+478,train,340,702,"pick up halogen from the black tray, place it into the brown tray"
+479,train,341,717,"pick up halogen from the black tray, place it into the brown tray"
+480,train,342,806,"pick up halogen from the black tray, place it into the brown tray"
+481,test,92,826,"pick up halogen from the black tray, place it into the brown tray"
+482,train,343,763,"pick up halogen from the black tray, place it into the brown tray"
+483,val,46,738,"pick up halogen from the black tray, place it into the brown tray"
+484,test,93,699,"pick up halogen from the black tray, place it into the brown tray"
+485,train,344,707,"pick up halogen from the black tray, place it into the brown tray"
+486,train,345,729,"pick up halogen from the black tray, place it into the brown tray"
+487,train,346,794,"pick up halogen from the black tray, place it into the brown tray"
+488,train,347,874,"pick up halogen from the black tray, place it into the brown tray"
+489,train,348,780,"pick up halogen from the black tray, place it into the brown tray"
+490,train,349,778,"pick up halogen from the black tray, place it into the brown tray"
+491,train,350,840,"pick up halogen from the black tray, place it into the brown tray"
+492,train,351,976,"pick up halogen from the black tray, place it into the brown tray"
+493,test,94,713,"pick up halogen from the black tray, place it into the brown tray"
+494,train,352,768,"pick up halogen from the black tray, place it into the brown tray"
+495,train,353,709,"pick up halogen from the black tray, place it into the brown tray"
+496,train,354,758,"pick up halogen from the black tray, place it into the brown tray"
+497,val,47,691,"pick up halogen from the black tray, place it into the brown tray"
+498,train,355,612,"pick up halogen from the black tray, place it into the brown tray"
+499,train,356,595,"pick up halogen from the black tray, place it into the brown tray"
+500,val,48,646,"pick up halogen from the black tray, place it into the brown tray"
+501,test,95,686,"pick up halogen from the black tray, place it into the brown tray"
+502,train,357,520,"pick up halogen from the black tray, place it into the brown tray"
+503,train,358,484,"pick up halogen from the black tray, place it into the brown tray"
+504,train,359,433,"pick up halogen from the black tray, place it into the brown tray"
+505,train,360,505,"pick up halogen from the black tray, place it into the brown tray"
+506,train,361,506,"pick up halogen from the black tray, place it into the brown tray"
+507,train,362,498,"pick up halogen from the black tray, place it into the brown tray"
+508,test,96,471,"pick up halogen from the black tray, place it into the brown tray"
+509,train,363,514,"pick up halogen from the black tray, place it into the brown tray"
+510,train,364,521,"pick up halogen from the black tray, place it into the brown tray"
+511,train,365,544,"pick up halogen from the black tray, place it into the brown tray"
+512,test,97,489,"pick up halogen from the black tray, place it into the brown tray"
+513,train,366,485,"pick up halogen from the black tray, place it into the brown tray"
+514,test,98,467,"pick up halogen from the black tray, place it into the brown tray"
+515,val,49,476,"pick up halogen from the black tray, place it into the brown tray"
+516,test,99,506,"pick up halogen from the black tray, place it into the brown tray"
+517,train,367,448,"pick up halogen from the black tray, place it into the brown tray"
+518,train,368,691,"pick up halogen from the black tray, place it into the brown tray"
+519,test,100,612,"pick up halogen from the black tray, place it into the brown tray"
+520,train,369,595,"pick up halogen from the black tray, place it into the brown tray"
+521,val,50,646,"pick up halogen from the black tray, place it into the brown tray"
+522,test,101,686,"pick up halogen from the black tray, place it into the brown tray"
+523,train,370,520,"pick up halogen from the black tray, place it into the brown tray"
+524,test,102,484,"pick up halogen from the black tray, place it into the brown tray"
+525,test,103,433,"pick up halogen from the black tray, place it into the brown tray"
+526,val,51,505,"pick up halogen from the black tray, place it into the brown tray"
+527,test,104,506,"pick up halogen from the black tray, place it into the brown tray"
+528,train,371,498,"pick up halogen from the black tray, place it into the brown tray"
+529,val,52,471,"pick up halogen from the black tray, place it into the brown tray"
+530,val,53,514,"pick up halogen from the black tray, place it into the brown tray"
+531,train,372,521,"pick up halogen from the black tray, place it into the brown tray"
+532,test,105,544,"pick up halogen from the black tray, place it into the brown tray"
+533,train,373,489,"pick up halogen from the black tray, place it into the brown tray"
+534,test,106,485,"pick up halogen from the black tray, place it into the brown tray"
+535,train,374,467,"pick up halogen from the black tray, place it into the brown tray"
+536,train,375,476,"pick up halogen from the black tray, place it into the brown tray"
+537,train,376,506,"pick up halogen from the black tray, place it into the brown tray"
+538,test,107,448,"pick up halogen from the black tray, place it into the brown tray"
+539,val,54,606,pick up the halogen from the black tray and move to the brown tray 
+540,train,377,474,pick up the halogen from the black tray and move to the brown tray 
+541,train,378,539,pick up the halogen from the black tray and move to the brown tray 
+542,val,55,594,pick up the halogen from the black tray and move to the brown tray 
+543,train,379,495,pick up the halogen from the black tray and move to the brown tray 
+544,train,380,599,pick up the halogen from the black tray and move to the brown tray 
+545,train,381,582,pick up the halogen from the black tray and move to the brown tray 
+546,train,382,511,pick up the halogen from the black tray and move to the brown tray 
+547,val,56,527,pick up the halogen from the black tray and move to the brown tray 
+548,train,383,568,pick up the halogen from the black tray and move to the brown tray 
+549,train,384,599,pick up the halogen from the black tray and move to the brown tray 
+550,test,108,568,pick up the halogen from the black tray and move to the brown tray 
+551,train,385,494,pick up the halogen from the black tray and move to the brown tray 
+552,train,386,437,pick up the halogen from the black tray and move to the brown tray 
+553,train,387,524,pick up the halogen from the black tray and move to the brown tray 
+554,train,388,413,pick up the halogen from the black tray and move to the brown tray 
+555,test,109,542,pick up the halogen from the black tray and move to the brown tray 
+556,train,389,563,pick up the halogen from the black tray and move to the brown tray 
+557,val,57,464,pick up the halogen from the black tray and move to the brown tray 
+558,train,390,463,pick up the halogen from the black tray and move to the brown tray 
+559,train,391,624,pick up the halogen from the black tray and move to the brown tray 
+560,test,110,537,pick up the halogen from the black tray and move to the brown tray 
+561,test,111,619,pick up the halogen from the black tray and move to the brown tray 
+562,test,112,514,pick up the halogen from the black tray and move to the brown tray 
+563,train,392,521,pick up the halogen from the black tray and move to the brown tray 
+564,test,113,594,pick up the halogen from the black tray and move to the brown tray 
+565,test,114,528,pick up the halogen from the black tray and move to the brown tray 
+566,train,393,543,pick up the halogen from the black tray and move to the brown tray 
+567,train,394,521,pick up the halogen from the black tray and move to the brown tray 
+568,train,395,563,pick up the halogen from the black tray and move to the brown tray 
+569,train,396,471,pick up the halogen from the black tray and move to the brown tray 
+570,val,58,486,pick up the halogen from the black tray and move to the brown tray 
+571,train,397,629,pick up the halogen from the black tray and move to the brown tray 
+572,train,398,498,pick up the halogen from the black tray and move to the brown tray 
+573,train,399,542,pick up the halogen from the black tray and move to the brown tray 
+574,test,115,577,pick up the halogen from the black tray and move to the brown tray 
+575,val,59,403,pick up the halogen from the black tray and move to the brown tray 
+576,train,400,453,pick up the halogen from the black tray and move to the brown tray 
+577,train,401,539,pick up the halogen from the black tray and move to the brown tray 
+578,train,402,510,pick up the halogen from the black tray and move to the brown tray 
+579,test,116,470,pick up the halogen from the black tray and move to the brown tray 
+580,test,117,407,pick up the halogen from the black tray and move to the brown tray 
+581,train,403,557,pick up the halogen from the black tray and move to the brown tray 
+582,train,404,495,pick up the halogen from the black tray and move to the brown tray 
+583,val,60,556,pick up the halogen from the black tray and move to the brown tray 
+584,train,405,444,pick up the halogen from the black tray and move to the brown tray 
+585,val,61,479,pick up the halogen from the black tray and move to the brown tray 
+586,train,406,462,pick up the halogen from the black tray and move to the brown tray 
+587,train,407,465,pick up the halogen from the black tray and move to the brown tray 
+588,val,62,377,pick up the halogen from the black tray and move to the brown tray 
+589,train,408,459,pick up the halogen from the black tray and move to the brown tray 
+590,train,409,479,pick up the halogen from the black tray and move to the brown tray 
+591,val,63,480,pick up the halogen from the black tray and move to the brown tray 
+592,train,410,424,pick up the halogen from the black tray and move to the brown tray 
+593,train,411,397,pick up the halogen from the black tray and move to the brown tray 
+594,val,64,497,pick up the halogen from the black tray and move to the brown tray 
+595,train,412,436,pick up the halogen from the black tray and move to the brown tray 
+596,train,413,403,pick up the halogen from the black tray and move to the brown tray 
+597,train,414,406,pick up the halogen from the black tray and move to the brown tray 
+598,test,118,514,pick up the halogen from the black tray and move to the brown tray 
+599,train,415,760,pick up the halogen from the black tray and move to the brown tray 
+600,train,416,846,pick up the halogen from the black tray and move to the brown tray 
+601,train,417,782,pick up the halogen from the black tray and move to the brown tray 
+602,train,418,902,pick up the halogen from the black tray and move to the brown tray 
+603,train,419,768,pick up the halogen from the black tray and move to the brown tray 
+604,train,420,811,pick up the halogen from the black tray and move to the brown tray 
+605,train,421,846,pick up the halogen from the black tray and move to the brown tray 
+606,test,119,936,pick up the halogen from the black tray and move to the brown tray 
+607,val,65,823,pick up the halogen from the black tray and move to the brown tray 
+608,train,422,710,pick up the halogen from the black tray and move to the brown tray 
+609,train,423,742,pick up the halogen from the black tray and move to the brown tray 
+610,test,120,999,pick up the halogen from the black tray and move to the brown tray 
+611,train,424,737,pick up the halogen from the black tray and move to the brown tray 
+612,train,425,736,pick up the halogen from the black tray and move to the brown tray 
+613,val,66,771,pick up the halogen from the black tray and move to the brown tray 
+614,train,426,789,pick up the halogen from the black tray and move to the brown tray 
+615,test,121,759,pick up the halogen from the black tray and move to the brown tray 
+616,train,427,724,pick up the halogen from the black tray and move to the brown tray 
+617,val,67,717,pick up the halogen from the black tray and move to the brown tray 
+618,train,428,701,pick up the halogen from the black tray and move to the brown tray 
+619,train,429,794,pick up the halogen from the black tray and move to the brown tray 
+620,train,430,747,pick up the halogen from the black tray and move to the brown tray 
+621,test,122,733,pick up the halogen from the black tray and move to the brown tray 
+622,train,431,728,pick up the halogen from the black tray and move to the brown tray 
+623,train,432,698,pick up the halogen from the black tray and move to the brown tray 
+624,test,123,635,pick up the halogen from the black tray and move to the brown tray 
+625,train,433,668,pick up the halogen from the black tray and move to the brown tray 
+626,train,434,680,pick up the halogen from the black tray and move to the brown tray 
+627,train,435,790,pick up the halogen from the black tray and move to the brown tray 
+628,train,436,686,pick up the halogen from the black tray and move to the brown tray 
+629,train,437,675,pick up the halogen from the black tray and move to the brown tray 
+630,train,438,679,pick up the halogen from the black tray and move to the brown tray 
+631,val,68,710,pick up the halogen from the black tray and move to the brown tray 
+632,test,124,669,pick up the halogen from the black tray and move to the brown tray 
+633,train,439,791,pick up the halogen from the black tray and move to the brown tray 
+634,train,440,690,pick up the halogen from the black tray and move to the brown tray 
+635,test,125,800,pick up the halogen from the black tray and move to the brown tray 
+636,train,441,659,pick up the halogen from the black tray and move to the brown tray 
+637,train,442,618,pick up the halogen from the black tray and move to the brown tray 
+638,train,443,763,pick up the halogen from the black tray and move to the brown tray 
+639,train,444,689,pick up the halogen from the black tray and move to the brown tray 
+640,test,126,685,pick up the halogen from the black tray and move to the brown tray 
+641,train,445,701,pick up the halogen from the black tray and move to the brown tray 
+642,train,446,701,pick up the halogen from the black tray and move to the brown tray 
+643,val,69,687,pick up the halogen from the black tray and move to the brown tray 
+644,train,447,753,pick up the halogen from the black tray and move to the brown tray 
+645,train,448,697,pick up the halogen from the black tray and move to the brown tray 
+646,test,127,680,pick up the halogen from the black tray and move to the brown tray 
+647,train,449,637,pick up the halogen from the black tray and move to the brown tray 
+648,train,450,679,pick up the halogen from the black tray and move to the brown tray 
+649,train,451,897,pick up the halogen from the black tray and move to the brown tray 
+650,val,70,715,pick up the halogen from the black tray and move to the brown tray 
+651,train,452,736,pick up the halogen from the black tray and move to the brown tray 
+652,train,453,723,pick up the halogen from the black tray and move to the brown tray 
+653,train,454,594,pick up the halogen from the black tray and move to the brown tray 
+654,train,455,568,pick up the halogen from the black tray and move to the brown tray 
+655,train,456,842,pick up the halogen from the black tray and move to the brown tray 
+656,train,457,732,pick up the halogen from the black tray and move to the brown tray 
+657,test,128,649,pick up the halogen from the black tray and move to the brown tray 
+658,train,458,835,pick up the halogen from the black tray and move to the brown tray 
+659,train,459,1245,pick up the halogen from the black tray and move to the brown tray 
+660,train,460,1101,pick up the halogen from the black tray and move to the brown tray 
+661,train,461,1267,pick up the halogen from the black tray and move to the brown tray 
+662,train,462,1076,pick up the halogen from the black tray and move to the brown tray 
+663,train,463,1029,pick up the halogen from the black tray and move to the brown tray 
+664,train,464,995,pick up the halogen from the black tray and move to the brown tray 
+665,test,129,1067,pick up the halogen from the black tray and move to the brown tray 
+666,train,465,1157,pick up the halogen from the black tray and move to the brown tray 
+667,train,466,1066,pick up the halogen from the black tray and move to the brown tray 
+668,train,467,1169,pick up the halogen from the black tray and move to the brown tray 
+669,train,468,1225,pick up the halogen from the black tray and move to the brown tray 
+670,train,469,1060,pick up the halogen from the black tray and move to the brown tray 
+671,train,470,1155,pick up the halogen from the black tray and move to the brown tray 
+672,train,471,1168,pick up the halogen from the black tray and move to the brown tray 
+673,train,472,1155,pick up the halogen from the black tray and move to the brown tray 
+674,train,473,1163,pick up the halogen from the black tray and move to the brown tray 
+675,test,130,1204,pick up the halogen from the black tray and move to the brown tray 
+676,test,131,1220,pick up the halogen from the black tray and move to the brown tray 
+677,train,474,1141,pick up the halogen from the black tray and move to the brown tray 
+678,val,71,1043,pick up the halogen from the black tray and move to the brown tray 
+679,test,132,1105,pick up the halogen from the black tray and move to the brown tray 
+680,test,133,1087,pick up the halogen from the black tray and move to the brown tray 
+681,test,134,1208,pick up the halogen from the black tray and move to the brown tray 
+682,train,475,1022,pick up the halogen from the black tray and move to the brown tray 
+683,train,476,1228,pick up the halogen from the black tray and move to the brown tray 
+684,train,477,975,pick up the halogen from the black tray and move to the brown tray 
+685,train,478,792,pick up the halogen from the black tray and move to the brown tray 
+686,test,135,1076,pick up the halogen from the black tray and move to the brown tray 
+687,train,479,991,pick up the halogen from the black tray and move to the brown tray 
+688,train,480,1144,pick up the halogen from the black tray and move to the brown tray 
+689,train,481,1032,pick up the halogen from the black tray and move to the brown tray 
+690,train,482,1090,pick up the halogen from the black tray and move to the brown tray 
+691,train,483,1122,pick up the halogen from the black tray and move to the brown tray 
+692,train,484,1002,pick up the halogen from the black tray and move to the brown tray 
+693,train,485,1073,pick up the halogen from the black tray and move to the brown tray 
+694,train,486,1012,pick up the halogen from the black tray and move to the brown tray 
+695,train,487,1020,pick up the halogen from the black tray and move to the brown tray 
+696,train,488,1199,pick up the halogen from the black tray and move to the brown tray 
+697,train,489,1110,pick up the halogen from the black tray and move to the brown tray 
+698,train,490,1074,pick up the halogen from the black tray and move to the brown tray 
+699,val,72,1050,pick up the halogen from the black tray and move to the brown tray 
+700,train,491,928,pick up the halogen from the black tray and move to the brown tray 
+701,test,136,1000,pick up the halogen from the black tray and move to the brown tray 
+702,train,492,1215,pick up the halogen from the black tray and move to the brown tray 
+703,train,493,1014,pick up the halogen from the black tray and move to the brown tray 
+704,train,494,1061,pick up the halogen from the black tray and move to the brown tray 
+705,train,495,1024,pick up the halogen from the black tray and move to the brown tray 
+706,train,496,956,pick up the halogen from the black tray and move to the brown tray 
+707,train,497,1087,pick up the halogen from the black tray and move to the brown tray 
+708,train,498,1097,pick up the halogen from the black tray and move to the brown tray 
+709,train,499,1088,pick up the halogen from the black tray and move to the brown tray 
+710,train,500,1153,pick up the halogen from the black tray and move to the brown tray 
+711,test,137,1042,pick up the halogen from the black tray and move to the brown tray 
+712,train,501,1125,pick up the halogen from the black tray and move to the brown tray 
+713,train,502,1161,pick up the halogen from the black tray and move to the brown tray 
+714,train,503,1217,pick up the halogen from the black tray and move to the brown tray 
+715,train,504,1203,pick up the halogen from the black tray and move to the brown tray 
+716,train,505,1091,pick up the halogen from the black tray and move to the brown tray 
+717,test,138,943,pick up the halogen from the black tray and move to the brown tray 
+718,train,506,1058,pick up the halogen from the black tray and move to the brown tray 
+719,train,507,575,pick up the halogen from the black tray and move to the brown tray 
+720,test,139,634,pick up the halogen from the black tray and move to the brown tray 
+721,train,508,445,pick up the halogen from the black tray and move to the brown tray 
+722,train,509,573,pick up the halogen from the black tray and move to the brown tray 
+723,train,510,494,pick up the halogen from the black tray and move to the brown tray 
+724,test,140,418,pick up the halogen from the black tray and move to the brown tray 
+725,train,511,461,pick up the halogen from the black tray and move to the brown tray 
+726,train,512,464,pick up the halogen from the black tray and move to the brown tray 
+727,train,513,490,pick up the halogen from the black tray and move to the brown tray 
+728,train,514,505,pick up the halogen from the black tray and move to the brown tray 
+729,train,515,519,pick up the halogen from the black tray and move to the brown tray 
+730,train,516,557,pick up the halogen from the black tray and move to the brown tray 
+731,train,517,569,pick up the halogen from the black tray and move to the brown tray 
+732,train,518,476,pick up the halogen from the black tray and move to the brown tray 
+733,train,519,533,pick up the halogen from the black tray and move to the brown tray 
+734,val,73,550,pick up the halogen from the black tray and move to the brown tray 
+735,test,141,505,pick up the halogen from the black tray and move to the brown tray 
+736,train,520,594,pick up the halogen from the black tray and move to the brown tray 
+737,train,521,881,pick up the halogen from the black tray and move to the brown tray 
+738,train,522,784,pick up the halogen from the black tray and move to the brown tray 
+739,test,142,926,pick up the halogen from the black tray and move to the brown tray 
+740,test,143,883,pick up the halogen from the black tray and move to the brown tray 
+741,train,523,767,pick up the halogen from the black tray and move to the brown tray 
+742,train,524,818,pick up the halogen from the black tray and move to the brown tray 
+743,test,144,888,pick up the halogen from the black tray and move to the brown tray 
+744,train,525,786,pick up the halogen from the black tray and move to the brown tray 
+745,train,526,832,pick up the halogen from the black tray and move to the brown tray 
+746,val,74,839,pick up the halogen from the black tray and move to the brown tray 
+747,train,527,730,pick up the halogen from the black tray and move to the brown tray 
+748,train,528,785,pick up the halogen from the black tray and move to the brown tray 
+749,test,145,923,pick up the halogen from the black tray and move to the brown tray 
+750,train,529,894,pick up the halogen from the black tray and move to the brown tray 
+751,train,530,903,pick up the halogen from the black tray and move to the brown tray 
+752,val,75,847,pick up the halogen from the black tray and move to the brown tray 
+753,test,146,736,pick up the halogen from the black tray and move to the brown tray 
+754,train,531,687,pick up the halogen from the black tray and move to the brown tray 
+755,train,532,833,pick up the halogen from the black tray and move to the brown tray 
+756,test,147,683,pick up the halogen from the black tray and move to the brown tray 
+757,train,533,773,pick up the halogen from the black tray and move to the brown tray 
+758,test,148,639,pick up the halogen from the black tray and move to the brown tray 
+759,train,534,826,pick up the halogen from the black tray and move to the brown tray 
+760,train,535,722,pick up the halogen from the black tray and move to the brown tray 
+761,val,76,695,pick up the halogen from the black tray and move to the brown tray 
+762,train,536,609,pick up the halogen from the black tray and move to the brown tray 
+763,train,537,701,pick up the halogen from the black tray and move to the brown tray 
+764,train,538,751,pick up the halogen from the black tray and move to the brown tray 
+765,train,539,726,pick up the halogen from the black tray and move to the brown tray 
+766,train,540,614,pick up the halogen from the black tray and move to the brown tray 
+767,test,149,742,pick up the halogen from the black tray and move to the brown tray 
+768,train,541,689,pick up the halogen from the black tray and move to the brown tray 
+769,train,542,649,pick up the halogen from the black tray and move to the brown tray 
+770,train,543,766,pick up the halogen from the black tray and move to the brown tray 
+771,train,544,748,pick up the halogen from the black tray and move to the brown tray 
+772,test,150,787,pick up the halogen from the black tray and move to the brown tray 
+773,train,545,715,pick up the halogen from the black tray and move to the brown tray 
+774,train,546,726,pick up the halogen from the black tray and move to the brown tray 
+775,train,547,728,pick up the halogen from the black tray and move to the brown tray 
+776,train,548,648,pick up the halogen from the black tray and move to the brown tray 
+777,train,549,684,pick up the halogen from the black tray and move to the brown tray 
+778,train,550,706,pick up the halogen from the black tray and move to the brown tray 
+779,train,551,690,pick up the halogen from the black tray and move to the brown tray 
+780,train,552,659,pick up the halogen from the black tray and move to the brown tray 
+781,test,151,635,pick up the halogen from the black tray and move to the brown tray 
+782,train,553,715,pick up the halogen from the black tray and move to the brown tray 
+783,train,554,666,pick up the halogen from the black tray and move to the brown tray 
+784,train,555,666,pick up the halogen from the black tray and move to the brown tray 
+785,train,556,527,pick up the halogen from the black tray and move to the brown tray 
+786,test,152,620,pick up the halogen from the black tray and move to the brown tray 
+787,train,557,630,pick up the halogen from the black tray and move to the brown tray 
+788,val,77,699,pick up the halogen from the black tray and move to the brown tray 
+789,test,153,563,pick up the halogen from the black tray and move to the brown tray 
+790,train,558,617,pick up the halogen from the black tray and move to the brown tray 
+791,train,559,628,pick up the halogen from the black tray and move to the brown tray 
+792,train,560,745,pick up the halogen from the black tray and move to the brown tray 
+793,train,561,724,pick up the halogen from the black tray and move to the brown tray 
+794,train,562,615,pick up the halogen from the black tray and move to the brown tray 
+795,train,563,750,pick up the halogen from the black tray and move to the brown tray 
+796,test,154,596,pick up the halogen from the black tray and move to the brown tray 
+797,train,564,495,pick up the halogen from the black tray and move to the brown tray 
+798,val,78,400,pick up the halogen from the black tray and move to the brown tray 
+799,train,565,580,pick up the halogen from the black tray and move to the brown tray 
+800,train,566,473,pick up the halogen from the black tray and move to the brown tray 
+801,train,567,444,pick up the halogen from the black tray and move to the brown tray 
+802,train,568,457,pick up the halogen from the black tray and move to the brown tray 
+803,train,569,385,pick up the halogen from the black tray and move to the brown tray 
+804,train,570,445,pick up the halogen from the black tray and move to the brown tray 
+805,val,79,427,pick up the halogen from the black tray and move to the brown tray 
+806,train,571,508,pick up the halogen from the black tray and move to the brown tray 
+807,test,155,486,pick up the halogen from the black tray and move to the brown tray 
+808,test,156,495,pick up the halogen from the black tray and move to the brown tray 
+809,train,572,511,pick up the halogen from the black tray and move to the brown tray 
+810,test,157,448,pick up the halogen from the black tray and move to the brown tray 
+811,train,573,432,pick up the halogen from the black tray and move to the brown tray 
+812,train,574,473,pick up the halogen from the black tray and move to the brown tray 
+813,train,575,388,pick up the halogen from the black tray and move to the brown tray 
+814,train,576,386,pick up the halogen from the black tray and move to the brown tray 
+815,train,577,423,pick up the halogen from the black tray and move to the brown tray 
+816,test,158,452,pick up the halogen from the black tray and move to the brown tray 
+817,train,578,348,pick up the halogen from the black tray and move to the brown tray 
+818,test,159,364,pick up the halogen from the black tray and move to the brown tray 
+819,train,579,301,pick up the halogen from the black tray and move to the brown tray 
+820,train,580,396,pick up the halogen from the black tray and move to the brown tray 
+821,train,581,320,pick up the halogen from the black tray and move to the brown tray 
+822,train,582,328,pick up the halogen from the black tray and move to the brown tray 
+823,train,583,345,pick up the halogen from the black tray and move to the brown tray 
+824,train,584,380,pick up the halogen from the black tray and move to the brown tray 
+825,train,585,338,pick up the halogen from the black tray and move to the brown tray 
+826,val,80,355,pick up the halogen from the black tray and move to the brown tray 
+827,train,586,333,pick up the halogen from the black tray and move to the brown tray 
+828,train,587,313,pick up the halogen from the black tray and move to the brown tray 
+829,train,588,311,pick up the halogen from the black tray and move to the brown tray 
+830,test,160,304,pick up the halogen from the black tray and move to the brown tray 
+831,test,161,377,pick up the halogen from the black tray and move to the brown tray 
+832,train,589,311,pick up the halogen from the black tray and move to the brown tray 
+833,train,590,346,pick up the halogen from the black tray and move to the brown tray 
+834,train,591,318,pick up the halogen from the black tray and move to the brown tray 
+835,train,592,337,pick up the halogen from the black tray and move to the brown tray 
+836,train,593,304,pick up the halogen from the black tray and move to the brown tray 
+837,train,594,285,pick up the halogen from the black tray and move to the brown tray 
+838,test,162,348,pick up the halogen from the black tray and move to the brown tray 
+839,test,163,348,pick up the halogen from the black tray and move to the brown tray 
+840,train,595,295,pick up the halogen from the black tray and move to the brown tray 
+841,train,596,336,pick up the halogen from the black tray and move to the brown tray 
+842,train,597,281,pick up the halogen from the black tray and move to the brown tray 
+843,train,598,281,pick up the halogen from the black tray and move to the brown tray 
+844,train,599,308,pick up the halogen from the black tray and move to the brown tray 
+845,train,600,334,pick up the halogen from the black tray and move to the brown tray 
+846,train,601,312,pick up the halogen from the black tray and move to the brown tray 
+847,train,602,327,pick up the halogen from the black tray and move to the brown tray 
+848,train,603,324,pick up the halogen from the black tray and move to the brown tray 
+849,train,604,332,pick up the halogen from the black tray and move to the brown tray 
+850,train,605,269,pick up the halogen from the black tray and move to the brown tray 
+851,val,81,335,pick up the halogen from the black tray and move to the brown tray 
+852,val,82,279,pick up the halogen from the black tray and move to the brown tray 
+853,val,83,302,pick up the halogen from the black tray and move to the brown tray 
+854,train,606,240,pick up the halogen from the black tray and move to the brown tray 
+855,train,607,274,pick up the halogen from the black tray and move to the brown tray 
+856,test,164,326,pick up the halogen from the black tray and move to the brown tray 
+857,test,165,601,pick up the halogen from the black tray and move to the brown tray 
+858,test,166,554,pick up the halogen from the black tray and move to the brown tray 
+859,train,608,552,pick up the halogen from the black tray and move to the brown tray 
+860,train,609,541,pick up the halogen from the black tray and move to the brown tray 
+861,test,167,555,pick up the halogen from the black tray and move to the brown tray 
+862,test,168,540,pick up the halogen from the black tray and move to the brown tray 
+863,test,169,523,pick up the halogen from the black tray and move to the brown tray 
+864,train,610,535,pick up the halogen from the black tray and move to the brown tray 
+865,train,611,558,pick up the halogen from the black tray and move to the brown tray 
+866,test,170,540,pick up the halogen from the black tray and move to the brown tray 
+867,train,612,607,pick up the halogen from the black tray and move to the brown tray 
+868,train,613,564,pick up the halogen from the black tray and move to the brown tray 
+869,val,84,584,pick up the halogen from the black tray and move to the brown tray 
+870,val,85,526,pick up the halogen from the black tray and move to the brown tray 
+871,test,171,508,pick up the halogen from the black tray and move to the brown tray 
+872,train,614,688,pick up the halogen from the black tray and move to the brown tray 
+873,val,86,558,pick up the halogen from the black tray and move to the brown tray 
+874,test,172,516,pick up the halogen from the black tray and move to the brown tray 
+875,train,615,586,pick up the halogen from the black tray and move to the brown tray 
+876,train,616,572,pick up the halogen from the black tray and move to the brown tray 
+877,train,617,527,pick up the halogen from the black tray and move to the brown tray 
+878,val,87,649,pick up the halogen from the black tray and move to the brown tray 
+879,train,618,714,pick up the halogen from the black tray and move to the brown tray 
+880,train,619,630,pick up the halogen from the black tray and move to the brown tray 
+881,train,620,616,pick up the halogen from the black tray and move to the brown tray 
+882,test,173,583,pick up the halogen from the black tray and move to the brown tray 
+883,val,88,562,pick up the halogen from the black tray and move to the brown tray 
+884,test,174,499,pick up the halogen from the black tray and move to the brown tray 
+885,train,621,539,pick up the halogen from the black tray and move to the brown tray 
+886,train,622,491,pick up the halogen from the black tray and move to the brown tray 
+887,train,623,536,pick up the halogen from the black tray and move to the brown tray 
+888,val,89,610,pick up the halogen from the black tray and move to the brown tray 
+889,test,175,562,pick up the halogen from the black tray and move to the brown tray 
+890,test,176,652,pick up the halogen from the black tray and move to the brown tray 
+891,train,624,597,pick up the halogen from the black tray and move to the brown tray 
+892,train,625,582,pick up the halogen from the black tray and move to the brown tray 
+893,train,626,481,pick up the halogen from the black tray and move to the brown tray 
+894,train,627,601,pick up the halogen from the black tray and move to the brown tray 
+895,train,628,608,pick up the halogen from the black tray and move to the brown tray 
+896,train,629,591,pick up the halogen from the black tray and move to the brown tray 
+897,train,630,564,pick up the halogen from the black tray and move to the brown tray 
+898,train,631,488,pick up the halogen from the black tray and move to the brown tray 
+899,train,632,551,pick up the halogen from the black tray and move to the brown tray 
+900,train,633,510,pick up the halogen from the black tray and move to the brown tray 
+901,train,634,500,pick up the halogen from the black tray and move to the brown tray 
+902,train,635,532,pick up the halogen from the black tray and move to the brown tray 
+903,train,636,559,pick up the halogen from the black tray and move to the brown tray 
+904,test,177,477,pick up the halogen from the black tray and move to the brown tray 
+905,train,637,484,pick up the halogen from the black tray and move to the brown tray 
+906,val,90,451,pick up the halogen from the black tray and move to the brown tray 
+907,train,638,457,pick up the halogen from the black tray and move to the brown tray 
+908,train,639,665,pick up the halogen from the black tray and move to the brown tray 
+909,val,91,573,pick up the halogen from the black tray and move to the brown tray 
+910,test,178,549,pick up the halogen from the black tray and move to the brown tray 
+911,train,640,614,pick up the halogen from the black tray and move to the brown tray 
+912,train,641,525,pick up the halogen from the black tray and move to the brown tray 
+913,train,642,620,pick up the halogen from the black tray and move to the brown tray 
+914,val,92,473,pick up the halogen from the black tray and move to the brown tray 
+915,train,643,497,pick up the halogen from the black tray and move to the brown tray 
+916,train,644,494,pick up the halogen from the black tray and move to the brown tray 
+917,train,645,1044,pick up the halogen from the black tray and move to the brown tray 
+918,train,646,990,pick up the halogen from the black tray and move to the brown tray 
+919,train,647,1191,pick up the halogen from the black tray and move to the brown tray 
+920,train,648,1055,pick up the halogen from the black tray and move to the brown tray 
+921,val,93,1080,pick up the halogen from the black tray and move to the brown tray 
+922,train,649,1055,pick up the halogen from the black tray and move to the brown tray 
+923,train,650,1134,pick up the halogen from the black tray and move to the brown tray 
+924,train,651,1149,pick up the halogen from the black tray and move to the brown tray 
+925,train,652,1140,pick up the halogen from the black tray and move to the brown tray 
+926,val,94,1001,pick up the halogen from the black tray and move to the brown tray 
+927,train,653,1191,pick up the halogen from the black tray and move to the brown tray 
+928,test,179,1341,pick up the halogen from the black tray and move to the brown tray 
+929,train,654,1298,pick up the halogen from the black tray and move to the brown tray 
+930,train,655,1221,pick up the halogen from the black tray and move to the brown tray 
+931,train,656,1176,pick up the halogen from the black tray and move to the brown tray 
+932,train,657,1272,pick up the halogen from the black tray and move to the brown tray 
+933,train,658,1098,pick up the halogen from the black tray and move to the brown tray 
+934,train,659,997,pick up the halogen from the black tray and move to the brown tray 
+935,train,660,1273,pick up the halogen from the black tray and move to the brown tray 
+936,train,661,1156,pick up the halogen from the black tray and move to the brown tray 
+937,train,662,1212,pick up the halogen from the black tray and move to the brown tray 
+938,train,663,1038,pick up the halogen from the black tray and move to the brown tray 
+939,val,95,1152,pick up the halogen from the black tray and move to the brown tray 
+940,train,664,1201,pick up the halogen from the black tray and move to the brown tray 
+941,train,665,1141,pick up the halogen from the black tray and move to the brown tray 
+942,train,666,1122,pick up the halogen from the black tray and move to the brown tray 
+943,train,667,1014,pick up the halogen from the black tray and move to the brown tray 
+944,train,668,871,pick up the halogen from the black tray and move to the brown tray 
+945,test,180,1204,pick up the halogen from the black tray and move to the brown tray 
+946,train,669,1125,pick up the halogen from the black tray and move to the brown tray 
+947,test,181,1130,pick up the halogen from the black tray and move to the brown tray 
+948,test,182,1084,pick up the halogen from the black tray and move to the brown tray 
+949,train,670,840,pick up the halogen from the black tray and move to the brown tray 
+950,val,96,912,pick up the halogen from the black tray and move to the brown tray 
+951,train,671,1212,pick up the halogen from the black tray and move to the brown tray 
+952,train,672,870,pick up the halogen from the black tray and move to the brown tray 
+953,train,673,1007,pick up the halogen from the black tray and move to the brown tray 
+954,train,674,1273,pick up the halogen from the black tray and move to the brown tray 
+955,train,675,990,pick up the halogen from the black tray and move to the brown tray 
+956,train,676,942,pick up the halogen from the black tray and move to the brown tray 
+957,train,677,991,pick up the halogen from the black tray and move to the brown tray 
+958,train,678,882,pick up the halogen from the black tray and move to the brown tray 
+959,test,183,1119,pick up the halogen from the black tray and move to the brown tray 
+960,train,679,997,pick up the halogen from the black tray and move to the brown tray 
+961,train,680,853,pick up the halogen from the black tray and move to the brown tray 
+962,train,681,901,pick up the halogen from the black tray and move to the brown tray 
+963,train,682,1062,pick up the halogen from the black tray and move to the brown tray 
+964,train,683,1341,pick up the halogen from the black tray and move to the brown tray 
+965,test,184,1001,pick up the halogen from the black tray and move to the brown tray 
+966,train,684,990,pick up the halogen from the black tray and move to the brown tray 
+967,train,685,1057,pick up the halogen from the black tray and move to the brown tray 
+968,test,185,823,pick up the halogen from the black tray and move to the brown tray 
+969,train,686,923,pick up the halogen from the black tray and move to the brown tray 
+970,train,687,1013,pick up the halogen from the black tray and move to the brown tray 
+971,val,97,985,pick up the halogen from the black tray and move to the brown tray 
+972,train,688,837,pick up the halogen from the black tray and move to the brown tray 
+973,test,186,871,pick up the halogen from the black tray and move to the brown tray 
+974,train,689,810,pick up the halogen from the black tray and move to the brown tray 
+975,train,690,956,pick up the halogen from the black tray and move to the brown tray 
+976,train,691,813,pick up the halogen from the black tray and move to the brown tray 
+977,train,692,679,pick up the halogen from the black tray and move to the brown tray 
+978,test,187,439,pick up the halogen from the black tray and move to the brown tray 
+979,test,188,360,pick up the halogen from the black tray and move to the brown tray 
+980,test,189,409,pick up the halogen from the black tray and move to the brown tray 
+981,train,693,469,pick up the halogen from the black tray and move to the brown tray 
+982,train,694,368,pick up the halogen from the black tray and move to the brown tray 
+983,train,695,424,pick up the halogen from the black tray and move to the brown tray 
+984,train,696,313,pick up the halogen from the black tray and move to the brown tray 
+985,val,98,368,pick up the halogen from the black tray and move to the brown tray 
+986,test,190,371,pick up the halogen from the black tray and move to the brown tray 
+987,train,697,459,pick up the halogen from the black tray and move to the brown tray 
+988,train,698,292,pick up the halogen from the black tray and move to the brown tray 
+989,train,699,312,pick up the halogen from the black tray and move to the brown tray 
+990,test,191,265,pick up the halogen from the black tray and move to the brown tray 
+991,test,192,349,pick up the halogen from the black tray and move to the brown tray 
+992,train,700,413,pick up the halogen from the black tray and move to the brown tray 
+993,test,193,436,pick up the halogen from the black tray and move to the brown tray 
+994,train,701,336,pick up the halogen from the black tray and move to the brown tray 
+995,train,702,309,pick up the halogen from the black tray and move to the brown tray 
+996,val,99,416,pick up the halogen from the black tray and move to the brown tray 
+997,train,703,372,pick up the halogen from the black tray and move to the brown tray 
+998,train,704,362,pick up the halogen from the black tray and move to the brown tray 
+999,test,194,350,pick up the halogen from the black tray and move to the brown tray 
+1000,test,195,378,pick up the halogen from the black tray and move to the brown tray 
+1001,train,705,339,pick up the halogen from the black tray and move to the brown tray 
+1002,train,706,362,pick up the halogen from the black tray and move to the brown tray 
+1003,train,707,344,pick up the halogen from the black tray and move to the brown tray 
+1004,train,708,430,pick up the halogen from the black tray and move to the brown tray 
+1005,train,709,455,pick up the halogen from the black tray and move to the brown tray 
+1006,train,710,415,pick up the halogen from the black tray and move to the brown tray 
+1007,train,711,355,pick up the halogen from the black tray and move to the brown tray 
+1008,train,712,385,pick up the halogen from the black tray and move to the brown tray 
+1009,train,713,323,pick up the halogen from the black tray and move to the brown tray 
+1010,train,714,351,pick up the halogen from the black tray and move to the brown tray 
+1011,train,715,367,pick up the halogen from the black tray and move to the brown tray 
+1012,train,716,371,pick up the halogen from the black tray and move to the brown tray 
+1013,train,717,321,pick up the halogen from the black tray and move to the brown tray 
+1014,train,718,369,pick up the halogen from the black tray and move to the brown tray 
+1015,train,719,341,pick up the halogen from the black tray and move to the brown tray 
+1016,test,196,294,pick up the halogen from the black tray and move to the brown tray 
+1017,test,197,375,pick up the halogen from the black tray and move to the brown tray 
+1018,train,720,360,pick up the halogen from the black tray and move to the brown tray 
+1019,test,198,425,pick up the halogen from the black tray and move to the brown tray 
+1020,train,721,343,pick up the halogen from the black tray and move to the brown tray 
+1021,test,199,320,pick up the halogen from the black tray and move to the brown tray 
+1022,train,722,408,pick up the halogen from the black tray and move to the brown tray 
+1023,val,100,345,pick up the halogen from the black tray and move to the brown tray 
+1024,train,723,305,pick up the halogen from the black tray and move to the brown tray 
+1025,val,101,329,pick up the halogen from the black tray and move to the brown tray 
+1026,test,200,306,pick up the halogen from the black tray and move to the brown tray 
+1027,test,201,282,pick up the halogen from the black tray and move to the brown tray 
+1028,train,724,364,pick up the halogen from the black tray and move to the brown tray 
+1029,test,202,360,pick up the halogen from the black tray and move to the brown tray 
+1030,test,203,359,pick up the halogen from the black tray and move to the brown tray 
+1031,train,725,397,pick up the halogen from the black tray and move to the brown tray 
+1032,test,204,350,pick up the halogen from the black tray and move to the brown tray 
+1033,train,726,404,pick up the halogen from the black tray and move to the brown tray 
+1034,train,727,370,pick up the halogen from the black tray and move to the brown tray 
+1035,train,728,366,pick up the halogen from the black tray and move to the brown tray 
+1036,val,102,345,pick up the halogen from the black tray and move to the brown tray 
+1037,train,729,324,pick up the halogen from the black tray and move to the brown tray 
+1038,train,730,687,pick up the halogen from the black tray and move to the brown tray 
+1039,test,205,541,pick up the halogen from the black tray and move to the brown tray 
+1040,train,731,523,pick up the halogen from the black tray and move to the brown tray 
+1041,test,206,477,pick up the halogen from the black tray and move to the brown tray 
+1042,val,103,476,pick up the halogen from the black tray and move to the brown tray 
+1043,train,732,495,pick up the halogen from the black tray and move to the brown tray 
+1044,val,104,525,pick up the halogen from the black tray and move to the brown tray 
+1045,test,207,498,pick up the halogen from the black tray and move to the brown tray 
+1046,train,733,464,pick up the halogen from the black tray and move to the brown tray 
+1047,train,734,446,pick up the halogen from the black tray and move to the brown tray 
+1048,train,735,657,pick up the halogen from the black tray and move to the brown tray 
+1049,val,105,494,pick up the halogen from the black tray and move to the brown tray 
+1050,train,736,572,pick up the halogen from the black tray and move to the brown tray 
+1051,test,208,534,pick up the halogen from the black tray and move to the brown tray 
+1052,test,209,500,pick up the halogen from the black tray and move to the brown tray 
+1053,train,737,417,pick up the halogen from the black tray and move to the brown tray 
+1054,train,738,489,pick up the halogen from the black tray and move to the brown tray 
+1055,train,739,530,pick up the halogen from the black tray and move to the brown tray 
+1056,test,210,575,pick up the halogen from the black tray and move to the brown tray 
+1057,test,211,493,pick up the halogen from the black tray and move to the brown tray 
+1058,test,212,571,pick up the halogen from the black tray and move to the brown tray 
+1059,test,213,438,pick up the halogen from the black tray and move to the brown tray 
+1060,train,740,430,pick up the halogen from the black tray and move to the brown tray 
+1061,train,741,462,pick up the halogen from the black tray and move to the brown tray 
+1062,train,742,506,pick up the halogen from the black tray and move to the brown tray 
+1063,test,214,477,pick up the halogen from the black tray and move to the brown tray 
+1064,train,743,407,pick up the halogen from the black tray and move to the brown tray 
+1065,train,744,459,pick up the halogen from the black tray and move to the brown tray 
+1066,train,745,491,pick up the halogen from the black tray and move to the brown tray 
+1067,train,746,460,pick up the halogen from the black tray and move to the brown tray 
+1068,val,106,543,pick up the halogen from the black tray and move to the brown tray 
+1069,val,107,574,pick up the halogen from the black tray and move to the brown tray 
+1070,train,747,499,pick up the halogen from the black tray and move to the brown tray 
+1071,train,748,448,pick up the halogen from the black tray and move to the brown tray 
+1072,test,215,436,pick up the halogen from the black tray and move to the brown tray 
+1073,train,749,480,pick up the halogen from the black tray and move to the brown tray 
+1074,train,750,465,pick up the halogen from the black tray and move to the brown tray 
+1075,train,751,410,pick up the halogen from the black tray and move to the brown tray 
+1076,train,752,408,pick up the halogen from the black tray and move to the brown tray 
+1077,train,753,440,pick up the halogen from the black tray and move to the brown tray 
+1078,train,754,528,pick up the halogen from the black tray and move to the brown tray 
+1079,train,755,550,pick up the halogen from the black tray and move to the brown tray 
